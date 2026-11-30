@@ -137,8 +137,8 @@ export default function ProjectDialog({ project, origin, originEl, closing, dire
   const onScroll = () => {
     const tr = track.current;
     if (!tr) return;
-    const x = tr.scrollLeft + tr.clientWidth / 2;
-    const dist = (c) => Math.abs(c.offsetLeft - tr.offsetLeft + c.offsetWidth / 2 - x);
+    // Bild, das am linken Rand eingerastet ist
+    const dist = (c) => Math.abs(c.offsetLeft - tr.offsetLeft - tr.scrollLeft);
     const kids = [...tr.children];
     let best = 0;
     kids.forEach((c, i) => {
