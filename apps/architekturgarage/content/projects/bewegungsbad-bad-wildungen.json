@@ -1,0 +1,186 @@
+{
+  "slug": "bewegungsbad-bad-wildungen",
+  "types": [
+    "Schwimmbäder",
+    "Umbau & Ausbau"
+  ],
+  "services": [
+    "Generalplanung"
+  ],
+  "region": "Hessen",
+  "year": 2020,
+  "images": [
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/01.jpg",
+      "width": 2400,
+      "height": 1800,
+      "kind": "photo",
+      "caption": {
+        "de": "Schwimmhalle nach der Sanierung",
+        "en": "Pool hall after refurbishment"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/02.jpg",
+      "width": 1800,
+      "height": 2400,
+      "kind": "photo",
+      "caption": {
+        "de": "Umgang mit Blick in die Halle",
+        "en": "Walkway overlooking the hall"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/03.jpg",
+      "width": 1800,
+      "height": 2400,
+      "kind": "photo",
+      "caption": {
+        "de": "Verglaster Umgang",
+        "en": "Glazed walkway"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/04.jpg",
+      "width": 1800,
+      "height": 2400,
+      "kind": "photo",
+      "caption": {
+        "de": "Zugang zur Schwimmhalle",
+        "en": "Access to the pool hall"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/05.jpg",
+      "width": 2400,
+      "height": 1795,
+      "kind": "plan",
+      "caption": {
+        "de": "Plan, Variante 3",
+        "en": "Plan, option 3"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/06.jpg",
+      "width": 2400,
+      "height": 1800,
+      "kind": "construction",
+      "caption": {
+        "de": "Bauphase",
+        "en": "Construction phase"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/07.jpg",
+      "width": 1800,
+      "height": 2400,
+      "kind": "construction",
+      "caption": {
+        "de": "Bauphase",
+        "en": "Construction phase"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/08.jpg",
+      "width": 1800,
+      "height": 2400,
+      "kind": "construction",
+      "caption": {
+        "de": "Bauphase",
+        "en": "Construction phase"
+      }
+    },
+    {
+      "src": "/media/projects/bewegungsbad-bad-wildungen/09.jpg",
+      "width": 1800,
+      "height": 2400,
+      "kind": "construction",
+      "caption": {
+        "de": "Bauphase",
+        "en": "Construction phase"
+      }
+    }
+  ],
+  "de": {
+    "title": "Bewegungsbad Rheumaklinik",
+    "city": "Bad Wildungen",
+    "category": "Sanierung Bewegungsbecken",
+    "facts": [
+      [
+        "Auftraggeber",
+        "Deutsche Rentenversicherung Oldenburg-Bremen"
+      ],
+      [
+        "Bauaufgabe",
+        "Sanierung Bewegungsbecken und Sanitärbereiche"
+      ],
+      [
+        "Leistung",
+        "Generalplanung, HOAI LPH 1–9"
+      ],
+      [
+        "Investition",
+        "1,2 Mio. €"
+      ],
+      [
+        "Fläche",
+        "ca. 405 m²"
+      ],
+      [
+        "Planungs- und Bauzeit",
+        "1 Jahr"
+      ],
+      [
+        "Wiedereröffnung",
+        "April 2020"
+      ]
+    ],
+    "task": [
+      "Die Schwimmhalle der Rheumaklinik war in die Jahre gekommen: Sich lösende Fliesen und eine veraltete Aufbereitungstechnik ließen die Hygienestandards nur noch mit hohem, unwirtschaftlichem Aufwand einhalten. Die sehr transparente, oktogonale Gebäudehülle war dagegen noch in ordentlichem Zustand."
+    ],
+    "approach": [
+      "Die Deutsche Rentenversicherung beauftragte uns mit der Modernisierung und Sanierung der gesamten Anlage einschließlich der Sanitärbereiche als Generalplanungsleistung. Die Hülle blieb erhalten, Becken, Oberflächen und Technik wurden erneuert. Parallel haben wir eine Neubaualternative untersucht, um auch eine langfristig nachhaltige und wirtschaftliche Option bewerten zu können."
+    ]
+  },
+  "en": {
+    "title": "Therapy Pool, Rheumatology Clinic",
+    "city": "Bad Wildungen",
+    "category": "Pool refurbishment",
+    "facts": [
+      [
+        "Client",
+        "Deutsche Rentenversicherung Oldenburg-Bremen"
+      ],
+      [
+        "Building type",
+        "Refurbishment of therapy pool and sanitary areas"
+      ],
+      [
+        "Scope",
+        "General planning, HOAI work stages 1–9"
+      ],
+      [
+        "Investment",
+        "€1.2 million"
+      ],
+      [
+        "Area",
+        "approx. 405 m²"
+      ],
+      [
+        "Planning and construction",
+        "1 year"
+      ],
+      [
+        "Reopening",
+        "April 2020"
+      ]
+    ],
+    "task": [
+      "The clinic's pool hall had reached its age: loose tiles and outdated water treatment meant that hygiene standards could only be maintained with considerable, uneconomical effort. The highly transparent, octagonal building envelope, by contrast, was still in good condition."
+    ],
+    "approach": [
+      "The German Pension Insurance commissioned us with modernising and refurbishing the entire facility, including the sanitary areas, as general planners. The envelope was retained, while the pool, surfaces and building services were renewed. In parallel, we examined a new-build alternative in order to assess a sustainable and economical long-term option as well."
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "slug": "amazonia-tropical-islands",
+  "types": [
+    "Schwimmbäder"
+  ],
+  "services": [
+    "Projektleitung"
+  ],
+  "region": "Brandenburg",
+  "year": 2016,
+  "images": [
+    {
+      "src": "/media/projects/amazonia-tropical-islands/01.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Außenbecken vor der Halle",
+        "en": "Outdoor pool in front of the hangar"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/02.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Außenbecken",
+        "en": "Outdoor pool"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/03.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Übergang zwischen Halle und Außenbereich",
+        "en": "Transition between hall and outdoor area"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/04.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Wildbach",
+        "en": "Wild-water river"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/05.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Gastronomie und Erschließung",
+        "en": "Restaurant and circulation"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/06.jpg",
+      "width": 1920,
+      "height": 1274,
+      "kind": "photo",
+      "caption": {
+        "de": "Außenanlage",
+        "en": "Outdoor grounds"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/07.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Außenbereich mit Halle",
+        "en": "Outdoor area with hangar"
+      }
+    },
+    {
+      "src": "/media/projects/amazonia-tropical-islands/08.jpg",
+      "width": 1920,
+      "height": 1281,
+      "kind": "photo",
+      "caption": {
+        "de": "Außenanlage mit Halle",
+        "en": "Outdoor grounds with hangar"
+      }
+    }
+  ],
+  "de": {
+    "title": "Amazonia, Tropical Islands",
+    "city": "Krausnick",
+    "category": "Erweiterung Außenschwimmbereich",
+    "facts": [
+      [
+        "Bauaufgabe",
+        "Neubau und Erweiterung Außenschwimmbereich mit Außengastronomie"
+      ],
+      [
+        "Leistung",
+        "Projektleitung Sezai I. Candan für den Generalplaner Geising + Böker, HOAI LPH 1–8"
+      ],
+      [
+        "Investition",
+        "10,25 Mio. € netto"
+      ],
+      [
+        "Fläche",
+        "Bau ca. 2.750 m², Außenbereich ca. 30.000 m²"
+      ],
+      [
+        "Planungs- und Bauzeit",
+        "1½ Jahre"
+      ],
+      [
+        "Eröffnung",
+        "Mai 2016"
+      ]
+    ],
+    "task": [
+      "Mit „Amazonia“ wurde die Freizeitbadanlage in der ehemaligen Cargolifter-Halle nach außen erweitert: um einen ganzjährig nutzbaren Wildbach, zwei Außenbecken mit unterschiedlichen Attraktionen und eine neue Außengastronomie."
+    ],
+    "approach": [
+      "Der Wildbach zählt zu den größten Europas. Rund 30.000 m² Außenanlage mit Abenteuerspielplatz und Wasserspielen laden bei schönem Wetter zum Verweilen ein, die neue Außengastronomie ergänzt das Angebot. Im Zuge der Baumaßnahme wurde das vorhandene WC-Gebäude saniert und für die Gäste des Außenbereichs erschlossen. Sezai I. Candan war als Gesamtprojektverantwortlicher für den Generalplaner Geising + Böker tätig."
+    ]
+  },
+  "en": {
+    "title": "Amazonia, Tropical Islands",
+    "city": "Krausnick",
+    "category": "Outdoor pool extension",
+    "facts": [
+      [
+        "Building type",
+        "New outdoor pool area with outdoor restaurant"
+      ],
+      [
+        "Scope",
+        "Project management by Sezai I. Candan for the general planner Geising + Böker, HOAI work stages 1–8"
+      ],
+      [
+        "Investment",
+        "€10.25 million net"
+      ],
+      [
+        "Area",
+        "Buildings approx. 2,750 m², outdoor area approx. 30,000 m²"
+      ],
+      [
+        "Planning and construction",
+        "1½ years"
+      ],
+      [
+        "Opening",
+        "May 2016"
+      ]
+    ],
+    "task": [
+      "“Amazonia” extended the leisure pool inside the former Cargolifter hangar to the outside: with a wild-water river usable all year round, two outdoor pools with different attractions and a new outdoor restaurant."
+    ],
+    "approach": [
+      "The wild-water river is one of the largest in Europe. Around 30,000 m² of outdoor grounds with an adventure playground and water features invite guests to linger in good weather, complemented by the new outdoor restaurant. As part of the works, the existing toilet building was refurbished and opened up to guests of the outdoor area. Sezai I. Candan was responsible for the overall project on behalf of the general planner Geising + Böker."
+    ]
+  }
+}

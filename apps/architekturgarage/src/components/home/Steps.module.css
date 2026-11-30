@@ -1,0 +1,128 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: clamp(16px, 3vw, 48px);
+}
+
+.rule {
+  position: relative;
+  height: 1px;
+  background: var(--ink);
+  margin-bottom: 14px;
+}
+
+.tick {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 1px;
+  height: 13px;
+  background: var(--ink);
+}
+
+.step:first-child .tick::before {
+  content: "";
+}
+
+.step:last-child .rule::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 1px;
+  height: 13px;
+  background: var(--ink);
+}
+
+.num {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.phases {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  font-size: var(--fs-h3);
+}
+
+.short {
+  color: var(--mute);
+  max-width: 34ch;
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.plus {
+  position: relative;
+  width: 11px;
+  height: 11px;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.details[open] .plus::after {
+  transform: rotate(0);
+}
+
+.details summary:hover {
+  color: var(--accent);
+}
+
+.details p {
+  padding-top: 8px;
+  max-width: 40ch;
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .step {
+    padding-right: 0;
+  }
+}

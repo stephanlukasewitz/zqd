@@ -1,0 +1,167 @@
+{
+  "slug": "mehrfamilienhaus-seevetal",
+  "types": [
+    "Wohnen"
+  ],
+  "services": [
+    "Generalplanung"
+  ],
+  "region": "Niedersachsen",
+  "year": 2021,
+  "images": [
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/01.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung",
+        "en": "Rendering"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/02.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung, Straßenansicht",
+        "en": "Rendering, street view"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/03.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung bei Nacht",
+        "en": "Rendering at night"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/04.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung, Lichtschacht",
+        "en": "Rendering, light well"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/05.jpg",
+      "width": 2400,
+      "height": 1350,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung, Eingang",
+        "en": "Rendering, entrance"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/06.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung, Treppenhaus",
+        "en": "Rendering, staircase"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/07.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kind": "rendering",
+      "caption": {
+        "de": "Visualisierung, Linienansicht",
+        "en": "Rendering, line view"
+      }
+    },
+    {
+      "src": "/media/projects/mehrfamilienhaus-seevetal/08.jpg",
+      "width": 1600,
+      "height": 900,
+      "kind": "construction",
+      "caption": {
+        "de": "Baustelle, November 2023",
+        "en": "Construction site, November 2023"
+      }
+    }
+  ],
+  "de": {
+    "title": "Mehrfamilienhaus Seevetal",
+    "city": "Seevetal",
+    "category": "Neubau Mehrfamilienhaus",
+    "facts": [
+      [
+        "Auftraggeber",
+        "Fleestedt Vermietung / Verpachtung GbR"
+      ],
+      [
+        "Bauaufgabe",
+        "Neubau Mehrfamilienhaus, 8 Wohneinheiten"
+      ],
+      [
+        "Leistung",
+        "Generalplanung, HOAI LPH 1–9"
+      ],
+      [
+        "Investition",
+        "ca. 2,6 Mio. €"
+      ],
+      [
+        "Fläche",
+        "BGF ca. 1.150 m²"
+      ],
+      [
+        "Baubeginn",
+        "Frühjahr 2021"
+      ]
+    ],
+    "task": [
+      "In Seevetal entsteht ein unterkellertes Mehrfamilienhaus mit acht Wohneinheiten und elf Stellplätzen. Das Haus soll das Grundstück wirtschaftlich nutzen und sich zugleich selbstverständlich in die nachbarschaftliche Bebauung einfügen."
+    ],
+    "approach": [
+      "Je Vollgeschoss liegen drei Wohnungen, im Dachgeschoss zwei; jede Wohnung erhält an der Südfassade einen Balkon oder eine Terrasse. Ein Walmdach mit 11 m Firsthöhe und 6 m Traufhöhe nimmt den Maßstab der Umgebung auf, Gauben machen das Dachgeschoss voll nutzbar. Im Keller liegen Technik-, Wasch- und Abstellräume. Mit 307 m² Grundfläche ist das Haus der Gebäudeklasse 3 zugeordnet."
+    ]
+  },
+  "en": {
+    "title": "Apartment Building Seevetal",
+    "city": "Seevetal",
+    "category": "New apartment building",
+    "facts": [
+      [
+        "Client",
+        "Fleestedt Vermietung / Verpachtung GbR"
+      ],
+      [
+        "Building type",
+        "New apartment building, 8 units"
+      ],
+      [
+        "Scope",
+        "General planning, HOAI work stages 1–9"
+      ],
+      [
+        "Investment",
+        "approx. €2.6 million"
+      ],
+      [
+        "Area",
+        "GFA approx. 1,150 m²"
+      ],
+      [
+        "Start of construction",
+        "Spring 2021"
+      ]
+    ],
+    "task": [
+      "In Seevetal, south of Hamburg, a new apartment building with a basement, eight units and eleven parking spaces is being built. The building had to make economical use of the plot while fitting naturally into the surrounding neighbourhood."
+    ],
+    "approach": [
+      "Each full storey holds three apartments, the attic storey two; every unit has a balcony or terrace on the south façade. A hipped roof – 11 m to the ridge, 6 m to the eaves – picks up the scale of the neighbouring houses, while dormers make the attic fully usable. Plant, laundry and storage rooms are located in the basement. With a footprint of 307 m², the building falls into building class 3."
+    ]
+  }
+}

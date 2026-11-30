@@ -1,0 +1,125 @@
+{
+  "slug": "arborea-marina-resort",
+  "types": [
+    "Gewerbe"
+  ],
+  "services": [
+    "Projektleitung"
+  ],
+  "region": "Schleswig-Holstein",
+  "year": 2018,
+  "images": [
+    {
+      "src": "/media/projects/arborea-marina-resort/01.jpg",
+      "width": 1345,
+      "height": 764,
+      "kind": "photo",
+      "caption": {
+        "de": "Hotel am Yachthafen",
+        "en": "Hotel at the marina"
+      }
+    },
+    {
+      "src": "/media/projects/arborea-marina-resort/02.jpg",
+      "width": 661,
+      "height": 500,
+      "kind": "photo",
+      "caption": {
+        "de": "Gebäudeecke mit verglastem Erdgeschoss",
+        "en": "Corner with glazed ground floor"
+      }
+    },
+    {
+      "src": "/media/projects/arborea-marina-resort/03.jpg",
+      "width": 660,
+      "height": 500,
+      "kind": "construction",
+      "caption": {
+        "de": "Bauphase",
+        "en": "Construction phase"
+      }
+    }
+  ],
+  "de": {
+    "title": "Arborea Marina Resort",
+    "city": "Neustadt in Holstein",
+    "category": "Neubau Hotel",
+    "facts": [
+      [
+        "Auftraggeber",
+        "Ancora Marina GmbH & Co. KG"
+      ],
+      [
+        "Bauaufgabe",
+        "Neubau Hotel mit Gastronomie- und Wellnessbereich, 124 Zimmer und Suiten"
+      ],
+      [
+        "Leistung",
+        "Gesamtprojektleitung Sezai I. Candan für den Generalplaner Geising + Böker, HOAI LPH 1–8"
+      ],
+      [
+        "Investition",
+        "33 Mio. €"
+      ],
+      [
+        "Fläche",
+        "Bau ca. 9.400 m², Außenbereich ca. 12.000 m²"
+      ],
+      [
+        "Planungs- und Bauzeit",
+        "2 Jahre"
+      ],
+      [
+        "Eröffnung",
+        "Frühjahr 2018"
+      ]
+    ],
+    "task": [
+      "Der größte private Fünf-Sterne-Yachthafen Nordeuropas sollte sein Angebot um ein Hotel ergänzen: 124 Doppelzimmer und Suiten, ein exklusiver Gastronomie- und Wellnessbereich sowie ein Veranstaltungs- und Tagungsbereich, der das Haus einem großen Kundenkreis öffnet."
+    ],
+    "approach": [
+      "Die Lage zwischen Hafen, Salzwiesen und Ostsee bestimmt den Entwurf: Das Haus öffnet sich mit Rundumblicken in den Hafen, über die Salzwiesen und direkt zur See. Als Vier-Sterne-Freizeithotel spricht es ein breites Publikum an und lädt zur aktiven Erholung ein. Sezai I. Candan verantwortete die Gesamtprojektleitung für den Generalplaner Geising + Böker."
+    ]
+  },
+  "en": {
+    "title": "Arborea Marina Resort",
+    "city": "Neustadt in Holstein",
+    "category": "New hotel",
+    "facts": [
+      [
+        "Client",
+        "Ancora Marina GmbH & Co. KG"
+      ],
+      [
+        "Building type",
+        "New hotel with restaurant and spa, 124 rooms and suites"
+      ],
+      [
+        "Scope",
+        "Overall project management by Sezai I. Candan for the general planner Geising + Böker, HOAI work stages 1–8"
+      ],
+      [
+        "Investment",
+        "€33 million"
+      ],
+      [
+        "Area",
+        "Buildings approx. 9,400 m², outdoor area approx. 12,000 m²"
+      ],
+      [
+        "Planning and construction",
+        "2 years"
+      ],
+      [
+        "Opening",
+        "Spring 2018"
+      ]
+    ],
+    "task": [
+      "Northern Europe's largest private five-star marina wanted to complement its offer with a hotel: 124 double rooms and suites, an exclusive restaurant and spa, and an events and conference area that opens the house to a wide range of guests."
+    ],
+    "approach": [
+      "The site between harbour, salt marshes and the Baltic Sea shapes the design: the building opens up to panoramic views across the marina, over the salt marshes and straight out to sea. As a four-star leisure hotel it addresses a broad audience and invites active relaxation. Sezai I. Candan was in charge of overall project management for the general planner Geising + Böker."
+    ]
+  }
+}

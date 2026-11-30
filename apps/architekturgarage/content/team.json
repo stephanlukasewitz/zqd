@@ -1,0 +1,259 @@
+{
+  "people": [
+    {
+      "id": "sezai-ilker-candan",
+      "name": "Sezai Ilker Candan",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/sezai-ilker-candan.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "atacan-candan",
+      "name": "Atacan Candan",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/atacan-candan.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "alexander-weise",
+      "name": "Alexander Weise",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/alexander-weise.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "bettina-stolzenburg",
+      "name": "Bettina Stolzenburg",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/bettina-stolzenburg.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "christof-knoblauch",
+      "name": "Christof Knoblauch",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/christof-knoblauch.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "daniel-ilunga-matthiesen",
+      "name": "Daniel Ilunga Matthiesen",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/daniel-ilunga-matthiesen.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "irem-nur-oeksel",
+      "name": "Irem Nur Öksel",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/irem-nur-oeksel.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "phillip-neise",
+      "name": "Phillip Neise",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/phillip-neise.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "sena-akay",
+      "name": "Sena Akay",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/sena-akay.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "tugce-nur-cetin",
+      "name": "Tuğçe Nur Çetin",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/tugce-nur-cetin.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "paul",
+      "name": "Paul",
+      "role": {
+        "de": "Bürohund",
+        "en": "Office dog"
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/paul.jpg",
+        "width": 960,
+        "height": 1200
+      },
+      "visible": true
+    },
+    {
+      "id": "franziska-gross",
+      "name": "Franziska Groß",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": null,
+      "visible": false
+    },
+    {
+      "id": "nickels-stolzenberg",
+      "name": "Nickels Stolzenberg",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": null,
+      "visible": false
+    },
+    {
+      "id": "serap-candan",
+      "name": "Serap Candan",
+      "role": {
+        "de": "",
+        "en": ""
+      },
+      "degree": {
+        "de": "",
+        "en": ""
+      },
+      "email": "",
+      "image": null,
+      "visible": false
+    }
+  ],
+  "partners": []
+}

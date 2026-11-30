@@ -1,0 +1,125 @@
+{
+  "slug": "elbschloss-pflege",
+  "types": [
+    "Umbau & Ausbau"
+  ],
+  "services": [
+    "Generalplanung"
+  ],
+  "region": "Hamburg",
+  "year": 2006,
+  "images": [
+    {
+      "src": "/media/projects/elbschloss-pflege/01.jpg",
+      "width": 1363,
+      "height": 762,
+      "kind": "photo",
+      "caption": {
+        "de": "Wintergarten mit japanischem Garten",
+        "en": "Conservatory with Japanese garden"
+      }
+    },
+    {
+      "src": "/media/projects/elbschloss-pflege/02.jpg",
+      "width": 728,
+      "height": 550,
+      "kind": "photo",
+      "caption": {
+        "de": "Gemeinschaftsküche",
+        "en": "Shared kitchen"
+      }
+    },
+    {
+      "src": "/media/projects/elbschloss-pflege/03.jpg",
+      "width": 418,
+      "height": 551,
+      "kind": "photo",
+      "caption": {
+        "de": "Flur mit Aquarium",
+        "en": "Corridor with aquarium"
+      }
+    }
+  ],
+  "de": {
+    "title": "Erweiterung Pflegebereich Elbschloss-Residenz",
+    "city": "Hamburg",
+    "category": "Erweiterung Pflegeeinrichtung",
+    "facts": [
+      [
+        "Auftraggeber",
+        "Hoechst Pensionskasse"
+      ],
+      [
+        "Bauaufgabe",
+        "Erweiterung Pflegeeinrichtung, Wintergarten"
+      ],
+      [
+        "Leistung",
+        "Generalplanung, HOAI LPH 1–9 – Gesamtprojektleitung für Geising + Böker"
+      ],
+      [
+        "Investition",
+        "600.000 €"
+      ],
+      [
+        "Fläche",
+        "ca. 115 m²"
+      ],
+      [
+        "Planungs- und Bauzeit",
+        "1½ Jahre"
+      ],
+      [
+        "Eröffnung",
+        "Herbst 2006"
+      ]
+    ],
+    "task": [
+      "Der Anteil schwerstpflegebedürftiger und demenziell veränderter Bewohnerinnen und Bewohner war deutlich gestiegen – es fehlten geeignete Therapie-, Beschäftigungs- und Speiseräume. Auf Anregung der Heimaufsicht sollte die Anlage um einen Wintergarten erweitert werden."
+    ],
+    "approach": [
+      "Der Wintergarten steht auf dem bereits versiegelten Tiefgaragendach: ohne zusätzliche Versiegelung und ohne Änderung der Grundflächenzahl. Ein Gründach ersetzt die frühere Terrassenfläche durch eine begrünte Konstruktion. In der Höhe ordnet sich der Anbau dem vorhandenen Verbindungsbau unter und ist von der Straße aus kaum wahrnehmbar. Zwischen Anbau und Verbindungsgang ist ein japanischer Garten entstanden."
+    ]
+  },
+  "en": {
+    "title": "Care Wing Extension, Elbschloss Residence",
+    "city": "Hamburg",
+    "category": "Care facility extension",
+    "facts": [
+      [
+        "Client",
+        "Hoechst Pensionskasse"
+      ],
+      [
+        "Building type",
+        "Care facility extension, conservatory"
+      ],
+      [
+        "Scope",
+        "General planning, HOAI work stages 1–9 – overall project management for Geising + Böker"
+      ],
+      [
+        "Investment",
+        "€600,000"
+      ],
+      [
+        "Area",
+        "approx. 115 m²"
+      ],
+      [
+        "Planning and construction",
+        "1½ years"
+      ],
+      [
+        "Opening",
+        "Autumn 2006"
+      ]
+    ],
+    "task": [
+      "The share of residents with severe care needs and dementia had risen sharply, and the residence lacked suitable therapy, activity and dining rooms. Prompted by the care home supervisory authority, the facility was to be extended with a conservatory."
+    ],
+    "approach": [
+      "The conservatory sits on the already sealed roof of the underground car park – without additional soil sealing and without changing the permitted site coverage. A green roof replaces the former terrace with a planted construction. In height, the extension is subordinate to the existing link building and is barely visible from the street. A Japanese garden has been created between the extension and the connecting corridor."
+    ]
+  }
+}

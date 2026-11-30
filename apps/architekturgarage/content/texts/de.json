@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Architekturgarage – Architektur und Generalplanung",
+    "description": "Architekturgarage, eine Marke der ZQD GmbH in Hamburg: Architektur und Generalplanung – vom kleinen Ausbau bis zum großen Bauvorhaben.",
+    "projects": { "title": "Projekte", "description": "Ausgewählte Projekte der Architekturgarage: Wohnen, Gewerbe, Umbau & Ausbau und Schwimmbäder." },
+    "team": { "title": "Team", "description": "Die Menschen hinter der Architekturgarage." },
+    "contact": { "title": "Kontakt", "description": "Sprechen wir über Ihr Vorhaben – Architekturgarage, Große Elbstraße 131, Hamburg." },
+    "imprint": { "title": "Impressum" },
+    "privacy": { "title": "Datenschutz", "heading": "Datenschutz­erklärung" }
+  },
+  "nav": [
+    { "href": "/projekte", "label": "Projekte" },
+    { "href": "/team", "label": "Team" },
+    { "href": "/kontakt", "label": "Kontakt" }
+  ],
+  "ui": {
+    "skip": "Zum Inhalt springen",
+    "home": "Startseite",
+    "homeLink": "Architekturgarage – zur Startseite",
+    "menu": "Menü",
+    "close": "Schließen",
+    "language": "Sprache",
+    "image": "Bild",
+    "of": "von",
+    "prev": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "share": "Link kopieren",
+    "copied": "Link kopiert",
+    "back": "Zurück zur Übersicht",
+    "allProjects": "Alle Projekte",
+    "plan": "Plan",
+    "rendering": "Visualisierung"
+  },
+  "home": {
+    "claim": "Erfahrung als Fundament. Entwicklung als Anspruch.",
+    "message": "Wir denken Lebensräume weiter.",
+    "services": "Architektur und Generalplanung – vom kleinen Ausbau bis zum großen Bauvorhaben.",
+    "ctaProjects": "Projekte entdecken",
+    "ctaApproach": "Unseren Planungsansatz kennenlernen",
+    "latest": "Ausgewählte Projekte",
+    "philosophy": {
+      "label": "Planungsphilosophie",
+      "title": "Was unsere Planung prägt.",
+      "lead": "Gute Architektur beginnt mit dem Verständnis für Menschen, Räume und ihre Anforderungen.",
+      "text": [
+        "Wir verbinden Funktionalität, Gestaltung und Verantwortung zu durchdachten Lösungen, die nicht nur heute überzeugen, sondern auch morgen Bestand haben.",
+        "Dabei hinterfragen wir Gewohntes, entwickeln neue Perspektiven und schaffen Raum für individuelle Ideen."
+      ],
+      "words": ["Klarheit.", "Verantwortung.", "Weitblick."]
+    },
+    "scale": {
+      "label": "Kernkompetenz",
+      "title": "Architektur in jedem Maßstab.",
+      "text": [
+        "Vom kleinen Ausbau bis zum komplexen Bauvorhaben – wir entwickeln Architektur, die sich an den Anforderungen ihrer Nutzung orientiert.",
+        "Ob Wohnungsbau, Gewerbeimmobilien, öffentliche Gebäude, Schwimmbäder oder die Weiterentwicklung bestehender Bausubstanz: Jedes Projekt verlangt nach einer individuellen Lösung."
+      ],
+      "closing": "Unterschiedliche Aufgaben. Ein gemeinsamer Anspruch an Qualität.",
+      "fields": ["Wohnen", "Gewerbe", "Umbau & Ausbau", "Öffentliche Bauten", "Schwimmbäder"],
+      "link": "Architekturprojekte entdecken"
+    },
+    "steps": {
+      "label": "Leistungsweg",
+      "title": "Aus Ideen wird Architektur.",
+      "text": [
+        "Jedes Bauvorhaben beginnt mit einer Vision. Wir begleiten den gesamten Planungsprozess – von der ersten Beratung und Konzeptentwicklung über die Entwurfs- und Ausführungsplanung bis zur baulichen Umsetzung.",
+        "Dabei verbinden wir kreative Ansätze mit technischem Verständnis, wirtschaftlichem Denken und einer strukturierten Planung."
+      ],
+      "closing": "Durchdacht von Anfang an. Konsequent bis ins Detail.",
+      "more": "Details",
+      "items": [
+        { "title": "Beratung & Konzeption", "short": "Bedarf, Machbarkeit, Varianten, Bestandsaufnahme und erste Ideen.", "detail": "Wir klären mit Ihnen Ziele, Raumprogramm und Rahmenbedingungen, prüfen Grundstück oder Bestand und zeigen in Varianten, was möglich ist – als belastbare Grundlage für Ihre Entscheidung.", "phases": "Beratung · Konzept" },
+        { "title": "Entwurf & Planung", "short": "Grundlagen, Entwurf, Genehmigungs- und Ausführungsplanung.", "detail": "Aus dem Konzept entsteht ein abgestimmter Entwurf, der zur Genehmigung geführt und bis ins Detail ausgearbeitet wird – im Leistungsbild nach HOAI, soweit beauftragt.", "phases": "HOAI LPH 1–5" },
+        { "title": "Ausschreibung & Realisierung", "short": "Vergabe, Bauüberwachung und Objektbetreuung.", "detail": "Wir bereiten die Vergabe vor, wirken bei ihr mit, überwachen die Ausführung auf der Baustelle und begleiten das Gebäude über die Fertigstellung hinaus – soweit beauftragt.", "phases": "HOAI LPH 6–9" }
+      ]
+    },
+    "general": {
+      "label": "Generalplanung",
+      "title": "Ein Projekt. Viele Disziplinen. Ein gemeinsames Ziel.",
+      "lead": "Gute Architektur entsteht im Zusammenspiel unterschiedlicher Kompetenzen.",
+      "text": [
+        "Als Generalplaner koordinieren wir die beteiligten Fachdisziplinen und führen gestalterische, technische und funktionale Anforderungen zu einem abgestimmten Gesamtkonzept zusammen.",
+        "So schaffen wir Klarheit in komplexen Planungsprozessen und behalten das Ganze im Blick."
+      ],
+      "disciplines": ["Architektur", "Tragwerksplanung", "Technische Gebäudeausrüstung", "Freianlagenplanung"],
+      "center": "Generalplanung",
+      "teamLink": "Die Menschen hinter unserer Planung kennenlernen"
+    }
+  },
+  "projects": {
+    "title": "Unsere Projekte",
+    "lead": "Ideen werden Räume. Räume werden Wirklichkeit.",
+    "text": "Jedes Projekt erzählt seine eigene Geschichte – geprägt von individuellen Anforderungen, besonderen Herausforderungen und durchdachten Lösungen.",
+    "search": "Projekt, Gebäude oder Ort suchen …",
+    "searchLabel": "Projekte durchsuchen",
+    "filters": { "type": "Bauaufgabe", "service": "Leistung", "region": "Ort" },
+    "all": "Alle",
+    "reset": "Zurücksetzen",
+    "count": "{n} Projekte",
+    "countOne": "1 Projekt",
+    "empty": "Kein Projekt passt zu dieser Auswahl.",
+    "more": "Weitere Projekte anzeigen",
+    "task": "Die Aufgabe.",
+    "approach": "Unser Ansatz.",
+    "facts": "Eckdaten",
+    "place": "Ort",
+    "year": "Jahr"
+  },
+  "values": {
+    "types": { "Wohnen": "Wohnen", "Gewerbe": "Gewerbe", "Umbau & Ausbau": "Umbau & Ausbau", "Öffentliche Bauten": "Öffentliche Bauten", "Schwimmbäder": "Schwimmbäder" },
+    "services": { "Beratung": "Beratung", "Konzeption": "Konzeption", "Architektur": "Architektur", "Generalplanung": "Generalplanung", "Projektleitung": "Projektleitung" },
+    "regions": { "Hamburg": "Hamburg", "Schleswig-Holstein": "Schleswig-Holstein", "Niedersachsen": "Niedersachsen", "Nordrhein-Westfalen": "Nordrhein-Westfalen", "Hessen": "Hessen", "Brandenburg": "Brandenburg" }
+  },
+  "team": {
+    "title": "Erfahrung verbindet. Neue Perspektiven bewegen.",
+    "sub": "Die Menschen hinter der Architekturgarage.",
+    "intro": "Gute Architektur ist Teamarbeit. Unterschiedliche Erfahrungen, Kompetenzen und Denkweisen bilden die Grundlage für gemeinsame Lösungen.",
+    "label": "Unser Team",
+    "heading": "Menschen. Ideen. Architektur.",
+    "text": [
+      "Hinter jedem Projekt stehen Menschen, die ihre Erfahrung, ihre Ideen und ihre Leidenschaft für Architektur einbringen.",
+      "Wir verbinden gewachsenes Wissen mit neuen Perspektiven und entwickeln uns gemeinsam mit unseren Aufgaben weiter."
+    ],
+    "count": "{n} Menschen, ein Bürohund"
+  },
+  "contact": {
+    "title": "Jede gute Idee beginnt mit einem Gespräch.",
+    "text": "Sie planen einen Neubau, möchten Bestehendes weiterentwickeln oder haben eine erste Idee? Wir freuen uns darauf, Ihre Vorstellungen kennenzulernen und gemeinsam neue Perspektiven zu entwickeln.",
+    "formTitle": "Erzählen Sie uns von Ihrem Vorhaben.",
+    "formText": "Ob erste Überlegung oder bereits konkrete Planung – beschreiben Sie uns Ihr Projekt. Wir setzen uns mit Ihnen in Verbindung.",
+    "direct": "Direkter Kontakt",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "office": "Büro",
+    "route": "Route planen",
+    "mapLabel": "Karte: Standort des Büros in Hamburg-Altona"
+  },
+  "form": {
+    "name": "Name",
+    "company": "Unternehmen",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "location": "Ort des Vorhabens",
+    "type": "Bauaufgabe",
+    "types": { "Wohnen": "Wohnen", "Gewerbe": "Gewerbe", "Umbau & Ausbau": "Umbau & Ausbau", "Öffentliche Bauten": "Öffentliche Bauten", "Schwimmbad": "Schwimmbad", "Sonstiges": "Sonstiges" },
+    "message": "Nachricht",
+    "optional": "optional",
+    "consentA": "Ich habe die",
+    "consentLink": "Datenschutzerklärung",
+    "consentB": "gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.",
+    "required": "* Pflichtfeld",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "thanks": "Vielen Dank für Ihre Nachricht.",
+    "thanksText": "Ihre Anfrage wurde erfolgreich übermittelt. Wir freuen uns auf den Austausch mit Ihnen."
+  },
+  "formErrors": {
+    "name": "Bitte geben Sie Ihren Namen an.",
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+    "message": "Bitte beschreiben Sie kurz Ihr Vorhaben.",
+    "consent": "Bitte bestätigen Sie die Datenschutzerklärung.",
+    "notConfigured": "Das Formular ist noch nicht eingerichtet. Bitte schreiben Sie uns direkt an",
+    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an"
+  },
+  "footer": {
+    "contact": "Kontakt & Anfahrt",
+    "nav": "Navigation",
+    "correspondence": "Korrespondenz",
+    "legal": "Rechtliches",
+    "rights": "ZQD GmbH"
+  },
+  "legal": { "note": "" },
+  "notFound": { "title": "Diese Seite gibt es nicht.", "text": "Die Adresse ist falsch oder die Seite wurde verschoben.", "home": "Zur Startseite" }
+}

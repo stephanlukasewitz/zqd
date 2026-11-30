@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Architekturgarage – Architecture and General Planning",
+    "description": "Architekturgarage, a brand of ZQD GmbH in Hamburg: architecture and general planning – from small fit-outs to large building projects.",
+    "projects": { "title": "Projects", "description": "Selected projects by Architekturgarage: residential, commercial, conversions and swimming pools." },
+    "team": { "title": "Team", "description": "The people behind Architekturgarage." },
+    "contact": { "title": "Contact", "description": "Let's talk about your project – Architekturgarage, Große Elbstraße 131, Hamburg." },
+    "imprint": { "title": "Imprint" },
+    "privacy": { "title": "Privacy", "heading": "Privacy policy" }
+  },
+  "nav": [
+    { "href": "/projekte", "label": "Projects" },
+    { "href": "/team", "label": "Team" },
+    { "href": "/kontakt", "label": "Contact" }
+  ],
+  "ui": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "homeLink": "Architekturgarage – home",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "image": "Image",
+    "of": "of",
+    "prev": "Previous image",
+    "next": "Next image",
+    "share": "Copy link",
+    "copied": "Link copied",
+    "back": "Back to overview",
+    "allProjects": "All projects",
+    "plan": "Plan",
+    "rendering": "Rendering"
+  },
+  "home": {
+    "claim": "Built on experience. Driven to evolve.",
+    "message": "Rethinking spaces for living.",
+    "services": "Architecture and general planning – from small fit-outs to large building projects.",
+    "ctaProjects": "Explore our projects",
+    "ctaApproach": "Discover our approach to planning",
+    "latest": "Selected projects",
+    "philosophy": {
+      "label": "Planning philosophy",
+      "title": "What shapes our work.",
+      "lead": "Good architecture begins with an understanding of people, spaces and what they require.",
+      "text": [
+        "We bring function, design and responsibility together in well-considered solutions that convince not only today but stand the test of time.",
+        "In doing so, we question the familiar, open up new perspectives and leave room for individual ideas."
+      ],
+      "words": ["Clarity.", "Responsibility.", "Foresight."]
+    },
+    "scale": {
+      "label": "Core competence",
+      "title": "Architecture at every scale.",
+      "text": [
+        "From small fit-outs to complex building projects – we develop architecture that is guided by the needs of its use.",
+        "Whether housing, commercial property, public buildings, swimming pools or the further development of existing buildings: every project calls for an individual solution."
+      ],
+      "closing": "Different tasks. One shared standard of quality.",
+      "fields": ["Residential", "Commercial", "Conversion & fit-out", "Public buildings", "Swimming pools"],
+      "link": "Explore our architecture projects"
+    },
+    "steps": {
+      "label": "From idea to building",
+      "title": "Turning ideas into architecture.",
+      "text": [
+        "Every building project begins with a vision. We accompany the entire planning process – from initial advice and concept development through design and detailed planning to construction.",
+        "Throughout, we combine creative approaches with technical understanding, economic thinking and structured planning."
+      ],
+      "closing": "Considered from the start. Consistent down to the detail.",
+      "more": "Details",
+      "items": [
+        { "title": "Consulting & concept", "short": "Requirements, feasibility, options, surveys of existing buildings and first ideas.", "detail": "Together with you, we clarify goals, brief and constraints, assess the site or existing building and show in options what is possible – a solid basis for your decision.", "phases": "Consulting · Concept" },
+        { "title": "Design & planning", "short": "Basic evaluation, design, planning permission and detailed design.", "detail": "The concept is developed into a coordinated design, taken through the permit process and worked out in detail – following the German HOAI scope of services, as commissioned.", "phases": "HOAI stages 1–5" },
+        { "title": "Tendering & construction", "short": "Tendering, site supervision and aftercare.", "detail": "We prepare and support the tendering process, supervise the works on site and look after the building beyond completion – as commissioned.", "phases": "HOAI stages 6–9" }
+      ]
+    },
+    "general": {
+      "label": "General planning",
+      "title": "One project. Many disciplines. One shared goal.",
+      "lead": "Good architecture emerges from the interplay of different skills.",
+      "text": [
+        "As general planners, we coordinate all disciplines involved and bring design, technical and functional requirements together into one coordinated overall concept.",
+        "This creates clarity in complex planning processes – and keeps the whole in view."
+      ],
+      "disciplines": ["Architecture", "Structural engineering", "Building services", "Landscape design"],
+      "center": "General planning",
+      "teamLink": "Meet the people behind our planning"
+    }
+  },
+  "projects": {
+    "title": "Our projects",
+    "lead": "Ideas become spaces. Spaces become reality.",
+    "text": "Every project tells its own story – shaped by individual requirements, particular challenges and well-considered solutions.",
+    "search": "Search by project, building or place …",
+    "searchLabel": "Search projects",
+    "filters": { "type": "Building type", "service": "Scope", "region": "Location" },
+    "all": "All",
+    "reset": "Reset",
+    "count": "{n} projects",
+    "countOne": "1 project",
+    "empty": "No project matches this selection.",
+    "more": "Show more projects",
+    "task": "The task.",
+    "approach": "Our approach.",
+    "facts": "Key facts",
+    "place": "Location",
+    "year": "Year"
+  },
+  "values": {
+    "types": { "Wohnen": "Residential", "Gewerbe": "Commercial", "Umbau & Ausbau": "Conversion & fit-out", "Öffentliche Bauten": "Public buildings", "Schwimmbäder": "Swimming pools" },
+    "services": { "Beratung": "Consulting", "Konzeption": "Concept", "Architektur": "Architecture", "Generalplanung": "General planning", "Projektleitung": "Project management" },
+    "regions": { "Hamburg": "Hamburg", "Schleswig-Holstein": "Schleswig-Holstein", "Niedersachsen": "Lower Saxony", "Nordrhein-Westfalen": "North Rhine-Westphalia", "Hessen": "Hesse", "Brandenburg": "Brandenburg" }
+  },
+  "team": {
+    "title": "Experience connects. New perspectives move us forward.",
+    "sub": "The people behind Architekturgarage.",
+    "intro": "Good architecture is teamwork. Different experiences, skills and ways of thinking form the basis for shared solutions.",
+    "label": "Our team",
+    "heading": "People. Ideas. Architecture.",
+    "text": [
+      "Behind every project are people who contribute their experience, their ideas and their passion for architecture.",
+      "We combine long-standing knowledge with new perspectives and grow together with the tasks we take on."
+    ],
+    "count": "{n} people, one office dog"
+  },
+  "contact": {
+    "title": "Every good idea starts with a conversation.",
+    "text": "Planning a new building, looking to develop an existing one, or just have a first idea? We look forward to hearing about your plans and developing new perspectives together.",
+    "formTitle": "Tell us about your project.",
+    "formText": "Whether it's an initial thought or an already concrete plan – describe your project and we will get back to you.",
+    "direct": "Direct contact",
+    "phone": "Phone",
+    "email": "Email",
+    "office": "Office",
+    "route": "Plan your route",
+    "mapLabel": "Map: office location in Hamburg-Altona"
+  },
+  "form": {
+    "name": "Name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Project location",
+    "type": "Building type",
+    "types": { "Wohnen": "Residential", "Gewerbe": "Commercial", "Umbau & Ausbau": "Conversion & fit-out", "Öffentliche Bauten": "Public building", "Schwimmbad": "Swimming pool", "Sonstiges": "Other" },
+    "message": "Message",
+    "optional": "optional",
+    "consentA": "I have read the",
+    "consentLink": "privacy policy",
+    "consentB": "and agree to my details being processed to handle my enquiry.",
+    "required": "* Required",
+    "send": "Send enquiry",
+    "sending": "Sending …",
+    "thanks": "Thank you for your message.",
+    "thanksText": "Your enquiry has been sent successfully. We look forward to talking with you."
+  },
+  "formErrors": {
+    "name": "Please enter your name.",
+    "email": "Please enter a valid email address.",
+    "message": "Please briefly describe your project.",
+    "consent": "Please confirm the privacy policy.",
+    "notConfigured": "The form has not been set up yet. Please write to us directly at",
+    "failed": "Your message could not be sent. Please try again or write to us at"
+  },
+  "footer": {
+    "contact": "Contact & directions",
+    "nav": "Navigation",
+    "correspondence": "Correspondence",
+    "legal": "Legal",
+    "rights": "ZQD GmbH"
+  },
+  "legal": { "note": "The legally binding version of this page is available in German only." },
+  "notFound": { "title": "This page does not exist.", "text": "The address is wrong or the page has moved.", "home": "Back to home" }
+}

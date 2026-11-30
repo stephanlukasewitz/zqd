@@ -1,0 +1,107 @@
+{
+  "slug": "elbschloss-wellness",
+  "types": [
+    "Schwimmbäder"
+  ],
+  "services": [
+    "Generalplanung"
+  ],
+  "region": "Hamburg",
+  "year": 2004,
+  "images": [
+    {
+      "src": "/media/projects/elbschloss-wellness/01.jpg",
+      "width": 1363,
+      "height": 840,
+      "kind": "photo",
+      "caption": {
+        "de": "Schwimmhalle",
+        "en": "Pool hall"
+      }
+    },
+    {
+      "src": "/media/projects/elbschloss-wellness/02.jpg",
+      "width": 607,
+      "height": 487,
+      "kind": "model",
+      "caption": {
+        "de": "Modell",
+        "en": "Model"
+      }
+    }
+  ],
+  "de": {
+    "title": "Wellnessanlage Elbschloss-Residenz",
+    "city": "Hamburg",
+    "category": "Seniorengerechte Wellnessanlage",
+    "facts": [
+      [
+        "Bauaufgabe",
+        "Wellnessanlage mit Schwimmbecken, Sauna, Beauty und Fitness"
+      ],
+      [
+        "Leistung",
+        "Generalplanung, HOAI LPH 1–9 – Gesamtprojektleitung für Geising + Böker"
+      ],
+      [
+        "Investition",
+        "4,0 Mio. €"
+      ],
+      [
+        "Fläche",
+        "ca. 1.315 m²"
+      ],
+      [
+        "Planungs- und Bauzeit",
+        "2½ Jahre"
+      ],
+      [
+        "Eröffnung",
+        "Sommer 2004"
+      ]
+    ],
+    "task": [
+      "Als Ergänzung der Elbschloss-Residenz sollte eine der ersten seniorengerechten Wellnessanlagen Deutschlands entstehen: mit Schwimmbecken und Attraktionen, Sauna und Saunagarten, Beauty, Fitness und Massage – auch für Bewohnerinnen und Bewohner, die auf Pflege angewiesen sind."
+    ],
+    "approach": [
+      "Der Baukörper fügt sich so in das Gelände ein, dass das Ensemble der Residenz ungestört bleibt; der vorhandene unterirdische Verbindungsgang zwischen den Häusern wurde in die Erschließung einbezogen. Schwerpunkt ist der Beautybereich mit Friseur und fünf Behandlungsräumen. Der Fitnessbereich bietet einen Gymnastikraum mit punktelastischem Boden sowie Geräte, die speziell für ältere Menschen konzipiert sind."
+    ]
+  },
+  "en": {
+    "title": "Spa, Elbschloss Residence",
+    "city": "Hamburg",
+    "category": "Spa designed for seniors",
+    "facts": [
+      [
+        "Building type",
+        "Spa with pool, sauna, beauty and fitness areas"
+      ],
+      [
+        "Scope",
+        "General planning, HOAI work stages 1–9 – overall project management for Geising + Böker"
+      ],
+      [
+        "Investment",
+        "€4.0 million"
+      ],
+      [
+        "Area",
+        "approx. 1,315 m²"
+      ],
+      [
+        "Planning and construction",
+        "2½ years"
+      ],
+      [
+        "Opening",
+        "Summer 2004"
+      ]
+    ],
+    "task": [
+      "As an addition to the Elbschloss senior residence, one of Germany's first spas designed specifically for older people was to be created: with a pool and water features, sauna and sauna garden, beauty, fitness and massage – also for residents who depend on care."
+    ],
+    "approach": [
+      "The new building is set into the grounds so that the ensemble of the residence remains undisturbed; the existing underground corridor between the houses was incorporated into the access concept. The focus is on the beauty area with a hairdresser and five treatment rooms. The fitness area offers a gym with a sprung floor and equipment designed especially for older people."
+    ]
+  }
+}
