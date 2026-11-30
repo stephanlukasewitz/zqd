@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getSite } from "@/lib/sites";
+import { requireSite } from "@/lib/sites";
 import { getProjects, readJSON } from "@/lib/content";
 
 export default async function Overview({ params }) {
-  const site = getSite((await params).site);
+  const site = await requireSite((await params).site);
   const [projects, team] = await Promise.all([getProjects(site), readJSON(site, "team.json", { people: [], partners: [] })]);
   const untranslated = projects.filter((p) => !p.en?.text?.length || !p.tr?.text?.length).length;
   const cards = [

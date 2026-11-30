@@ -1,11 +1,11 @@
-import { getSite } from "@/lib/sites";
+import { requireSite } from "@/lib/sites";
 import { getProjects, readJSON, homeUsage } from "@/lib/content";
 import ProjectList from "./ProjectList";
 
 export const metadata = { title: "Projekte" };
 
 export default async function Projects({ params }) {
-  const site = getSite((await params).site);
+  const site = await requireSite((await params).site);
   const [projects, home] = await Promise.all([getProjects(site), readJSON(site, "home.json", {})]);
   const rows = projects.map((p) => ({
     slug: p.slug,

@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { saveProject } from "../../actions";
+import { saveProject, deleteProject } from "../../actions";
 import LangTabs from "@/components/LangTabs";
 import ImageList from "@/components/ImageList";
 import SaveBar, { notifySaved } from "@/components/SaveBar";
 import { forSave } from "@/components/media";
-import { toast } from "@/components/ui";
+import { Spinner, confirmDialog, toast } from "@/components/ui";
 
 // Absätze: durch Leerzeile getrennt. Kennzahlen: eine pro Zeile.
 const toParas = (arr) => (arr || []).join("\n\n");
@@ -44,7 +44,7 @@ function slugify(s) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 }
 
-export default function ProjectForm({ site, isNew, initial, types, services, countries, countryLabels, liveUrl, slugs }) {
+export default function ProjectForm({ site, isNew, initial, types, services, countries, countryLabels, liveUrl, slugs, homeUsage = [] }) {
   const start0 = useMemo(() => toForm(initial), [initial]);
   const [f, setF] = useState(start0);
   const [images, setImages] = useState(initial.images || []);
@@ -54,6 +54,7 @@ export default function ProjectForm({ site, isNew, initial, types, services, cou
   const [err, setErr] = useState(null);
   const [saved, setSaved] = useState(false);
   const [uploading, setUploading] = useState(0);
+  const [deleting, setDeleting] = useState(false);
   const [saving, start] = useTransition();
   const router = useRouter();
   // Nach dem Speichern kommen neue Daten vom Server → Formular übernehmen
@@ -107,6 +108,28 @@ export default function ProjectForm({ site, isNew, initial, types, services, cou
       else router.refresh();
     });
 
+  const remove = async () => {
+    if (homeUsage.length)
+      return toast(`Das Projekt wird auf der Startseite verwendet (${homeUsage.join(", ")}). Ersetze es dort bitte zuerst.`, "err");
+    const ok = await confirmDialog({
+      title: `„${initial.de?.title || initial.slug}“ löschen?`,
+      text: "Das Projekt und seine Bilder werden im Entwurf entfernt. Live verschwindet es erst nach dem Veröffentlichen.",
+      confirm: "Löschen",
+      danger: true,
+    });
+    if (!ok) return;
+    setDeleting(true);
+    const r = await deleteProject(site, initial.slug);
+    if (r.error) {
+      setDeleting(false);
+      return toast(r.error, "err");
+    }
+    toast(`„${initial.de?.title || initial.slug}“ im Entwurf gelöscht.`);
+    notifySaved();
+    // Zur Liste – die Projektseite gibt es jetzt nicht mehr
+    router.replace(`/${site}/projekte`);
+  };
+
   const L = f[lang];
   const ph = (k) => (lang === "de" ? "" : f.de[k] ? `Deutsch: ${f.de[k].slice(0, 120)}` : "");
 
@@ -125,9 +148,19 @@ export default function ProjectForm({ site, isNew, initial, types, services, cou
           </h1>
         </div>
         {!isNew && (
-          <a className="btn ghost sm" href={`${liveUrl}/projekte/${initial.slug}`} target="_blank" rel="noreferrer">
-            Live ansehen ↗
-          </a>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            {liveUrl ? (
+              <a className="btn ghost sm" href={`${liveUrl}/projekte/${initial.slug}`} target="_blank" rel="noreferrer">
+                Live ansehen ↗
+              </a>
+            ) : (
+              <span className="tag" style={{ margin: 0 }}>Noch nicht veröffentlicht</span>
+            )}
+            <button type="button" className="btn danger sm" onClick={remove} disabled={deleting || saving}>
+              {deleting && <Spinner size={11} />}
+              {deleting ? "Wird gelöscht …" : "Löschen"}
+            </button>
+          </div>
         )}
       </div>
 

@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 // Websites, die das Dashboard verwaltet. Weitere Seiten kommen hier dazu.
 export const SITES = [
   {
@@ -16,4 +18,11 @@ export const SITES = [
 export function getSite(id) {
   const s = SITES.find((x) => x.id === id && x.ready);
   return s || null;
+}
+
+// Für Seiten: unbekannte Website → „nicht gefunden“
+export async function requireSite(id) {
+  const s = getSite(id);
+  if (!s) notFound();
+  return s;
 }

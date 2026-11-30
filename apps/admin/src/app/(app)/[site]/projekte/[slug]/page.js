@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { getSite } from "@/lib/sites";
-import { readJSON, getTexts, TYPES, SERVICES, getProjects } from "@/lib/content";
+import { requireSite } from "@/lib/sites";
+import { readJSON, getTexts, TYPES, SERVICES, getProjects, contentPath, homeUsage } from "@/lib/content";
+import { getRepo } from "@/lib/repo";
 import ProjectForm from "./ProjectForm";
 
 export async function generateMetadata({ params }) {
@@ -10,12 +11,14 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectPage({ params }) {
   const { site: id, slug } = await params;
-  const site = getSite(id);
+  const site = await requireSite(id);
   const isNew = slug === "neu";
-  const [project, texts, all] = await Promise.all([
+  const [project, texts, all, live, home] = await Promise.all([
     isNew ? null : readJSON(site, `projects/${slug}.json`),
     getTexts(site),
     getProjects(site),
+    isNew ? false : getRepo().existsLive(contentPath(site, `projects/${slug}.json`)),
+    readJSON(site, "home.json", {}),
   ]);
   if (!isNew && !project) notFound();
   // Länder: vorhandene Werte + Übersetzungen
@@ -44,7 +47,8 @@ export default async function ProjectPage({ params }) {
       services={SERVICES}
       countries={countries}
       countryLabels={countryLabels}
-      liveUrl={site.liveUrl}
+      liveUrl={live ? site.liveUrl : null}
+      homeUsage={isNew ? [] : homeUsage(home, slug)}
       slugs={all.map((p) => p.slug)}
     />
   );

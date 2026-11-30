@@ -31,6 +31,9 @@ export function createLocalRepo() {
         return null;
       }
     },
+    async existsLive() {
+      return true;
+    },
     async list(dir) {
       const out = [];
       async function walk(d) {

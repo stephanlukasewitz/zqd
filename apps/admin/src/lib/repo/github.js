@@ -1,4 +1,5 @@
 import "server-only";
+import { cookies } from "next/headers";
 
 // Inhalte über die GitHub-API lesen und schreiben.
 // Änderungen landen als Commits auf dem Entwurfs-Branch; Vercel baut daraus eine Vorschau.
@@ -54,6 +55,15 @@ async function refSha(branch) {
   }
 }
 
+// Branch löschen; schon gelöscht (z. B. in einem anderen Tab) ist kein Fehler
+async function deleteRef(branch) {
+  try {
+    await gh(`/git/refs/heads/${encodeURIComponent(branch)}`, { method: "DELETE" });
+  } catch (e) {
+    if (e.status !== 404 && e.status !== 422) throw e;
+  }
+}
+
 // Dateibaum eines Commits (unveränderlich → zwischenspeicherbar)
 const treeCache = new Map();
 async function treeOf(commitSha) {
@@ -90,15 +100,56 @@ async function previewOf(sha, branch, project) {
   return { state: st.state, url, details: st.target_url };
 }
 
+// GitHub liefert direkt nach einem Schreibzugriff beim Lesen manchmal noch kurz den alten Stand.
+// Deshalb merkt sich das Dashboard nach jedem Speichern/Veröffentlichen/Verwerfen den neuen Stand
+// für kurze Zeit in einem Cookie und bevorzugt ihn beim Lesen.
+const REFS_COOKIE = "zqd_refs";
+const REFS_TTL = 120 * 1000;
+
+async function readOverrides() {
+  try {
+    const raw = (await cookies()).get(REFS_COOKIE)?.value;
+    if (!raw) return {};
+    const o = JSON.parse(Buffer.from(raw, "base64url").toString());
+    return Date.now() - o.t < REFS_TTL ? o.refs || {} : {};
+  } catch {
+    return {};
+  }
+}
+
+async function writeOverrides(refs) {
+  try {
+    const value = Buffer.from(JSON.stringify({ t: Date.now(), refs })).toString("base64url");
+    (await cookies()).set(REFS_COOKIE, value, { httpOnly: true, sameSite: "lax", path: "/", maxAge: REFS_TTL / 1000, secure: process.env.NODE_ENV === "production" });
+  } catch {
+    // Nur in Server-Aktionen/Routen möglich – sonst ohne Merkhilfe weiter
+  }
+}
+
 export function createGitHubRepo() {
   const { base, draft } = cfg();
   let headPromise = null;
+  let overrides = null;
+
+  // Stand eines Branches; frisch geschriebene Stände (Cookie) haben Vorrang vor evtl. veraltetem GitHub-Stand
+  async function ref(branch) {
+    overrides ??= readOverrides();
+    const o = await overrides;
+    if (branch in o) return o[branch];
+    return refSha(branch);
+  }
+  async function remember(refs) {
+    const o = { ...(await (overrides ??= readOverrides())), ...refs };
+    overrides = Promise.resolve(o);
+    headPromise = null;
+    await writeOverrides(o);
+  }
 
   // Stand, aus dem gelesen wird: Entwurf, sonst main. Einmal je Anfrage ermittelt.
   function head() {
     headPromise ??= (async () => {
-      const d = await refSha(draft);
-      return d ? { sha: d, branch: draft } : { sha: await refSha(base), branch: base };
+      const d = await ref(draft);
+      return d ? { sha: d, branch: draft } : { sha: await ref(base), branch: base };
     })();
     return headPromise;
   }
@@ -111,6 +162,12 @@ export function createGitHubRepo() {
       const { files } = await treeOf(sha);
       const b = files.get(path);
       return b ? { data: await blob(b), version: b } : null;
+    },
+
+    // Gibt es die Datei schon auf der Live-Seite (main)?
+    async existsLive(path) {
+      const { files } = await treeOf(await ref(base));
+      return files.has(path);
     },
 
     async list(dir) {
@@ -128,8 +185,8 @@ export function createGitHubRepo() {
     // changes: [{ path, content: string|Buffer } | { path, blob: sha } | { path, delete: true }]
     async commit(changes, message) {
       if (!changes.length) return null;
-      const baseSha = await refSha(base);
-      let draftSha = await refSha(draft);
+      const baseSha = await ref(base);
+      let draftSha = await ref(draft);
       if (!draftSha) {
         await gh(`/git/refs`, { method: "POST", body: { ref: `refs/heads/${draft}`, sha: baseSha } });
         draftSha = baseSha;
@@ -170,23 +227,23 @@ export function createGitHubRepo() {
         body: { message, tree: newTree.sha, parents: [draftSha] },
       });
       await gh(`/git/refs/heads/${encodeURIComponent(draft)}`, { method: "PATCH", body: { sha: commit.sha } });
-      headPromise = null;
+      await remember({ [draft]: commit.sha });
       return commit.sha;
     },
 
     async status(site) {
-      const d = await refSha(draft);
+      const d = await ref(draft);
       if (!d) {
         // Kein Entwurf: Stand des Live-Builds nach dem letzten Veröffentlichen
         let live = null;
         if (site?.vercelProject) {
-          const b = await refSha(base);
+          const b = await ref(base);
           const st = await vercelStatus(b, site.vercelProject).catch(() => null);
           live = st ? { state: st.state, details: st.target_url } : null;
         }
         return { mode: "github", draft: false, files: [], live };
       }
-      const cmp = await gh(`/compare/${encodeURIComponent(base)}...${encodeURIComponent(draft)}`);
+      const cmp = await gh(`/compare/${await ref(base)}...${d}`);
       const files = (cmp.files || []).map((f) => f.filename);
       let preview = null;
       if (site?.vercelProject) preview = await previewOf(d, draft, site.vercelProject).catch(() => ({ state: "unknown", url: null }));
@@ -194,23 +251,23 @@ export function createGitHubRepo() {
     },
 
     async publish(message) {
-      const d = await refSha(draft);
+      const d = await ref(draft);
       if (!d) return false;
+      let merged = null;
       try {
-        await gh(`/merges`, { method: "POST", body: { base, head: draft, commit_message: message } });
+        merged = await gh(`/merges`, { method: "POST", body: { base, head: d, commit_message: message } });
       } catch (e) {
         if (e.status === 409) throw new Error("Beim Veröffentlichen gab es einen Konflikt. Gib bitte Bescheid, dann wird es im Code gelöst.");
         throw e;
       }
-      await gh(`/git/refs/heads/${encodeURIComponent(draft)}`, { method: "DELETE" });
-      headPromise = null;
+      await deleteRef(draft);
+      await remember({ [draft]: null, [base]: merged?.sha || (await refSha(base)) });
       return true;
     },
 
     async discard() {
-      const d = await refSha(draft);
-      if (d) await gh(`/git/refs/heads/${encodeURIComponent(draft)}`, { method: "DELETE" });
-      headPromise = null;
+      await deleteRef(draft);
+      await remember({ [draft]: null });
       return true;
     },
   };

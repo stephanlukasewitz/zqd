@@ -53,6 +53,7 @@ export const saveProject = action(async (site, input) => {
   const isNew = !!input.isNew;
   const slug = str(input.slug, 80);
   if (!SLUG.test(slug)) throw new Error("Die Adresse darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.");
+  if (slug === "neu") throw new Error("Die Adresse „neu“ ist reserviert. Wähle bitte eine andere.");
   const index = await readJSON(site, "projects/index.json", []);
   const old = isNew ? null : await readJSON(site, `projects/${slug}.json`);
   if (isNew && index.includes(slug)) throw new Error("Es gibt bereits ein Projekt mit dieser Adresse.");
