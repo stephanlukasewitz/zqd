@@ -93,7 +93,7 @@ export default function ContactForm({ t, email, lang }) {
         <input type="checkbox" name="consent" aria-describedby={e.consent ? "err-consent" : undefined} />
         <span className={styles.box} aria-hidden="true" />
         <span>
-          {t.consentA}{" "}
+          {t.consentA ? `${t.consentA} ` : null}
           <Link href={localize("/datenschutz", lang)} className={styles.inline}>
             {t.consentLink}
           </Link>{" "}

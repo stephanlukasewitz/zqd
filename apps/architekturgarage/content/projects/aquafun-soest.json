@@ -17,7 +17,8 @@
       "kind": "plan",
       "caption": {
         "de": "Präsentationstafel, Schnitt",
-        "en": "Presentation board, section"
+        "en": "Presentation board, section",
+        "tr": "Sunum paftası, kesit"
       }
     },
     {
@@ -27,7 +28,8 @@
       "kind": "plan",
       "caption": {
         "de": "Präsentationstafel, Lageplan mit Aquarium",
-        "en": "Presentation board, site plan with aquarium"
+        "en": "Presentation board, site plan with aquarium",
+        "tr": "Sunum paftası, akvaryumlu vaziyet planı"
       }
     },
     {
@@ -37,7 +39,8 @@
       "kind": "plan",
       "caption": {
         "de": "Präsentationstafel, Konzept",
-        "en": "Presentation board, concept"
+        "en": "Presentation board, concept",
+        "tr": "Sunum paftası, konsept"
       }
     },
     {
@@ -47,7 +50,8 @@
       "kind": "plan",
       "caption": {
         "de": "Präsentationstafel, Gastronomie",
-        "en": "Presentation board, restaurant"
+        "en": "Presentation board, restaurant",
+        "tr": "Sunum paftası, restoran"
       }
     },
     {
@@ -57,7 +61,8 @@
       "kind": "plan",
       "caption": {
         "de": "Präsentationstafel, Variante ohne Aquarium",
-        "en": "Presentation board, option without aquarium"
+        "en": "Presentation board, option without aquarium",
+        "tr": "Sunum paftası, akvaryumsuz varyant"
       }
     }
   ],
@@ -125,6 +130,39 @@
     ],
     "approach": [
       "Together with the client, we developed a new events restaurant with an internal and an external area, inspired by the existing spa rooms. A large South American aquarium separates the two guest areas. Changing perspectives on different levels turn the extension into an experience. The study was worked out in two options: with and without the aquarium."
+    ]
+  },
+  "tr": {
+    "title": "Aquafun Genişletmesi",
+    "city": "Soest",
+    "category": "Büyük akvaryumlu spa konsept çalışması",
+    "facts": [
+      [
+        "Yapı türü",
+        "Büyük akvaryumla spa ve restoran alanlarının genişletilmesi"
+      ],
+      [
+        "Hizmet",
+        "Danışmanlık ve konsept çalışması"
+      ],
+      [
+        "Yatırım",
+        "Akvaryumsuz yakl. 3,2 milyon €, akvaryumlu yakl. 4,5 milyon €"
+      ],
+      [
+        "Alan",
+        "yakl. 1.000 m²"
+      ],
+      [
+        "Durum",
+        "Konsept çalışması"
+      ]
+    ],
+    "task": [
+      "Aquafun Soest, spa tesisini genişletmek ve daha da cazip hâle getirmek istiyordu. Ayırt edici bir özellik olarak hayvanlar genişletmeye özenle entegre edilecekti – geçerli tüm asgari bakım standartlarına uyarak ve mümkün olduğunca onları aşarak."
+    ],
+    "approach": [
+      "İşverenle birlikte, mevcut spa mekânlarından esinlenen, iç ve dış bölümlü yeni bir etkinlik restoranı geliştirdik. Güney Amerika temalı büyük bir akvaryum iki misafir alanını birbirinden ayırıyor. Farklı seviyelerdeki değişen perspektifler genişletmeyi bir deneyime dönüştürüyor. Çalışma iki varyant olarak hazırlandı: akvaryumlu ve akvaryumsuz."
     ]
   }
 }

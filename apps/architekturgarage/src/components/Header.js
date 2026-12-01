@@ -2,10 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Wordmark from "@/components/brand/Wordmark";
 import { useLang } from "@/i18n/LangProvider";
-import { localize, locales, parsePath, switchLocale } from "@/i18n/config";
+import {
+  langNames,
+  localize,
+  locales,
+  parsePath,
+  switchLocale,
+} from "@/i18n/config";
 import styles from "./Header.module.css";
 
 // Eine Leiste, immer gleich: Oben liegt sie fest unter der Seite, die sich beim Scrollen darüber
@@ -19,6 +25,7 @@ export default function Header({ nav }) {
   // top: liegt unter der Seite · away: über der Seite, aber oben herausgeschoben · shown: hereingeglitten
   const [state, setState] = useState("top");
   const [instant, setInstant] = useState(true);
+  const [langOpen, setLangOpen] = useState(false);
 
   if (open && openedAt !== path) setOpen(false);
 
@@ -60,7 +67,6 @@ export default function Header({ nav }) {
     };
   }, [open]);
 
-  const other = locales.find((l) => l !== lang);
   const links = (
     <>
       {nav.map((item) => (
@@ -68,24 +74,16 @@ export default function Header({ nav }) {
           <Link
             href={localize(item.href, lang)}
             className={styles.link}
-            aria-current={path === item.href || path.startsWith(`${item.href}/`) ? "page" : undefined}
+            aria-current={
+              path === item.href || path.startsWith(`${item.href}/`)
+                ? "page"
+                : undefined
+            }
           >
             {item.label}
           </Link>
         </li>
       ))}
-      <li>
-        {/* Sprachwechsel lädt die Seite neu, damit <html lang> stimmt */}
-        <a
-          href={switchLocale(publicPath, other)}
-          hrefLang={other}
-          lang={other}
-          className={`${styles.link} ${styles.lang}`}
-          data-no-transition=""
-        >
-          {other.toUpperCase()}
-        </a>
-      </li>
     </>
   );
   const toggle = (
@@ -111,20 +109,101 @@ export default function Header({ nav }) {
         data-state={state}
         data-instant={instant || undefined}
         data-home={path === "/" || undefined}
+        data-lang-open={langOpen || undefined}
       >
-        <Link href={localize("/", lang)} className={styles.logo} aria-label={ui.homeLink}>
+        <Link
+          href={localize("/", lang)}
+          className={styles.logo}
+          aria-label={ui.homeLink}
+        >
           <Wordmark title="" aria-hidden="true" />
         </Link>
         <nav aria-label={ui.menu} className={styles.nav}>
           <ul className={styles.links}>{links}</ul>
+          <LangMenu
+            lang={lang}
+            label={ui.language}
+            publicPath={publicPath}
+            onOpen={setLangOpen}
+          />
           {toggle}
         </nav>
       </header>
 
       {/* Menü mobil */}
-      <div id="menue" data-lenis-prevent="" className={styles.sheet} data-open={open || undefined} inert={!open}>
+      <div
+        id="menue"
+        data-lenis-prevent=""
+        className={styles.sheet}
+        data-open={open || undefined}
+        inert={!open}
+      >
         <ul>{links}</ul>
       </div>
     </>
+  );
+}
+
+// Sprachwahl: Globus oben rechts, darunter ein kleines Menü mit allen Sprachen.
+// Der Wechsel lädt die Seite neu, damit <html lang> stimmt.
+function LangMenu({ lang, label, publicPath, onOpen }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+
+  useEffect(() => {
+    onOpen(open);
+    if (!open) return;
+    const onDown = (e) => !box.current?.contains(e.target) && setOpen(false);
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      box.current?.querySelector("button")?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", () => setOpen(false), {
+      once: true,
+      passive: true,
+    });
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [open, onOpen]);
+
+  return (
+    <div ref={box} className={styles.langMenu} data-open={open || undefined}>
+      <button
+        type="button"
+        className={styles.globe}
+        aria-expanded={open}
+        aria-controls="sprachen"
+        aria-label={`${label}: ${langNames[lang]}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.25" />
+          <path d="M2.75 12h18.5M12 2.75c2.6 2.6 3.9 5.7 3.9 9.25s-1.3 6.65-3.9 9.25M12 2.75C9.4 5.35 8.1 8.45 8.1 12s1.3 6.65 3.9 9.25" />
+        </svg>
+        <span>{lang.toUpperCase()}</span>
+      </button>
+      <ul id="sprachen" className={styles.langList} inert={!open}>
+        {locales.map((l) => (
+          <li key={l}>
+            <a
+              href={switchLocale(publicPath, l)}
+              hrefLang={l}
+              lang={l}
+              aria-current={l === lang ? "true" : undefined}
+              data-no-transition=""
+            >
+              {langNames[l]}
+              <span>{l.toUpperCase()}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

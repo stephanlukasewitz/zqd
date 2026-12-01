@@ -1,17 +1,18 @@
 // Sprachen und Adressen. Deutsch ist Standard und hat kein Präfix (/projekte),
-// Englisch hat eins und eigene Pfadnamen (/en/projects).
+// Englisch und Türkisch haben eins und eigene Pfadnamen (/en/projects, /tr/projeler).
 // Intern liegen alle Seiten unter app/[lang]/ mit den deutschen Ordnernamen;
 // next.config.mjs ordnet die öffentlichen Adressen per Rewrite zu.
 
-export const locales = ["de", "en"];
+export const locales = ["de", "en", "tr"];
 export const defaultLocale = "de";
 
-export const langNames = { de: "Deutsch", en: "English" };
-export const ogLocales = { de: "de_DE", en: "en_GB" };
+export const langNames = { de: "Deutsch", en: "English", tr: "Türkçe" };
+export const ogLocales = { de: "de_DE", en: "en_GB", tr: "tr_TR" };
 
 // Erster Pfadabschnitt: intern (deutsch) → öffentlich je Sprache
 export const SEGMENTS = {
   en: { projekte: "projects", team: "team", kontakt: "contact", impressum: "imprint", datenschutz: "privacy" },
+  tr: { projekte: "projeler", team: "ekip", kontakt: "iletisim", impressum: "kunye", datenschutz: "gizlilik" },
 };
 
 const prefixed = locales.filter((l) => l !== defaultLocale);

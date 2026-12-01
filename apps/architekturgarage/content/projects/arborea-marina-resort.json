@@ -16,7 +16,8 @@
       "kind": "photo",
       "caption": {
         "de": "Hotel am Yachthafen",
-        "en": "Hotel at the marina"
+        "en": "Hotel at the marina",
+        "tr": "Marinadaki otel"
       }
     },
     {
@@ -26,7 +27,8 @@
       "kind": "photo",
       "caption": {
         "de": "Gebäudeecke mit verglastem Erdgeschoss",
-        "en": "Corner with glazed ground floor"
+        "en": "Corner with glazed ground floor",
+        "tr": "Camlı zemin katıyla köşe"
       }
     },
     {
@@ -36,7 +38,8 @@
       "kind": "construction",
       "caption": {
         "de": "Bauphase",
-        "en": "Construction phase"
+        "en": "Construction phase",
+        "tr": "İnşaat aşaması"
       }
     }
   ],
@@ -120,6 +123,47 @@
     ],
     "approach": [
       "The site between harbour, salt marshes and the Baltic Sea shapes the design: the building opens up to panoramic views across the marina, over the salt marshes and straight out to sea. As a four-star leisure hotel it addresses a broad audience and invites active relaxation. Sezai I. Candan was in charge of overall project management for the general planner Geising + Böker."
+    ]
+  },
+  "tr": {
+    "title": "Arborea Marina Resort",
+    "city": "Neustadt in Holstein",
+    "category": "Yeni otel binası",
+    "facts": [
+      [
+        "İşveren",
+        "Ancora Marina GmbH & Co. KG"
+      ],
+      [
+        "Yapı türü",
+        "Restoran ve spa içeren yeni otel, 124 oda ve süit"
+      ],
+      [
+        "Hizmet",
+        "Genel planlamacı Geising + Böker adına Sezai I. Candan tarafından genel proje yönetimi, HOAI aşamaları 1–8"
+      ],
+      [
+        "Yatırım",
+        "33 milyon €"
+      ],
+      [
+        "Alan",
+        "Yapılar yakl. 9.400 m², dış alan yakl. 12.000 m²"
+      ],
+      [
+        "Planlama ve inşaat",
+        "2 yıl"
+      ],
+      [
+        "Açılış",
+        "İlkbahar 2018"
+      ]
+    ],
+    "task": [
+      "Kuzey Avrupa'nın en büyük özel beş yıldızlı marinası, sunduklarını bir otelle tamamlamak istiyordu: 124 çift kişilik oda ve süit, seçkin bir restoran ve spa ile evi çok farklı misafirlere açan bir etkinlik ve konferans alanı."
+    ],
+    "approach": [
+      "Liman, tuzlu bataklıklar ve Baltık Denizi arasındaki konum tasarımı belirliyor: bina marinaya, tuzlu bataklıklara ve doğrudan denize uzanan panoramik manzaralara açılıyor. Dört yıldızlı bir tatil oteli olarak geniş bir kitleye hitap ediyor ve aktif dinlenmeye davet ediyor. Sezai I. Candan, genel planlamacı Geising + Böker adına genel proje yönetiminden sorumluydu."
     ]
   }
 }

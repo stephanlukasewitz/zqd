@@ -16,7 +16,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung",
-        "en": "Rendering"
+        "en": "Rendering",
+        "tr": "Görselleştirme"
       }
     },
     {
@@ -26,7 +27,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung, Straßenansicht",
-        "en": "Rendering, street view"
+        "en": "Rendering, street view",
+        "tr": "Görselleştirme, sokak görünümü"
       }
     },
     {
@@ -36,7 +38,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung bei Nacht",
-        "en": "Rendering at night"
+        "en": "Rendering at night",
+        "tr": "Gece görselleştirmesi"
       }
     },
     {
@@ -46,7 +49,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung, Lichtschacht",
-        "en": "Rendering, light well"
+        "en": "Rendering, light well",
+        "tr": "Görselleştirme, ışıklık"
       }
     },
     {
@@ -56,7 +60,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung, Eingang",
-        "en": "Rendering, entrance"
+        "en": "Rendering, entrance",
+        "tr": "Görselleştirme, giriş"
       }
     },
     {
@@ -66,7 +71,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung, Treppenhaus",
-        "en": "Rendering, staircase"
+        "en": "Rendering, staircase",
+        "tr": "Görselleştirme, merdiven"
       }
     },
     {
@@ -76,7 +82,8 @@
       "kind": "rendering",
       "caption": {
         "de": "Visualisierung, Linienansicht",
-        "en": "Rendering, line view"
+        "en": "Rendering, line view",
+        "tr": "Görselleştirme, perspektif"
       }
     },
     {
@@ -86,7 +93,8 @@
       "kind": "construction",
       "caption": {
         "de": "Baustelle, November 2023",
-        "en": "Construction site, November 2023"
+        "en": "Construction site, November 2023",
+        "tr": "Şantiye, Kasım 2023"
       }
     }
   ],
@@ -162,6 +170,43 @@
     ],
     "approach": [
       "Each full storey holds three apartments, the attic storey two; every unit has a balcony or terrace on the south façade. A hipped roof – 11 m to the ridge, 6 m to the eaves – picks up the scale of the neighbouring houses, while dormers make the attic fully usable. Plant, laundry and storage rooms are located in the basement. With a footprint of 307 m², the building falls into building class 3."
+    ]
+  },
+  "tr": {
+    "title": "Seevetal Apartman Binası",
+    "city": "Seevetal",
+    "category": "Yeni apartman binası",
+    "facts": [
+      [
+        "İşveren",
+        "Fleestedt Vermietung / Verpachtung GbR"
+      ],
+      [
+        "Yapı türü",
+        "Yeni apartman binası, 8 daire"
+      ],
+      [
+        "Hizmet",
+        "Genel planlama, HOAI aşamaları 1–9"
+      ],
+      [
+        "Yatırım",
+        "yakl. 2,6 milyon €"
+      ],
+      [
+        "Alan",
+        "Brüt alan yakl. 1.150 m²"
+      ],
+      [
+        "İnşaat başlangıcı",
+        "İlkbahar 2021"
+      ]
+    ],
+    "task": [
+      "Hamburg'un güneyindeki Seevetal'de bodrum katlı, sekiz daireli ve on bir otoparklı yeni bir apartman binası inşa ediliyor. Bina, arsayı ekonomik biçimde kullanırken çevredeki dokuya doğal bir şekilde uyum sağlamalıydı."
+    ],
+    "approach": [
+      "Her tam katta üç, çatı katında iki daire bulunuyor; her dairenin güney cephesinde bir balkonu ya da terası var. Mahya yüksekliği 11 m, saçak yüksekliği 6 m olan kırma çatı komşu evlerin ölçeğini yakalarken, çatı pencereleri çatı katını tam olarak kullanılabilir kılıyor. Teknik, çamaşır ve depo odaları bodrum katta yer alıyor. 307 m²'lik taban alanıyla bina yapı sınıfı 3'e giriyor."
     ]
   }
 }

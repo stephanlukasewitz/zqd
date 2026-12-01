@@ -16,7 +16,8 @@
       "kind": "photo",
       "caption": {
         "de": "Wintergarten mit japanischem Garten",
-        "en": "Conservatory with Japanese garden"
+        "en": "Conservatory with Japanese garden",
+        "tr": "Japon bahçeli kış bahçesi"
       }
     },
     {
@@ -26,7 +27,8 @@
       "kind": "photo",
       "caption": {
         "de": "Gemeinschaftsküche",
-        "en": "Shared kitchen"
+        "en": "Shared kitchen",
+        "tr": "Ortak mutfak"
       }
     },
     {
@@ -36,7 +38,8 @@
       "kind": "photo",
       "caption": {
         "de": "Flur mit Aquarium",
-        "en": "Corridor with aquarium"
+        "en": "Corridor with aquarium",
+        "tr": "Akvaryumlu koridor"
       }
     }
   ],
@@ -120,6 +123,47 @@
     ],
     "approach": [
       "The conservatory sits on the already sealed roof of the underground car park – without additional soil sealing and without changing the permitted site coverage. A green roof replaces the former terrace with a planted construction. In height, the extension is subordinate to the existing link building and is barely visible from the street. A Japanese garden has been created between the extension and the connecting corridor."
+    ]
+  },
+  "tr": {
+    "title": "Bakım Bölümü Genişletmesi, Elbschloss Residenz",
+    "city": "Hamburg",
+    "category": "Bakım tesisi genişletmesi",
+    "facts": [
+      [
+        "İşveren",
+        "Hoechst Pensionskasse"
+      ],
+      [
+        "Yapı türü",
+        "Bakım tesisi genişletmesi, kış bahçesi"
+      ],
+      [
+        "Hizmet",
+        "Genel planlama, HOAI aşamaları 1–9 – Geising + Böker için genel proje yönetimi"
+      ],
+      [
+        "Yatırım",
+        "600.000 €"
+      ],
+      [
+        "Alan",
+        "yakl. 115 m²"
+      ],
+      [
+        "Planlama ve inşaat",
+        "1,5 yıl"
+      ],
+      [
+        "Açılış",
+        "Sonbahar 2006"
+      ]
+    ],
+    "task": [
+      "Ağır bakım ihtiyacı olan ve demans hastası sakinlerin oranı belirgin şekilde artmıştı; rezidansta uygun terapi, aktivite ve yemek odaları eksikti. Bakım evi denetim makamının talebi üzerine tesis bir kış bahçesiyle genişletilecekti."
+    ],
+    "approach": [
+      "Kış bahçesi, zaten kapalı olan yeraltı otoparkının çatısında yer alıyor – ek zemin kapatma olmadan ve izin verilen taban alanı değiştirilmeden. Yeşil çatı, eski terası bitkilendirilmiş bir yapıyla değiştiriyor. Genişletme, yükseklik bakımından mevcut bağlantı yapısının altında kalıyor ve sokaktan neredeyse görünmüyor. Genişletme ile bağlantı koridoru arasında bir Japon bahçesi oluşturuldu."
     ]
   }
 }

@@ -44,11 +44,17 @@ export default function TransitionProvider({ children }) {
 
       // 1. alte Seite aus
       await page
-        .animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px)" }], {
-          duration: OUT,
-          easing: "cubic-bezier(0.4, 0, 1, 1)",
-          fill: "forwards",
-        })
+        .animate(
+          [
+            { opacity: 1, transform: "none" },
+            { opacity: 0, transform: "translateY(-24px)" },
+          ],
+          {
+            duration: OUT,
+            easing: "cubic-bezier(0.4, 0, 1, 1)",
+            fill: "forwards",
+          },
+        )
         .finished.catch(() => {});
 
       // 2. wechseln, nach oben, sichtbare Bilder abwarten
@@ -57,7 +63,8 @@ export default function TransitionProvider({ children }) {
         router.push(href, { scroll: false });
         setTimeout(resolve, 4000);
       });
-      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
+      if (window.__lenis)
+        window.__lenis.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
       await imagesReady(600);
 
@@ -65,10 +72,16 @@ export default function TransitionProvider({ children }) {
       page.getAnimations().forEach((a) => a.cancel());
       h.removeAttribute("data-hold");
       await page
-        .animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], {
-          duration: IN,
-          easing: EXPO,
-        })
+        .animate(
+          [
+            { opacity: 0, transform: "translateY(32px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: IN,
+            easing: EXPO,
+          },
+        )
         .finished.catch(() => {});
       busy.current = false;
     };
@@ -77,19 +90,53 @@ export default function TransitionProvider({ children }) {
       run(href).catch(() => {
         // im Fehlerfall nichts angehalten oder ausgeblendet lassen
         h.removeAttribute("data-hold");
-        document.querySelector(".sheet")?.getAnimations().forEach((a) => a.cancel());
+        document
+          .querySelector(".sheet")
+          ?.getAnimations()
+          .forEach((a) => a.cancel());
         busy.current = false;
         router.push(href);
       });
 
     const onClick = (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      )
+        return;
       const a = e.target.closest("a[href]");
-      if (!a || a.target || a.hasAttribute("download") || a.hasAttribute("data-no-transition")) return;
+      if (
+        !a ||
+        a.target ||
+        a.hasAttribute("download") ||
+        a.hasAttribute("data-no-transition")
+      )
+        return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname.startsWith("/api/")) return;
-      if (url.pathname === location.pathname) return;
+      if (url.origin !== location.origin || url.pathname.startsWith("/api/"))
+        return;
       e.preventDefault();
+      // Link auf die Seite, auf der man schon ist (z. B. „Kontakt & Anfahrt“ in der
+      // Bottom Bar auf der Kontaktseite): einfach weich nach oben scrollen.
+      if (url.pathname === location.pathname && !url.hash) {
+        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (window.__lenis)
+          window.__lenis.scrollTo(0, {
+            duration: smooth ? 1.6 : 0,
+            immediate: !smooth,
+            force: true,
+          });
+        else window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+        return;
+      }
+      if (url.pathname === location.pathname) {
+        router.push(url.pathname + url.search + url.hash);
+        return;
+      }
       if (busy.current) return;
       const href = url.pathname + url.search + url.hash;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {

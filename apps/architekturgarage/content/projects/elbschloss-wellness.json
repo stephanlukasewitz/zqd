@@ -16,7 +16,8 @@
       "kind": "photo",
       "caption": {
         "de": "Schwimmhalle",
-        "en": "Pool hall"
+        "en": "Pool hall",
+        "tr": "Havuz salonu"
       }
     },
     {
@@ -26,7 +27,8 @@
       "kind": "model",
       "caption": {
         "de": "Modell",
-        "en": "Model"
+        "en": "Model",
+        "tr": "Maket"
       }
     }
   ],
@@ -102,6 +104,43 @@
     ],
     "approach": [
       "The new building is set into the grounds so that the ensemble of the residence remains undisturbed; the existing underground corridor between the houses was incorporated into the access concept. The focus is on the beauty area with a hairdresser and five treatment rooms. The fitness area offers a gym with a sprung floor and equipment designed especially for older people."
+    ]
+  },
+  "tr": {
+    "title": "Spa, Elbschloss Residenz",
+    "city": "Hamburg",
+    "category": "Yaşlılara uygun spa",
+    "facts": [
+      [
+        "Yapı türü",
+        "Havuz, sauna, güzellik ve fitness alanlarına sahip spa"
+      ],
+      [
+        "Hizmet",
+        "Genel planlama, HOAI aşamaları 1–9 – Geising + Böker için genel proje yönetimi"
+      ],
+      [
+        "Yatırım",
+        "4,0 milyon €"
+      ],
+      [
+        "Alan",
+        "yakl. 1.315 m²"
+      ],
+      [
+        "Planlama ve inşaat",
+        "2,5 yıl"
+      ],
+      [
+        "Açılış",
+        "Yaz 2004"
+      ]
+    ],
+    "task": [
+      "Elbschloss yaşlı rezidansına ek olarak, Almanya'da özellikle yaşlılar için tasarlanmış ilk spa tesislerinden biri oluşturulacaktı: havuz ve su oyunları, sauna ve sauna bahçesi, güzellik, fitness ve masaj ile – bakıma muhtaç sakinler için de."
+    ],
+    "approach": [
+      "Yeni yapı araziye, rezidansın bütünlüğü bozulmayacak şekilde yerleştirildi; evler arasındaki mevcut yeraltı koridoru erişim konseptine dahil edildi. Odak noktası, kuaför ve beş tedavi odası bulunan güzellik alanıdır. Fitness alanı, esnek zeminli bir spor salonu ve özellikle yaşlılar için tasarlanmış aletler sunuyor."
     ]
   }
 }

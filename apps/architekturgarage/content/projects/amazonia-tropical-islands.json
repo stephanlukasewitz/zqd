@@ -16,7 +16,8 @@
       "kind": "photo",
       "caption": {
         "de": "Außenbecken vor der Halle",
-        "en": "Outdoor pool in front of the hangar"
+        "en": "Outdoor pool in front of the hangar",
+        "tr": "Hangar önündeki açık havuz"
       }
     },
     {
@@ -26,7 +27,8 @@
       "kind": "photo",
       "caption": {
         "de": "Außenbecken",
-        "en": "Outdoor pool"
+        "en": "Outdoor pool",
+        "tr": "Açık havuz"
       }
     },
     {
@@ -36,7 +38,8 @@
       "kind": "photo",
       "caption": {
         "de": "Übergang zwischen Halle und Außenbereich",
-        "en": "Transition between hall and outdoor area"
+        "en": "Transition between hall and outdoor area",
+        "tr": "Salon ile dış alan arasındaki geçiş"
       }
     },
     {
@@ -46,7 +49,8 @@
       "kind": "photo",
       "caption": {
         "de": "Wildbach",
-        "en": "Wild-water river"
+        "en": "Wild-water river",
+        "tr": "Azgın su nehri"
       }
     },
     {
@@ -56,7 +60,8 @@
       "kind": "photo",
       "caption": {
         "de": "Gastronomie und Erschließung",
-        "en": "Restaurant and circulation"
+        "en": "Restaurant and circulation",
+        "tr": "Restoran ve dolaşım alanı"
       }
     },
     {
@@ -66,7 +71,8 @@
       "kind": "photo",
       "caption": {
         "de": "Außenanlage",
-        "en": "Outdoor grounds"
+        "en": "Outdoor grounds",
+        "tr": "Dış alan"
       }
     },
     {
@@ -76,7 +82,8 @@
       "kind": "photo",
       "caption": {
         "de": "Außenbereich mit Halle",
-        "en": "Outdoor area with hangar"
+        "en": "Outdoor area with hangar",
+        "tr": "Hangarla birlikte dış alan"
       }
     },
     {
@@ -86,7 +93,8 @@
       "kind": "photo",
       "caption": {
         "de": "Außenanlage mit Halle",
-        "en": "Outdoor grounds with hangar"
+        "en": "Outdoor grounds with hangar",
+        "tr": "Hangarla birlikte dış alan"
       }
     }
   ],
@@ -162,6 +170,43 @@
     ],
     "approach": [
       "The wild-water river is one of the largest in Europe. Around 30,000 m² of outdoor grounds with an adventure playground and water features invite guests to linger in good weather, complemented by the new outdoor restaurant. As part of the works, the existing toilet building was refurbished and opened up to guests of the outdoor area. Sezai I. Candan was responsible for the overall project on behalf of the general planner Geising + Böker."
+    ]
+  },
+  "tr": {
+    "title": "Amazonia, Tropical Islands",
+    "city": "Krausnick",
+    "category": "Açık havuz genişletmesi",
+    "facts": [
+      [
+        "Yapı türü",
+        "Açık hava restoranlı yeni açık havuz alanı"
+      ],
+      [
+        "Hizmet",
+        "Genel planlamacı Geising + Böker adına Sezai I. Candan tarafından proje yönetimi, HOAI aşamaları 1–8"
+      ],
+      [
+        "Yatırım",
+        "10,25 milyon € net"
+      ],
+      [
+        "Alan",
+        "Yapılar yakl. 2.750 m², dış alan yakl. 30.000 m²"
+      ],
+      [
+        "Planlama ve inşaat",
+        "1,5 yıl"
+      ],
+      [
+        "Açılış",
+        "Mayıs 2016"
+      ]
+    ],
+    "task": [
+      "“Amazonia”, eski Cargolifter hangarındaki eğlence havuzunu dışarıya taşıdı: yıl boyunca kullanılabilen bir azgın su nehri, farklı atraksiyonlara sahip iki açık havuz ve yeni bir açık hava restoranı ile."
+    ],
+    "approach": [
+      "Azgın su nehri Avrupa'nın en büyüklerinden biridir. Macera oyun alanı ve su oyunlarıyla yaklaşık 30.000 m²'lik dış alan, güzel havalarda misafirleri vakit geçirmeye davet ediyor; yeni açık hava restoranı bunu tamamlıyor. Çalışmalar kapsamında mevcut tuvalet binası yenilendi ve dış alan misafirlerine açıldı. Sezai I. Candan, genel planlamacı Geising + Böker adına projenin bütününden sorumluydu."
     ]
   }
 }

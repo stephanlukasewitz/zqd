@@ -17,7 +17,8 @@
       "kind": "photo",
       "caption": {
         "de": "Schwimmhalle nach der Sanierung",
-        "en": "Pool hall after refurbishment"
+        "en": "Pool hall after refurbishment",
+        "tr": "Yenileme sonrası havuz salonu"
       }
     },
     {
@@ -27,7 +28,8 @@
       "kind": "photo",
       "caption": {
         "de": "Umgang mit Blick in die Halle",
-        "en": "Walkway overlooking the hall"
+        "en": "Walkway overlooking the hall",
+        "tr": "Salona bakan yürüme yolu"
       }
     },
     {
@@ -37,7 +39,8 @@
       "kind": "photo",
       "caption": {
         "de": "Verglaster Umgang",
-        "en": "Glazed walkway"
+        "en": "Glazed walkway",
+        "tr": "Camlı yürüme yolu"
       }
     },
     {
@@ -47,7 +50,8 @@
       "kind": "photo",
       "caption": {
         "de": "Zugang zur Schwimmhalle",
-        "en": "Access to the pool hall"
+        "en": "Access to the pool hall",
+        "tr": "Havuz salonuna giriş"
       }
     },
     {
@@ -57,7 +61,8 @@
       "kind": "plan",
       "caption": {
         "de": "Plan, Variante 3",
-        "en": "Plan, option 3"
+        "en": "Plan, option 3",
+        "tr": "Plan, varyant 3"
       }
     },
     {
@@ -67,7 +72,8 @@
       "kind": "construction",
       "caption": {
         "de": "Bauphase",
-        "en": "Construction phase"
+        "en": "Construction phase",
+        "tr": "İnşaat aşaması"
       }
     },
     {
@@ -77,7 +83,8 @@
       "kind": "construction",
       "caption": {
         "de": "Bauphase",
-        "en": "Construction phase"
+        "en": "Construction phase",
+        "tr": "İnşaat aşaması"
       }
     },
     {
@@ -87,7 +94,8 @@
       "kind": "construction",
       "caption": {
         "de": "Bauphase",
-        "en": "Construction phase"
+        "en": "Construction phase",
+        "tr": "İnşaat aşaması"
       }
     },
     {
@@ -97,7 +105,8 @@
       "kind": "construction",
       "caption": {
         "de": "Bauphase",
-        "en": "Construction phase"
+        "en": "Construction phase",
+        "tr": "İnşaat aşaması"
       }
     }
   ],
@@ -181,6 +190,47 @@
     ],
     "approach": [
       "The German Pension Insurance commissioned us with modernising and refurbishing the entire facility, including the sanitary areas, as general planners. The envelope was retained, while the pool, surfaces and building services were renewed. In parallel, we examined a new-build alternative in order to assess a sustainable and economical long-term option as well."
+    ]
+  },
+  "tr": {
+    "title": "Terapi Havuzu, Romatoloji Kliniği",
+    "city": "Bad Wildungen",
+    "category": "Havuz yenilemesi",
+    "facts": [
+      [
+        "İşveren",
+        "Deutsche Rentenversicherung Oldenburg-Bremen"
+      ],
+      [
+        "Yapı türü",
+        "Terapi havuzu ve ıslak hacimlerin yenilenmesi"
+      ],
+      [
+        "Hizmet",
+        "Genel planlama, HOAI aşamaları 1–9"
+      ],
+      [
+        "Yatırım",
+        "1,2 milyon €"
+      ],
+      [
+        "Alan",
+        "yakl. 405 m²"
+      ],
+      [
+        "Planlama ve inşaat",
+        "1 yıl"
+      ],
+      [
+        "Yeniden açılış",
+        "Nisan 2020"
+      ]
+    ],
+    "task": [
+      "Kliniğin havuz salonu yaşlanmıştı: gevşeyen fayanslar ve eskimiş su arıtma sistemi nedeniyle hijyen standartları ancak büyük ve ekonomik olmayan bir çabayla korunabiliyordu. Buna karşılık yüksek oranda şeffaf, sekizgen bina kabuğu hâlâ iyi durumdaydı."
+    ],
+    "approach": [
+      "Alman Emeklilik Sigortası, ıslak hacimler dahil tüm tesisin modernizasyonu ve yenilenmesi için bizi genel planlamacı olarak görevlendirdi. Kabuk korunurken havuz, yüzeyler ve tesisat yenilendi. Paralel olarak, uzun vadede sürdürülebilir ve ekonomik bir seçeneği de değerlendirmek için yeni yapı alternatifini inceledik."
     ]
   }
 }

@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "title": "Architekturgarage – Mimarlık ve Genel Planlama",
+    "description": "Hamburg'daki ZQD GmbH'nin markası Architekturgarage: mimarlık ve genel planlama – küçük iç düzenlemelerden büyük yapı projelerine.",
+    "projects": {
+      "title": "Projeler",
+      "description": "Architekturgarage'dan seçilmiş projeler: konut, ticari yapılar, dönüşümler ve yüzme havuzları."
+    },
+    "team": {
+      "title": "Ekip",
+      "description": "Architekturgarage'ın arkasındaki insanlar."
+    },
+    "contact": {
+      "title": "İletişim",
+      "description": "Projeniz hakkında konuşalım – Architekturgarage, Große Elbstraße 131, Hamburg."
+    },
+    "imprint": {
+      "title": "Künye"
+    },
+    "privacy": {
+      "title": "Gizlilik",
+      "heading": "Gizlilik politikası"
+    }
+  },
+  "nav": [
+    { "href": "/projekte", "label": "Projeler" },
+    { "href": "/team", "label": "Ekip" },
+    { "href": "/kontakt", "label": "İletişim" }
+  ],
+  "ui": {
+    "skip": "İçeriğe geç",
+    "home": "Ana sayfa",
+    "homeLink": "Architekturgarage – ana sayfa",
+    "menu": "Menü",
+    "close": "Kapat",
+    "language": "Dil",
+    "image": "Görsel",
+    "of": "/",
+    "prev": "Önceki görsel",
+    "next": "Sonraki görsel",
+    "share": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "back": "Genel bakışa dön",
+    "allProjects": "Tüm projeler",
+    "plan": "Plan",
+    "rendering": "Görselleştirme",
+    "lightbox": {
+      "images": "Görseller",
+      "close": "Kapat",
+      "prev": "Önceki görsel",
+      "next": "Sonraki görsel",
+      "enlarge": "Görseli büyüt"
+    }
+  },
+  "home": {
+    "claim": "Temelimiz deneyim. Hedefimiz gelişim.",
+    "message": "Yaşam alanlarını yeniden düşünüyoruz.",
+    "services": "Mimarlık ve genel planlama – küçük iç düzenlemelerden büyük yapı projelerine.",
+    "ctaProjects": "Projelerimizi keşfedin",
+    "ctaApproach": "Planlama yaklaşımımızı keşfedin",
+    "latest": "Seçilmiş projeler",
+    "philosophy": {
+      "label": "Planlama felsefesi",
+      "title": "Çalışmamızı şekillendiren şey.",
+      "lead": "İyi mimarlık; insanları, mekânları ve onların ihtiyaçlarını anlamakla başlar.",
+      "text": [
+        "İşlevi, tasarımı ve sorumluluğu, yalnızca bugün değil, uzun vadede de ikna eden özenli çözümlerde bir araya getiriyoruz.",
+        "Bunu yaparken alışılmış olanı sorguluyor, yeni bakış açıları açıyor ve bireysel fikirlere alan bırakıyoruz."
+      ],
+      "words": ["Netlik.", "Sorumluluk.", "Öngörü."]
+    },
+    "scale": {
+      "label": "Temel yetkinlik",
+      "title": "Her ölçekte mimarlık.",
+      "text": [
+        "Küçük iç düzenlemelerden karmaşık yapı projelerine kadar, kullanımın gereksinimlerine göre şekillenen mimarlık geliştiriyoruz.",
+        "Konut, ticari yapı, kamu binası, yüzme havuzu ya da mevcut yapıların geliştirilmesi: her proje kendine özgü bir çözüm gerektirir."
+      ],
+      "closing": "Farklı görevler. Ortak bir kalite anlayışı.",
+      "fields": ["Konut", "Ticari yapılar", "Dönüşüm ve iç düzenleme", "Kamu binaları", "Yüzme havuzları"],
+      "link": "Mimarlık projelerimizi keşfedin"
+    },
+    "steps": {
+      "label": "Fikirden yapıya",
+      "title": "Fikirleri mimarlığa dönüştürmek.",
+      "text": [
+        "Her yapı projesi bir vizyonla başlar. İlk danışmanlık ve konsept geliştirmeden tasarım ve uygulama planlamasına, oradan inşaata kadar tüm planlama sürecine eşlik ediyoruz.",
+        "Bu süreçte yaratıcı yaklaşımları teknik anlayış, ekonomik düşünce ve yapılandırılmış planlamayla birleştiriyoruz."
+      ],
+      "closing": "Baştan düşünülmüş. Ayrıntısına kadar tutarlı.",
+      "more": "Ayrıntılar",
+      "items": [
+        {
+          "title": "Danışmanlık ve konsept",
+          "short": "İhtiyaç analizi, fizibilite, varyantlar, mevcut yapı tespiti ve ilk fikirler.",
+          "detail": "Hedefleri, programı ve koşulları sizinle birlikte netleştiriyor, arsayı ya da mevcut yapıyı değerlendiriyor ve varyantlarla nelerin mümkün olduğunu gösteriyoruz – kararınız için sağlam bir temel.",
+          "phases": "Danışmanlık · Konsept"
+        },
+        {
+          "title": "Tasarım ve planlama",
+          "short": "Temel değerlendirme, tasarım, yapı ruhsatı ve uygulama projesi.",
+          "detail": "Konsept, koordineli bir tasarıma dönüştürülür, ruhsat sürecinden geçirilir ve ayrıntılı olarak işlenir – siparişe bağlı olarak Alman HOAI hizmet aşamalarına göre.",
+          "phases": "HOAI aşamaları 1–5"
+        },
+        {
+          "title": "İhale ve uygulama",
+          "short": "İhale, şantiye denetimi ve sonrası takip.",
+          "detail": "İhale sürecini hazırlıyor ve destekliyor, şantiyede işleri denetliyor ve yapıyı teslimden sonra da takip ediyoruz – siparişe bağlı olarak.",
+          "phases": "HOAI aşamaları 6–9"
+        }
+      ]
+    },
+    "general": {
+      "label": "Genel planlama",
+      "title": "Bir proje. Birçok disiplin. Ortak bir hedef.",
+      "lead": "İyi mimarlık, farklı yetkinliklerin birlikte çalışmasından doğar.",
+      "text": [
+        "Genel planlamacı olarak ilgili tüm disiplinleri koordine ediyor; tasarım, teknik ve işlevsel gereksinimleri tek bir uyumlu bütün konseptte buluşturuyoruz.",
+        "Böylece karmaşık planlama süreçlerinde netlik oluşur – ve bütün hep göz önünde kalır."
+      ],
+      "disciplines": ["Mimarlık", "Statik", "Tesisat mühendisliği", "Peyzaj tasarımı"],
+      "center": "Genel planlama",
+      "teamLink": "Planlamamızın arkasındaki insanları tanıyın"
+    }
+  },
+  "projects": {
+    "title": "Projelerimiz",
+    "lead": "Fikirler mekâna dönüşür. Mekânlar gerçeğe.",
+    "text": "Her proje kendi hikâyesini anlatır – bireysel gereksinimler, özel zorluklar ve özenli çözümlerle şekillenir.",
+    "search": "Proje, yapı veya yer ara …",
+    "searchLabel": "Projelerde ara",
+    "filters": {
+      "type": "Yapı türü",
+      "service": "Hizmet",
+      "region": "Konum"
+    },
+    "all": "Tümü",
+    "reset": "Sıfırla",
+    "count": "{n} proje",
+    "countOne": "1 proje",
+    "empty": "Bu seçime uyan proje yok.",
+    "more": "Daha fazla proje göster",
+    "task": "Görev.",
+    "approach": "Yaklaşımımız.",
+    "facts": "Temel bilgiler",
+    "place": "Konum",
+    "year": "Yıl",
+    "nextProject": "Sonraki proje",
+    "gallery": "Görseller ve planlar",
+    "prevProject": "Önceki proje",
+    "details": "Proje ayrıntıları",
+    "more_projects": "Diğer projeler"
+  },
+  "values": {
+    "types": {
+      "Wohnen": "Konut",
+      "Gewerbe": "Ticari yapılar",
+      "Umbau & Ausbau": "Dönüşüm ve iç düzenleme",
+      "Öffentliche Bauten": "Kamu binaları",
+      "Schwimmbäder": "Yüzme havuzları"
+    },
+    "services": {
+      "Beratung": "Danışmanlık",
+      "Konzeption": "Konsept",
+      "Architektur": "Mimarlık",
+      "Generalplanung": "Genel planlama",
+      "Projektleitung": "Proje yönetimi"
+    },
+    "regions": {
+      "Hamburg": "Hamburg",
+      "Schleswig-Holstein": "Schleswig-Holstein",
+      "Niedersachsen": "Aşağı Saksonya",
+      "Nordrhein-Westfalen": "Kuzey Ren-Vestfalya",
+      "Hessen": "Hessen",
+      "Brandenburg": "Brandenburg"
+    }
+  },
+  "team": {
+    "title": "Deneyim birleştirir. Yeni bakış açıları ileri taşır.",
+    "sub": "Architekturgarage'ın arkasındaki insanlar.",
+    "intro": "İyi mimarlık bir ekip işidir. Farklı deneyimler, yetenekler ve düşünme biçimleri ortak çözümlerin temelini oluşturur.",
+    "label": "Ekibimiz",
+    "heading": "İnsanlar. Fikirler. Mimarlık.",
+    "text": [
+      "Her projenin arkasında deneyimini, fikirlerini ve mimarlığa olan tutkusunu katan insanlar var.",
+      "Uzun yılların bilgisini yeni bakış açılarıyla birleştiriyor ve üstlendiğimiz görevlerle birlikte büyüyoruz."
+    ],
+    "count": "{n} kişi, bir ofis köpeği"
+  },
+  "contact": {
+    "title": "Her iyi fikir bir sohbetle başlar.",
+    "text": "Yeni bir yapı mı planlıyorsunuz, mevcut bir yapıyı geliştirmek mi istiyorsunuz ya da yalnızca ilk bir fikriniz mi var? Planlarınızı dinlemekten ve birlikte yeni bakış açıları geliştirmekten memnuniyet duyarız.",
+    "formTitle": "Bize projenizden bahsedin.",
+    "formText": "İster ilk bir düşünce, ister somut bir plan olsun – projenizi anlatın, size geri dönelim.",
+    "direct": "Doğrudan iletişim",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "office": "Ofis",
+    "route": "Yol tarifi al",
+    "mapLabel": "Harita: Hamburg-Altona'daki ofis konumu"
+  },
+  "form": {
+    "name": "Ad soyad",
+    "company": "Şirket",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "location": "Proje konumu",
+    "type": "Yapı türü",
+    "types": {
+      "Wohnen": "Konut",
+      "Gewerbe": "Ticari yapı",
+      "Umbau & Ausbau": "Dönüşüm ve iç düzenleme",
+      "Öffentliche Bauten": "Kamu binası",
+      "Schwimmbad": "Yüzme havuzu",
+      "Sonstiges": "Diğer"
+    },
+    "message": "Mesaj",
+    "optional": "isteğe bağlı",
+    "consentA": "",
+    "consentLink": "Gizlilik politikasını",
+    "consentB": "okudum ve talebimin işlenmesi için bilgilerimin kullanılmasını kabul ediyorum.",
+    "required": "* Zorunlu alan",
+    "send": "Talebi gönder",
+    "sending": "Gönderiliyor …",
+    "thanks": "Mesajınız için teşekkür ederiz.",
+    "thanksText": "Talebiniz başarıyla gönderildi. Sizinle görüşmeyi dört gözle bekliyoruz."
+  },
+  "formErrors": {
+    "name": "Lütfen adınızı girin.",
+    "email": "Lütfen geçerli bir e-posta adresi girin.",
+    "message": "Lütfen projenizi kısaca anlatın.",
+    "consent": "Lütfen gizlilik politikasını onaylayın.",
+    "notConfigured": "Form henüz kurulmadı. Lütfen bize doğrudan yazın:",
+    "failed": "Mesajınız gönderilemedi. Lütfen tekrar deneyin ya da bize yazın:"
+  },
+  "footer": {
+    "contact": "İletişim ve ulaşım",
+    "nav": "Navigasyon",
+    "correspondence": "Yazışma",
+    "legal": "Yasal",
+    "rights": "ZQD GmbH"
+  },
+  "legal": {
+    "note": "Bu sayfanın yasal olarak bağlayıcı sürümü yalnızca Almanca olarak mevcuttur."
+  },
+  "notFound": {
+    "title": "Bu sayfa mevcut değil.",
+    "text": "Adres yanlış ya da sayfa taşınmış.",
+    "home": "Ana sayfaya dön"
+  }
+}
