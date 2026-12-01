@@ -69,7 +69,8 @@ export default function TransitionProvider({ children }) {
       });
 
       // 2. neue Seite oben, Bilder bereit
-      window.scrollTo(0, 0);
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
+      else window.scrollTo(0, 0);
       await imagesReady(800);
       h.setAttribute("data-enter", "");
 

@@ -102,7 +102,7 @@ export default function Header({ nav }) {
       </header>
 
       {/* Menü mobil */}
-      <div id="menue" className={styles.sheet} data-open={open || undefined} inert={!open}>
+      <div id="menue" data-lenis-prevent="" className={styles.sheet} data-open={open || undefined} inert={!open}>
         <ul>{links}</ul>
       </div>
     </>

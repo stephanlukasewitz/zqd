@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
 import TransitionProvider from "@/components/TransitionProvider";
 import { LangProvider } from "@/i18n/LangProvider";
 import { isLocale, localize, locales, ogLocales } from "@/i18n/config";
@@ -81,6 +82,7 @@ export default async function RootLayout({ children }) {
             {/* Bottom Bar: liegt fest unter der Seite (F00–F04) */}
             <Footer />
           </TransitionProvider>
+          <SmoothScroll />
         </LangProvider>
         <script
           type="application/ld+json"

@@ -179,6 +179,7 @@ export default function ProjectDialog({ project, origin, originEl, closing, dire
       ref={dialog}
       className={styles.dialog}
       aria-labelledby={titleId}
+      data-lenis-prevent=""
       data-initial={direct ? "" : undefined}
       onCancel={(e) => {
         e.preventDefault();

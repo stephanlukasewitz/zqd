@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { BOX, BOX_T, WORD, WORD_T } from "@/components/brand/paths";
 import styles from "./HeroScene.module.css";
 
-// Einstieg nach dem Prinzip von PaperDrops – ohne Pinnen, die Seite scrollt normal weiter:
-// Der schwarze Kasten hinter „GARAGE“ löst sich aus dem Logo und wächst, an die Scrollposition
-// gekoppelt, bis er die Projekt-Sektion ausfüllt. „GARAGE“ bleibt als schwarze Schrift stehen.
+// Einstieg nach dem Prinzip von PaperDrops: Der schwarze Kasten hinter „GARAGE“ löst sich
+// beim Scrollen aus dem Logo und wächst zum Fenster auf die Projekt-Sektion, bis er sie ganz
+// ausfüllt. „GARAGE“ bleibt als schwarze Schrift stehen.
 const BOX_X = 1171 / 1886;
 const BOX_W = 715 / 1886;
 
@@ -32,43 +32,52 @@ export default function HeroScene({ lines, latest, teaser, children }) {
     io.observe(logo.current);
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    let cur = null; // geglätteter Fortschritt (gleitet dem Scrollen hinterher)
 
+    // Wie PaperDrops: Der Kasten ist ein Fenster auf die normal scrollende Projekt-Sektion.
+    // Er wächst zuerst nach unten (hoher Block), dann in die Breite; seine Oberkante bleibt
+    // lange am Bildschirm stehen und kommt erst mit voller Breite oben an.
     const update = () => {
-      raf = 0;
       const W = wrap.current;
       const L = logo.current;
       const S = work.current;
-      const vw = window.innerWidth;
+      if (!W) return;
+      const vw = W.clientWidth;
       const vh = window.innerHeight;
-      const scrollY = window.scrollY;
-      const wrapTop = W.getBoundingClientRect().top + scrollY;
+      const sy = window.scrollY;
+      const wrapTop = W.getBoundingClientRect().top + sy;
       const lw = L.offsetWidth;
       const lh = (lw * 177) / 1886;
-      // Kasten im Logo, in Bildschirmkoordinaten bei Scroll 0
-      const from = { x: L.offsetLeft + lw * BOX_X, y: wrapTop + L.offsetTop, w: lw * BOX_W, h: lh };
-      // voll aufgezogen, kurz bevor die Projekte unten hereinkommen
-      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + vh * 0.6);
-      const target = reduce ? 1 : clamp(scrollY / dist);
-      cur = cur === null ? target : cur + (target - cur) * 0.14;
-      if (Math.abs(target - cur) < 0.0005) cur = target;
-      else raf = requestAnimationFrame(update);
-      const p = cur;
-      const e = ease(p);
+      const box = { x: L.offsetLeft + lw * BOX_X, y: L.offsetTop, w: lw * BOX_W, h: lh };
+      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + vh * 0.25);
+      const p = reduce ? 1 : clamp(sy / dist);
 
-      // Kasten fest am Bildschirm – hängt nur vom (geglätteten) Fortschritt ab, nicht vom Scrollen
-      const x = lerp(from.x, 0, e);
-      const y = lerp(from.y, 0, e);
-      const w = lerp(from.w, vw, e);
-      const h = lerp(from.h, vh, e);
-      const full = p >= 0.999;
-      black.current.style.clipPath = `inset(${y}px ${vw - x - w}px ${vh - y - h}px ${x}px)`;
-      black.current.style.visibility = full ? "hidden" : "visible";
-      // voll aufgezogen: die schwarze Sektion übernimmt
-      S.toggleAttribute("data-full", full);
+      let r;
+      if (p >= 1) {
+        // übergeben: die ganze Sektion
+        r = { x: 0, y: S.offsetTop, w: vw, h: S.offsetHeight };
+      } else {
+        const eh = 1 - Math.pow(1 - p, 2.2); // Höhe wächst zuerst
+        const ew = ease(Math.pow(p, 1.35)); // Breite folgt später
+        const et = Math.pow(p, 2.4); // Oberkante bleibt lange stehen
+        const startTop = wrapTop + box.y; // am Bildschirm bei Scroll 0
+        const topV = lerp(startTop, 0, et);
+        const bottomV = lerp(startTop + box.h, vh, eh);
+        const y = topV + sy - wrapTop;
+        r = {
+          x: lerp(box.x, 0, ew),
+          y,
+          w: lerp(box.w, vw, ew),
+          h: Math.max(box.h, bottomV - topV),
+        };
+      }
+      const right = Math.max(0, vw - r.x - r.w);
+      black.current.style.clipPath = `inset(${r.y}px ${right}px ${Math.max(0, W.offsetHeight - r.y - r.h)}px ${r.x}px)`;
+      // Projekte nur im Fenster sichtbar (gleiche Kanten, Koordinaten der Sektion)
+      const t = Math.max(0, r.y - S.offsetTop);
+      const bt = Math.max(0, S.offsetTop + S.offsetHeight - r.y - r.h);
+      S.style.clipPath = `inset(${t}px ${right}px ${bt}px ${r.x}px)`;
 
-      // Übergabe: Kasten mit weißem „GARAGE“ → schwarze Fläche + schwarzes „GARAGE“
+      // Übergabe: Kasten mit weißem „GARAGE“ → schwarzes Fenster + schwarzes „GARAGE“
       const f = reduce ? 1 : clamp(p / 0.02);
       black.current.style.opacity = f;
       L.style.setProperty("--box", 1 - f);
@@ -77,20 +86,29 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       tease.current.style.opacity = 1 - clamp((p - 0.05) / 0.35);
     };
 
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+    // mit Lenis im selben Bild wie die Scrollposition, sonst über das native Scroll-Ereignis
+    let raf = 0;
+    const onNative = () => {
+      if (window.__lenis) return;
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          update();
+        });
     };
     update();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    const ro = new ResizeObserver(on);
+    window.addEventListener("ag:scroll", update);
+    window.addEventListener("scroll", onNative, { passive: true });
+    window.addEventListener("resize", update);
+    const ro = new ResizeObserver(update);
     ro.observe(wrap.current);
     return () => {
       io.disconnect();
       ro.disconnect();
       h.removeAttribute("data-hero-logo");
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
+      window.removeEventListener("ag:scroll", update);
+      window.removeEventListener("scroll", onNative);
+      window.removeEventListener("resize", update);
       cancelAnimationFrame(raf);
     };
   }, []);
