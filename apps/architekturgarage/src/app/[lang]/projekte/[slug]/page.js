@@ -25,8 +25,46 @@ export async function generateMetadata({ params }) {
   });
 }
 
-// Eigene Seite je Projekt: Titel, Titelbild, Eckdaten, Aufgabe und Ansatz, alle Bilder,
-// am Ende das nächste Projekt.
+// Bilder in wechselnden Reihen (wie likuid.studio): eins breit, zwei nebeneinander,
+// drei mit breiterem Mittelbild.
+function rows(images) {
+  const pattern = [1, 2, 3];
+  const out = [];
+  let i = 0;
+  let k = 0;
+  while (i < images.length) {
+    let n = pattern[k % pattern.length];
+    const left = images.length - i;
+    if (left < n) n = left;
+    out.push(images.slice(i, i + n));
+    i += n;
+    k++;
+  }
+  return out;
+}
+
+// erster Satz eines Absatzes – als großes Zitat zwischen den Bildern
+const firstSentence = (s = "") => (s.match(/^.*?[.!?](\s|$)/) || [s])[0].trim();
+
+function Pic({ im, sizes, priority }) {
+  return (
+    <figure className={styles.pic} data-kind={im.kind}>
+      <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes={sizes} quality={80} priority={priority} />
+    </figure>
+  );
+}
+
+function Neighbour({ p, label, lang, align }) {
+  return (
+    <Link href={localize(`/projekte/${p.slug}`, lang)} className={styles.neighbour} data-align={align}>
+      <span className={styles.nLabel}>{label}</span>
+      <span className={styles.nTitle}>
+        {p.title} <span className={styles.grey}>{p.city}</span>
+      </span>
+    </Link>
+  );
+}
+
 export default async function Projekt({ params }) {
   const { slug } = await params;
   if (!projectSlugs.includes(slug)) notFound();
@@ -35,41 +73,28 @@ export default async function Projekt({ params }) {
   const t = d.projects;
   const p = getProject(slug, lang);
   const all = getProjects(lang);
-  const next = all[(all.findIndex((x) => x.slug === slug) + 1) % all.length];
+  const at = all.findIndex((x) => x.slug === slug);
+  const prev = all[(at - 1 + all.length) % all.length];
+  const next = all[(at + 1) % all.length];
   const [cover, ...rest] = p.images;
+  const gallery = rows(rest);
+  const quote = firstSentence(p.approach[0]);
 
   return (
     <PageTransition>
       <article className={`wrap ${styles.page}`}>
-        <header className={styles.head}>
-          <h1 className={styles.title}>
-            <span data-rise="">
-              <span>{p.title}</span>
+        <h1 className={styles.title}>
+          <span data-rise="">
+            <span>
+              {p.title} <span className={styles.grey}>{p.city}</span>
             </span>
-            <span data-rise="" className={styles.sub}>
-              <span style={{ "--l": 1 }}>
-                {p.city}, {p.regionLabel} · {p.category}
-              </span>
-            </span>
-          </h1>
-        </header>
+          </span>
+        </h1>
 
-        <figure className={styles.cover}>
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            width={cover.width}
-            height={cover.height}
-            sizes="100vw"
-            quality={80}
-            priority
-            data-kind={cover.kind}
-          />
-          {cover.caption ? <figcaption>{cover.caption}</figcaption> : null}
-        </figure>
+        <Pic im={cover} sizes="100vw" priority />
 
         <div className={styles.info}>
-          <dl className={styles.facts} aria-label={t.facts}>
+          <dl className={styles.facts}>
             {p.facts.map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
@@ -77,60 +102,35 @@ export default async function Projekt({ params }) {
               </div>
             ))}
           </dl>
-          <div className={styles.texts}>
-            <section>
-              <h2>{t.task}</h2>
-              {p.task.map((x, i) => (
-                <p key={i}>{x}</p>
-              ))}
-            </section>
-            <section>
-              <h2>{t.approach}</h2>
-              {p.approach.map((x, i) => (
-                <p key={i}>{x}</p>
-              ))}
-            </section>
+          <div className={styles.details}>
+            <p className={styles.label}>{t.details}</p>
+            {[...p.task, ...p.approach].map((x, i) => (
+              <p key={i}>{x}</p>
+            ))}
           </div>
         </div>
 
-        {rest.length ? (
-          <section className={styles.gallery} aria-label={t.gallery}>
-            {rest.map((im) => (
-              <figure key={im.src} className={styles.item} data-wide={im.width / im.height > 1.6 || undefined}>
-                <Image
-                  src={im.src}
-                  alt={im.alt}
-                  width={im.width}
-                  height={im.height}
-                  sizes="(max-width: 720px) 100vw, 50vw"
-                  quality={80}
-                  data-kind={im.kind}
-                />
-                {im.caption ? <figcaption>{im.caption}</figcaption> : null}
-              </figure>
-            ))}
-          </section>
-        ) : null}
+        <div className={styles.gallery}>
+          {gallery.map((row, r) => (
+            <div key={r}>
+              <div className={styles.row} data-n={row.length}>
+                {row.map((im) => (
+                  <Pic
+                    key={im.src}
+                    im={im}
+                    sizes={row.length === 1 ? "100vw" : row.length === 2 ? "50vw" : "40vw"}
+                  />
+                ))}
+              </div>
+              {r === 0 && quote ? <p className={styles.quote}>{quote}</p> : null}
+            </div>
+          ))}
+          {gallery.length === 0 && quote ? <p className={styles.quote}>{quote}</p> : null}
+        </div>
 
-        <nav className={styles.next} aria-label={t.nextProject}>
-          <Link href={localize(`/projekte/${next.slug}`, lang)} className={styles.nextLink}>
-            <span className={styles.nextLabel}>{t.nextProject}</span>
-            <span className={styles.nextTitle}>{next.title}</span>
-            <span className={styles.nextMeta}>{next.city}</span>
-            <span className={styles.nextImage}>
-              <Image
-                src={next.images[0].src}
-                alt=""
-                width={next.images[0].width}
-                height={next.images[0].height}
-                sizes="(max-width: 720px) 100vw, 40vw"
-                quality={75}
-              />
-            </span>
-          </Link>
-          <Link href={localize("/projekte", lang)} className={`tlink ${styles.back}`}>
-            <span className="arrow">←</span> {d.ui.allProjects}
-          </Link>
+        <nav className={styles.neighbours} aria-label={t.nextProject}>
+          <Neighbour p={prev} label={t.prevProject} lang={lang} align="left" />
+          <Neighbour p={next} label={t.nextProject} lang={lang} align="right" />
         </nav>
       </article>
     </PageTransition>

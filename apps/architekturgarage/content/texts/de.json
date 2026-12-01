@@ -163,7 +163,9 @@
     "place": "Ort",
     "year": "Jahr",
     "nextProject": "Nächstes Projekt",
-    "gallery": "Bilder und Pläne"
+    "gallery": "Bilder und Pläne",
+    "prevProject": "Vorheriges Projekt",
+    "details": "Projektdetails"
   },
   "values": {
     "types": {
