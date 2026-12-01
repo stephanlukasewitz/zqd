@@ -31,6 +31,36 @@
       }
     },
     {
+      "id": "person-db6ibx",
+      "name": "Atacan Candan",
+      "role": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/person-db6ibx-wa0phc.jpg",
+        "width": 267,
+        "height": 401
+      }
+    },
+    {
       "id": "christof2",
       "name": "Christof Knoblauch",
       "role": {
@@ -148,36 +178,6 @@
         "src": "/media/team/tu-e-foto-raf.jpg",
         "width": 1202,
         "height": 1600
-      }
-    },
-    {
-      "id": "person-db6ibx",
-      "name": "Atacan Candan",
-      "role": {
-        "de": "",
-        "en": "",
-        "tr": ""
-      },
-      "degree": {
-        "de": "",
-        "en": "",
-        "tr": ""
-      },
-      "focus": {
-        "de": "",
-        "en": "",
-        "tr": ""
-      },
-      "experience": {
-        "de": "",
-        "en": "",
-        "tr": ""
-      },
-      "email": "",
-      "image": {
-        "src": "/media/team/person-db6ibx-wa0phc.jpg",
-        "width": 267,
-        "height": 401
       }
     },
     {
