@@ -44,9 +44,9 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       const lh = (lw * 177) / 1886;
       const from = { x: L.offsetLeft + lw * BOX_X, y: L.offsetTop, w: lw * BOX_W, h: lh };
       const to = { x: 0, y: S.offsetTop, w: W.clientWidth, h: S.offsetHeight };
-      // langsam: fertig etwas nachdem die Projekt-Sektion oben an der Leiste ankommt
+      // langsam: fertig, wenn der schwarze Vorlauf durchgescrollt ist und die Projekte oben ankommen
       const wrapTop = W.getBoundingClientRect().top + window.scrollY;
-      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + window.innerHeight * 0.3);
+      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + window.innerHeight * 0.6);
       const target = reduce ? 1 : clamp(window.scrollY / dist);
       cur = cur === null ? target : cur + (target - cur) * 0.14;
       if (Math.abs(target - cur) < 0.0005) cur = target;

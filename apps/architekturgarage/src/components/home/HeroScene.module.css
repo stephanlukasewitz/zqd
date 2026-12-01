@@ -86,8 +86,15 @@
   position: relative;
   z-index: 1;
   color: #fff;
-  padding: clamp(24px, 3vw, 44px) var(--margin) clamp(64px, 7vw, 110px);
+  /* schwarzer Vorlauf, bevor die Projekte hereinscrollen */
+  padding: 70vh var(--margin) clamp(64px, 7vw, 110px);
   clip-path: inset(0 0 100% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    padding-top: clamp(24px, 3vw, 44px);
+  }
 }
 
 .marquee {
