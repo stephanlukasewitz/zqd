@@ -165,7 +165,8 @@
     "nextProject": "Next project",
     "gallery": "Images and plans",
     "prevProject": "Previous project",
-    "details": "Project details"
+    "details": "Project details",
+    "more_projects": "More projects"
   },
   "values": {
     "types": {

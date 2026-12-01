@@ -128,10 +128,15 @@ export default async function Projekt({ params }) {
           {gallery.length === 0 && quote ? <p className={styles.quote}>{quote}</p> : null}
         </div>
 
-        <nav className={styles.neighbours} aria-label={t.nextProject}>
-          <Neighbour p={prev} label={t.prevProject} lang={lang} align="left" />
-          <Neighbour p={next} label={t.nextProject} lang={lang} align="right" />
-        </nav>
+        <section className={styles.more} aria-labelledby="more-projects">
+          <h2 id="more-projects" className={styles.moreTitle}>
+            {t.more_projects}
+          </h2>
+          <nav className={styles.neighbours} aria-label={t.more_projects}>
+            <Neighbour p={prev} label={t.prevProject} lang={lang} align="left" />
+            <Neighbour p={next} label={t.nextProject} lang={lang} align="right" />
+          </nav>
+        </section>
       </article>
     </PageTransition>
   );

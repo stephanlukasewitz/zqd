@@ -133,13 +133,24 @@
 }
 
 /* vorheriges / nächstes Projekt */
+.more {
+  margin-top: clamp(100px, 12vw, 200px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* dezente Überschrift: hier geht es zu anderen Projekten */
+.moreTitle {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-bottom: clamp(56px, 6vw, 104px);
+}
+
 .neighbours {
   display: flex;
   justify-content: space-between;
   gap: 32px;
-  margin-top: clamp(100px, 12vw, 200px);
-  padding-top: clamp(64px, 7vw, 120px);
-  border-top: 1px solid var(--line);
 }
 
 .neighbour {
