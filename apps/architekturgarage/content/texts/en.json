@@ -52,7 +52,14 @@
     "back": "Back to overview",
     "allProjects": "All projects",
     "plan": "Plan",
-    "rendering": "Rendering"
+    "rendering": "Rendering",
+    "lightbox": {
+      "images": "Images",
+      "close": "Close",
+      "prev": "Previous image",
+      "next": "Next image",
+      "enlarge": "Enlarge image"
+    }
   },
   "home": {
     "claim": "Built on experience. Driven to evolve.",

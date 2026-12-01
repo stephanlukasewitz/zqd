@@ -52,7 +52,14 @@
     "back": "Zurück zur Übersicht",
     "allProjects": "Alle Projekte",
     "plan": "Plan",
-    "rendering": "Visualisierung"
+    "rendering": "Visualisierung",
+    "lightbox": {
+      "images": "Bilder",
+      "close": "Schließen",
+      "prev": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "enlarge": "Bild vergrößern"
+    }
   },
   "home": {
     "claim": "Erfahrung als Fundament. Entwicklung als Anspruch.",

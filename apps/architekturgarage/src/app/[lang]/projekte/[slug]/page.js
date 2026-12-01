@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageTransition from "@/components/PageTransition";
+import { LightboxProvider, Zoom } from "@/components/projects/Lightbox";
 import { getProject, getProjects, projectSlugs } from "@/content/projects";
 import { localize } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
@@ -21,7 +22,12 @@ export async function generateMetadata({ params }) {
   return pageMeta(lang, `/projekte/${slug}`, {
     title: p.title,
     description: `${p.city} · ${p.category}. ${p.task[0] || ""}`.slice(0, 200),
-    image: { url: cover.src, width: cover.width, height: cover.height, alt: cover.alt },
+    image: {
+      url: cover.src,
+      width: cover.width,
+      height: cover.height,
+      alt: cover.alt,
+    },
   });
 }
 
@@ -46,17 +52,31 @@ function rows(images) {
 // erster Satz eines Absatzes – als großes Zitat zwischen den Bildern
 const firstSentence = (s = "") => (s.match(/^.*?[.!?](\s|$)/) || [s])[0].trim();
 
-function Pic({ im, sizes, priority }) {
+function Pic({ im, index, sizes, priority }) {
   return (
     <figure className={styles.pic} data-kind={im.kind}>
-      <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes={sizes} quality={80} priority={priority} />
+      <Zoom index={index} label={im.alt}>
+        <Image
+          src={im.src}
+          alt={im.alt}
+          width={im.width}
+          height={im.height}
+          sizes={sizes}
+          quality={80}
+          priority={priority}
+        />
+      </Zoom>
     </figure>
   );
 }
 
 function Neighbour({ p, label, lang, align }) {
   return (
-    <Link href={localize(`/projekte/${p.slug}`, lang)} className={styles.neighbour} data-align={align}>
+    <Link
+      href={localize(`/projekte/${p.slug}`, lang)}
+      className={styles.neighbour}
+      data-align={align}
+    >
       <span className={styles.nLabel}>{label}</span>
       <span className={styles.nTitle}>
         {p.title} <span className={styles.grey}>{p.city}</span>
@@ -82,62 +102,85 @@ export default async function Projekt({ params }) {
 
   return (
     <PageTransition>
-      <article className={`wrap ${styles.page}`}>
-        <h1 className={styles.title}>
-          <span data-rise="">
-            <span>
-              {p.title} <span className={styles.grey}>{p.city}</span>
+      <LightboxProvider images={p.images} title={p.title}>
+        <article className={`wrap ${styles.page}`}>
+          <h1 className={styles.title}>
+            <span data-rise="">
+              <span>
+                {p.title} <span className={styles.grey}>{p.city}</span>
+              </span>
             </span>
-          </span>
-        </h1>
+          </h1>
 
-        <Pic im={cover} sizes="100vw" priority />
+          <Pic im={cover} index={0} sizes="100vw" priority />
 
-        <div className={styles.info}>
-          <dl className={styles.facts}>
-            {p.facts.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className={styles.details}>
-            <p className={styles.label}>{t.details}</p>
-            {[...p.task, ...p.approach].map((x, i) => (
-              <p key={i}>{x}</p>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.gallery}>
-          {gallery.map((row, r) => (
-            <div key={r}>
-              <div className={styles.row} data-n={row.length}>
-                {row.map((im) => (
-                  <Pic
-                    key={im.src}
-                    im={im}
-                    sizes={row.length === 1 ? "100vw" : row.length === 2 ? "50vw" : "40vw"}
-                  />
-                ))}
-              </div>
-              {r === 0 && quote ? <p className={styles.quote}>{quote}</p> : null}
+          <div className={styles.info}>
+            <dl className={styles.facts}>
+              {p.facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className={styles.details}>
+              <p className={styles.label}>{t.details}</p>
+              {[...p.task, ...p.approach].map((x, i) => (
+                <p key={i}>{x}</p>
+              ))}
             </div>
-          ))}
-          {gallery.length === 0 && quote ? <p className={styles.quote}>{quote}</p> : null}
-        </div>
+          </div>
 
-        <section className={styles.more} aria-labelledby="more-projects">
-          <h2 id="more-projects" className={styles.moreTitle}>
-            {t.more_projects}
-          </h2>
-          <nav className={styles.neighbours} aria-label={t.more_projects}>
-            <Neighbour p={prev} label={t.prevProject} lang={lang} align="left" />
-            <Neighbour p={next} label={t.nextProject} lang={lang} align="right" />
-          </nav>
-        </section>
-      </article>
+          <div className={styles.gallery}>
+            {gallery.map((row, r) => (
+              <div key={r}>
+                <div className={styles.row} data-n={row.length}>
+                  {row.map((im) => (
+                    <Pic
+                      key={im.src}
+                      im={im}
+                      index={p.images.indexOf(im)}
+                      sizes={
+                        row.length === 1
+                          ? "100vw"
+                          : row.length === 2
+                            ? "50vw"
+                            : "40vw"
+                      }
+                    />
+                  ))}
+                </div>
+                {r === 0 && quote ? (
+                  <p className={styles.quote}>{quote}</p>
+                ) : null}
+              </div>
+            ))}
+            {gallery.length === 0 && quote ? (
+              <p className={styles.quote}>{quote}</p>
+            ) : null}
+          </div>
+
+          <section className={styles.more} aria-labelledby="more-projects">
+            <h2 id="more-projects" className={styles.moreTitle}>
+              {t.more_projects}
+            </h2>
+            <nav className={styles.neighbours} aria-label={t.more_projects}>
+              <Neighbour
+                p={prev}
+                label={t.prevProject}
+                lang={lang}
+                align="left"
+              />
+              <Neighbour
+                p={next}
+                label={t.nextProject}
+                lang={lang}
+                align="right"
+              />
+            </nav>
+          </section>
+        </article>
+      </LightboxProvider>
     </PageTransition>
   );
 }
