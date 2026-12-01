@@ -206,9 +206,7 @@ main {
   position: relative;
   z-index: 1;
   margin-top: 82px;
-  background: var(--paper);
-  border-radius: 14px 14px 0 0;
-  box-shadow: 0 -1px 0 var(--line), 0 -24px 48px -32px rgb(0 0 0 / 0.18);
+  background: #fff;
 }
 
 @media (max-width: 720px) {
