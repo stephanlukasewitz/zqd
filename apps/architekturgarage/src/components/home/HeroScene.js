@@ -54,11 +54,18 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       const p = cur;
       const e = ease(p);
 
+      // Oberkante am Bildschirm ausgerichtet: sie rückt beim Wachsen nur allmählich nach oben
+      // und erreicht den oberen Rand erst, wenn der Kasten volle Breite hat
+      const scrollY = window.scrollY;
+      const startView = wrapTop + from.y; // Lage des Kastens im Logo bei Scroll 0
+      const view = p >= 1 ? to.y + wrapTop - scrollY : lerp(startView, 0, e);
+      const y = Math.min(view + scrollY - wrapTop, to.y + to.h - from.h);
+      const bottom = lerp(from.y + from.h, to.y + to.h, e);
       const r = {
         x: lerp(from.x, to.x, e),
-        y: lerp(from.y, to.y, e),
+        y,
         w: lerp(from.w, to.w, e),
-        h: lerp(from.h, to.h, e),
+        h: Math.max(from.h, bottom - y),
       };
       const right = W.clientWidth - r.x - r.w;
       black.current.style.clipPath = `inset(${r.y}px ${right}px ${W.offsetHeight - r.y - r.h}px ${r.x}px)`;
