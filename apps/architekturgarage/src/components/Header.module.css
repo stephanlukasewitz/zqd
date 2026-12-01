@@ -10,17 +10,8 @@
   gap: 24px;
   padding: 16px var(--margin);
   background: #fff;
-  /* beim Überfahren leicht zurückweichen */
-  animation: recede linear both;
-  animation-timeline: scroll(root);
-  animation-range: 0 120px;
 }
 
-@keyframes recede {
-  to {
-    transform: translateY(-18px) scale(0.985);
-  }
-}
 
 .logo {
   display: block;
