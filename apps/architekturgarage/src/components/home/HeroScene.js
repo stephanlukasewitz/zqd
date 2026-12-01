@@ -25,8 +25,8 @@ export default function HeroScene({ lines, latest, teaser, children }) {
 
   useEffect(() => {
     const h = document.documentElement;
-    // solange die große Wortmarke sichtbar ist, zeigt die Leiste keine zweite
-    const io = new IntersectionObserver(([e]) => h.toggleAttribute("data-hero-logo", e.isIntersecting), {
+    // erst wenn die große Wortmarke aus dem Bild ist, blendet die Leiste ihre ein
+    const io = new IntersectionObserver(([e]) => h.toggleAttribute("data-hero-gone", !e.isIntersecting), {
       rootMargin: "-82px 0px 0px 0px",
     });
     io.observe(logo.current);
@@ -101,7 +101,7 @@ export default function HeroScene({ lines, latest, teaser, children }) {
     return () => {
       io.disconnect();
       ro.disconnect();
-      h.removeAttribute("data-hero-logo");
+      h.removeAttribute("data-hero-gone");
       window.removeEventListener("ag:scroll", update);
       window.removeEventListener("scroll", onNative);
       window.removeEventListener("resize", update);

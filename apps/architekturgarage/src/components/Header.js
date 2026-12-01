@@ -106,7 +106,12 @@ export default function Header({ nav }) {
 
   return (
     <>
-      <header className={styles.header} data-state={state} data-instant={instant || undefined}>
+      <header
+        className={styles.header}
+        data-state={state}
+        data-instant={instant || undefined}
+        data-home={path === "/" || undefined}
+      >
         <Link href={localize("/", lang)} className={styles.logo} aria-label={ui.homeLink}>
           <Wordmark title="" aria-hidden="true" />
         </Link>

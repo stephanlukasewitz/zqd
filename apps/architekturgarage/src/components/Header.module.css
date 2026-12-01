@@ -38,11 +38,19 @@
 .logo {
   display: block;
   width: 244px;
+  transition: opacity 0.45s var(--ease);
 }
 
-/* Startseite: solange die große Wortmarke sichtbar ist, gibt es keine zweite */
-:global(html[data-hero-logo]) .logo {
-  visibility: hidden;
+/* Startseite: Das Logo in der Leiste ist von Anfang an aus (auch im HTML, kein Aufblitzen)
+   und blendet erst ein, wenn die große Wortmarke aus dem Bild gescrollt ist. */
+.header[data-home] .logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(html[data-hero-gone]) .header[data-home] .logo {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .logo svg {
