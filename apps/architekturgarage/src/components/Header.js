@@ -4,20 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Wordmark from "@/components/brand/Wordmark";
-import Mark from "@/components/brand/Mark";
 import { useLang } from "@/i18n/LangProvider";
 import { localize, locales, parsePath, switchLocale } from "@/i18n/config";
 import styles from "./Header.module.css";
 
-// Die Leiste liegt fest unter der Seite; beim Scrollen schiebt sich die Seite wie ein Blatt
-// darüber. Beim Hochscrollen kommt eine schmale Leiste mit „AG“ von oben herein.
+// Eine Leiste, immer gleich: Oben liegt sie fest unter der Seite, die sich beim Scrollen darüber
+// schiebt. Beim Hochscrollen gleitet genau diese Leiste von oben wieder herein.
 export default function Header({ nav }) {
   const { lang, ui } = useLang();
   const publicPath = usePathname();
   const path = parsePath(publicPath).path;
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(path);
-  const [bar, setBar] = useState(false);
+  // top: liegt unter der Seite · away: über der Seite, aber oben herausgeschoben · shown: hereingeglitten
+  const [state, setState] = useState("top");
 
   if (open && openedAt !== path) setOpen(false);
 
@@ -25,9 +25,9 @@ export default function Header({ nav }) {
     let last = window.scrollY;
     const on = () => {
       const y = window.scrollY;
-      if (y < 200) setBar(false);
-      else if (y > last + 4) setBar(false);
-      else if (y < last - 6) setBar(true);
+      if (y < 82) setState("top");
+      else if (y > last + 4) setState("away");
+      else if (y < last - 6) setState("shown");
       last = y;
     };
     window.addEventListener("scroll", on, { passive: true });
@@ -91,8 +91,7 @@ export default function Header({ nav }) {
 
   return (
     <>
-      {/* liegt unter der Seite */}
-      <header className={styles.header}>
+      <header className={styles.header} data-state={state}>
         <Link href={localize("/", lang)} className={styles.logo} aria-label={ui.homeLink}>
           <Wordmark title="" aria-hidden="true" />
         </Link>
@@ -101,17 +100,6 @@ export default function Header({ nav }) {
           {toggle}
         </nav>
       </header>
-
-      {/* schmale Leiste beim Hochscrollen */}
-      <div className={styles.bar} data-show={bar || undefined} inert={!bar}>
-        <Link href={localize("/", lang)} className={styles.mark} aria-label={ui.homeLink}>
-          <Mark />
-        </Link>
-        <nav aria-label={ui.menu} className={styles.nav}>
-          <ul className={styles.links}>{links}</ul>
-          {toggle}
-        </nav>
-      </div>
 
       {/* Menü mobil */}
       <div id="menue" className={styles.sheet} data-open={open || undefined} inert={!open}>

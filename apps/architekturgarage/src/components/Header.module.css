@@ -12,6 +12,23 @@
   background: #fff;
 }
 
+/* nach dem Runterscrollen über der Seite, aber oben herausgeschoben */
+.header[data-state="away"],
+.header[data-state="shown"] {
+  z-index: 40;
+  transform: translateY(-100%);
+  transition: transform 0.5s var(--expo);
+}
+
+.header[data-state="shown"] {
+  transform: none;
+}
+
+/* am Seitenende übernimmt die Bottom Bar */
+:global(html[data-foot]) .header[data-state="shown"] {
+  transform: translateY(-100%);
+}
+
 
 .logo {
   display: block;
@@ -19,12 +36,11 @@
 }
 
 /* Startseite: die große Wortmarke im Einstieg übernimmt */
-:global(html[data-scene]) .logo {
+:global(html[data-scene]) .header[data-state="top"] .logo {
   visibility: hidden;
 }
 
-.logo svg,
-.mark svg {
+.logo svg {
   display: block;
   width: 100%;
   height: auto;
@@ -58,47 +74,6 @@
 }
 
 .lang:hover {
-  color: var(--ink);
-}
-
-/* Schmale Leiste beim Hochscrollen – liegt über der Seite */
-.bar {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 40;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--margin);
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-  transform: translateY(-100%);
-  transition: transform 0.55s var(--expo);
-}
-
-.bar[data-show] {
-  transform: none;
-}
-
-/* am Seitenende übernimmt die Bottom Bar, beim Seitenwechsel gehört die Leiste zur Seite */
-:global(html[data-foot]) .bar,
-:global(html[data-pt]) .bar {
-  transform: translateY(-100%);
-  transition: none;
-}
-
-.bar .link {
-  font-size: 18px;
-}
-
-.bar .links {
-  gap: 26px;
-}
-
-.mark {
-  display: block;
-  width: 40px;
   color: var(--ink);
 }
 

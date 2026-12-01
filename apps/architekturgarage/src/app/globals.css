@@ -285,8 +285,16 @@ html[data-lock] {
 }
 
 /* während des Übergangs: Leiste über der alten Seite, neue Seite darüber */
+/* die Leiste schwebt transparent über dem Übergang; Schrift kehrt sich über Schwarz um */
 html[data-pt] header {
-  z-index: 36;
+  --ink: #fff;
+  --soft: #fff;
+  z-index: 50 !important;
+  color: #fff;
+  background: transparent !important;
+  transform: none !important;
+  transition: none !important;
+  mix-blend-mode: difference;
 }
 
 html[data-pt] .sheet {

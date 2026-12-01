@@ -3,7 +3,8 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-// Seitenübergang nach „Building Async Page Transitions“ (Codrops, Valentin Mor):
+// Seitenübergang nach „Building Async Page Transitions“ (Codrops, Valentin Mor).
+// Die Leiste bleibt dabei transparent darüber stehen (siehe globals.css):
 // Beim Klick liegen alte und neue Seite gleichzeitig im DOM. Die alte (als Kopie, fest
 // über dem Bildschirm, dahinter Schwarz) rückt hoch, schrumpft und verblasst; die neue
 // wird gleichzeitig von unten über Fensterhöhe per clip-path aufgedeckt.
@@ -42,15 +43,6 @@ export default function TransitionProvider({ children }) {
       const old = sheet.cloneNode(true);
       old.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
       old.style.cssText = `position:absolute;left:0;right:0;top:${rect.top}px;margin:0;`;
-      // Leiste gehört zur Seite: ihre Kopie liegt unter der Kopie der Seite (wie auf dem Bildschirm)
-      const header = document.querySelector("header");
-      if (header) {
-        const hc = header.cloneNode(true);
-        hc.style.cssText = "position:absolute;inset:0 0 auto;z-index:auto;";
-        // auf der Startseite ist die kleine Wortmarke ausgeblendet – in der Kopie auch
-        if (h.hasAttribute("data-scene")) hc.querySelector("a")?.style.setProperty("visibility", "hidden");
-        frame.appendChild(hc);
-      }
       // Footer (liegt unter der Seite) mitnehmen, falls er gerade sichtbar ist
       const foot = document.getElementById("site-footer");
       if (foot && !foot.hasAttribute("data-off")) {
@@ -63,7 +55,6 @@ export default function TransitionProvider({ children }) {
       stage.appendChild(frame);
       document.body.appendChild(stage);
       sheet.style.clipPath = "inset(100% 0 0 0)";
-      if (header) header.style.clipPath = "inset(100% 0 0 0)";
       h.setAttribute("data-pt", "");
 
       const outAnim = frame.animate(
@@ -83,7 +74,7 @@ export default function TransitionProvider({ children }) {
       window.scrollTo(0, 0);
       h.setAttribute("data-enter", "");
 
-      // … und samt Leiste von unten über Fensterhöhe aufdecken (gemeinsame Kante)
+      // … und von unten über Fensterhöhe aufdecken
       const vh = window.innerHeight;
       const reveal = (el) => {
         const t = el.getBoundingClientRect().top;
@@ -93,11 +84,9 @@ export default function TransitionProvider({ children }) {
         });
       };
       const anims = [reveal(sheet)];
-      if (header) anims.push(reveal(header));
 
       await Promise.all([outAnim.finished, ...anims.map((a) => a.finished)]).catch(() => {});
       sheet.style.clipPath = "";
-      if (header) header.style.clipPath = "";
       stage.remove();
       h.removeAttribute("data-pt");
       busy.current = false;

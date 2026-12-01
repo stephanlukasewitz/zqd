@@ -2,6 +2,7 @@
 .scene {
   position: relative;
   height: 185vh;
+  margin-bottom: clamp(120px, 14vw, 220px);
 }
 
 .stage {
@@ -89,6 +90,10 @@
 }
 
 .black {
+  --ink: #ffffff;
+  --mute: #8f8f8f;
+  --soft: #8f8f8f;
+  --paper-2: #1b1b1b;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -99,16 +104,18 @@
   will-change: clip-path;
 }
 
-.rest {
+.content {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: clamp(24px, 4vh, 48px);
-  opacity: 0;
+  top: 82px;
+  padding: clamp(20px, 2.4vw, 36px) var(--margin) 0;
+  will-change: transform;
 }
 
 .marquee {
   overflow: hidden;
+  margin: 0 calc(-1 * var(--margin)) clamp(20px, 2.4vw, 36px);
   font-size: var(--fs-xl);
   letter-spacing: -0.035em;
   line-height: 1.1;
@@ -139,6 +146,13 @@
   }
 
   .black {
-    display: none;
+    position: relative;
+    opacity: 1;
+    clip-path: none;
+  }
+
+  .content {
+    position: relative;
+    top: 0;
   }
 }

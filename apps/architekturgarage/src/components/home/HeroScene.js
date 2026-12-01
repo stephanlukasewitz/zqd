@@ -19,7 +19,7 @@ export default function HeroScene({ lines, latest, teaser, children }) {
   const logo = useRef(null);
   const black = useRef(null);
   const claim = useRef(null);
-  const rest = useRef(null);
+  const content = useRef(null);
   const tease = useRef(null);
 
   useEffect(() => {
@@ -54,10 +54,16 @@ export default function HeroScene({ lines, latest, teaser, children }) {
     const update = () => {
       raf = 0;
       if (!geo) measure();
-      const r = scene.current.getBoundingClientRect();
-      const span = scene.current.offsetHeight - window.innerHeight;
-      const p = clamp(-r.top / span);
       const g = geo;
+      const vh = window.innerHeight;
+      const grow = vh * 0.85;
+      // Szene so lang, dass man nach dem Aufgehen durch alle Projekte scrollen kann
+      const extra = Math.max(0, content.current.offsetHeight - (g.vh - 82)) + 72;
+      const want = Math.round(vh + grow + extra);
+      if (scene.current.offsetHeight !== want) scene.current.style.height = `${want}px`;
+
+      const sc = -scene.current.getBoundingClientRect().top;
+      const p = clamp(sc / grow);
 
       // Wortmarke: nach oben links an den Platz in der Leiste
       const m = ease(clamp(p / 0.75));
@@ -65,24 +71,27 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       logo.current.style.transform = `translate(${lerp(0, g.endX - g.x, m)}px, ${lerp(0, g.endY - g.y, m)}px) scale(${s})`;
 
       // Kasten: aus dem Logo heraus bis auf die Fläche unter der Leiste
-      const b = ease(clamp(p / 0.9));
+      const b = ease(p);
       const x0 = g.x + g.w * BOX_X;
       const top = lerp(g.y, 82, b);
       const left = lerp(x0, 0, b);
       const width = lerp(g.w * BOX_W, g.vw, b);
       const height = lerp(g.h, g.vh - 82, b);
       black.current.style.clipPath = `inset(${top}px ${g.vw - left - width}px ${g.vh - top - height}px ${left}px)`;
-      // Übergabe: Kasten mit weißem „GARAGE“ → schwarze Fläche + schwarzes „GARAGE“
+      // in der Fläche liegen die Projekte; nach dem Aufgehen scrollt man durch sie
+      content.current.style.transform = `translateY(${-Math.min(extra, Math.max(0, sc - grow))}px)`;
+      // erst schwarz, dann erscheinen die Projekte im wachsenden Kasten
+      content.current.style.opacity = clamp((p - 0.12) / 0.18);
+
+      // Übergabe: Kasten mit weißem „GARAGE“ → schwarze Fläche + schwarzes „GARAGE“;
+      // sobald der Kasten das Logo verlassen hat, ist das Logo wieder vollständig
       const f = clamp(p / 0.012);
       black.current.style.opacity = f;
-      // am Ziel ist das Logo wieder vollständig (Kasten mit weißem „GARAGE“)
-      const back = clamp((p - 0.72) / 0.08);
-      const box = Math.max(1 - f, back);
+      const box = Math.max(1 - f, clamp((p - 0.22) / 0.12));
       logo.current.style.setProperty("--box", box);
       logo.current.style.setProperty("--letters", 1 - box);
       claim.current.style.opacity = 1 - clamp(p / 0.35);
       tease.current.style.opacity = 1 - clamp(p / 0.3);
-      rest.current.style.opacity = clamp((p - 0.7) / 0.25);
     };
 
     const on = () => {
@@ -155,19 +164,19 @@ export default function HeroScene({ lines, latest, teaser, children }) {
         </div>
 
         {/* der wachsende Kasten */}
-        <div ref={black} className={styles.black} aria-hidden="true">
-          <div ref={rest} className={styles.rest}>
-            <div className={styles.marquee}>
+        <div ref={black} className={styles.black}>
+          <div ref={content} className={styles.content}>
+            <div className={styles.marquee} aria-hidden="true">
               <div>
                 {Array.from({ length: 8 }, (_, i) => (
                   <span key={i}>{latest} ·&nbsp;</span>
                 ))}
               </div>
             </div>
+            {children}
           </div>
         </div>
       </div>
-      {children}
     </section>
   );
 }

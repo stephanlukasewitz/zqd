@@ -40,9 +40,7 @@ export default async function Home() {
             priority
           />
         ))}
-      />
-
-      <section className={styles.work} aria-labelledby="work">
+      >
         <div className={styles.workHead}>
           <h2 id="work" className="label">
             {h.latest}
@@ -52,7 +50,7 @@ export default async function Home() {
           </Link>
         </div>
         <HomeGrid projects={projects} lang={lang} />
-      </section>
+      </HeroScene>
 
       {/* H02 – Haltung in einem Satz */}
       <section className={`wrap ${styles.statement}`}>
