@@ -211,6 +211,36 @@
       }
     },
     {
+      "id": "person-psl4jb",
+      "name": "Franziska Groß",
+      "role": {
+        "de": "Teamassistenz",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "Industriekauffrau",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "2017",
+        "en": "",
+        "tr": ""
+      },
+      "email": "fg@zqd-gmbh.com",
+      "image": {
+        "src": "/media/team/person-psl4jb-0h7091.jpg",
+        "width": 748,
+        "height": 720
+      }
+    },
+    {
       "id": "person-w1p6e7",
       "name": "Bettina Stolzenburg",
       "role": {
@@ -268,36 +298,6 @@
         "src": "/media/team/person-z46du5-0qzdde.jpg",
         "width": 267,
         "height": 401
-      }
-    },
-    {
-      "id": "person-psl4jb",
-      "name": "Franziska Groß",
-      "role": {
-        "de": "Teamassistenz",
-        "en": "",
-        "tr": ""
-      },
-      "degree": {
-        "de": "Industriekauffrau",
-        "en": "",
-        "tr": ""
-      },
-      "focus": {
-        "de": "",
-        "en": "",
-        "tr": ""
-      },
-      "experience": {
-        "de": "2017",
-        "en": "",
-        "tr": ""
-      },
-      "email": "fg@zqd-gmbh.com",
-      "image": {
-        "src": "/media/team/person-psl4jb-0h7091.jpg",
-        "width": 748,
-        "height": 720
       }
     }
   ],
