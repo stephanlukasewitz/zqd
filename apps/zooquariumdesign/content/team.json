@@ -34,7 +34,7 @@
       "id": "person-db6ibx",
       "name": "Atacan Candan",
       "role": {
-        "de": "",
+        "de": "Planer",
         "en": "",
         "tr": ""
       },
@@ -44,7 +44,7 @@
         "tr": ""
       },
       "focus": {
-        "de": "Planer",
+        "de": "",
         "en": "",
         "tr": ""
       },
@@ -94,7 +94,7 @@
       "id": "irem-foto-raf",
       "name": "İrem Nur Öksel",
       "role": {
-        "de": "[Funktion]",
+        "de": "Planerin",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
@@ -104,7 +104,7 @@
         "tr": "[Abschluss / Qualifikation]"
       },
       "focus": {
-        "de": "Planerin",
+        "de": "",
         "en": "[Aufgabenbereich]",
         "tr": "[Aufgabenbereich]"
       },
@@ -124,7 +124,7 @@
       "id": "sena-foto-raf",
       "name": "Sena Akay",
       "role": {
-        "de": "[Funktion]",
+        "de": "Planerin",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
@@ -134,7 +134,7 @@
         "tr": "[Abschluss / Qualifikation]"
       },
       "focus": {
-        "de": "Planerin",
+        "de": "",
         "en": "[Aufgabenbereich]",
         "tr": "[Aufgabenbereich]"
       },
@@ -154,7 +154,7 @@
       "id": "tu-e-foto-raf",
       "name": "Tuğçe Nur Cetin",
       "role": {
-        "de": "[Funktion]",
+        "de": "Planerin",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
@@ -164,7 +164,7 @@
         "tr": "[Abschluss / Qualifikation]"
       },
       "focus": {
-        "de": "Planerin",
+        "de": "",
         "en": "[Aufgabenbereich]",
         "tr": "[Aufgabenbereich]"
       },
@@ -184,7 +184,7 @@
       "id": "person-wsjg5u",
       "name": "Daniel Illunga Matthiesen",
       "role": {
-        "de": "",
+        "de": "Planer",
         "en": "",
         "tr": ""
       },
@@ -214,7 +214,7 @@
       "id": "person-w1p6e7",
       "name": "Bettina Stolzenburg",
       "role": {
-        "de": "",
+        "de": "Buchaltung",
         "en": "",
         "tr": ""
       },
@@ -268,6 +268,36 @@
         "src": "/media/team/person-z46du5-0qzdde.jpg",
         "width": 267,
         "height": 401
+      }
+    },
+    {
+      "id": "person-psl4jb",
+      "name": "Franziska Groß",
+      "role": {
+        "de": "Teamassistenz",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "Industriekauffrau",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "2017",
+        "en": "",
+        "tr": ""
+      },
+      "email": "fg@zqd-gmbh.com",
+      "image": {
+        "src": "/media/team/person-psl4jb-0h7091.jpg",
+        "width": 748,
+        "height": 720
       }
     }
   ],
