@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Wordmark from "@/components/brand/Wordmark";
 import Year from "@/components/Year";
 import FooterMotion from "@/components/FooterMotion";
-import { localize, locales } from "@/i18n/config";
+import { localize } from "@/i18n/config";
 import { getDict, getLang } from "@/i18n/server";
 import { pick, site } from "@/content/site";
 import styles from "./Footer.module.css";
@@ -15,10 +15,20 @@ export default async function Footer() {
   const lang = await getLang();
   const d = await getDict();
   const L = (href) => localize(href, lang);
-  const other = locales.find((l) => l !== lang);
   return (
     <footer id="site-footer" className={styles.footer} data-off="">
       <div className={styles.top}>
+        <div className={styles.contact}>
+          <a href={`mailto:${site.email}`} className={styles.mail}>
+            {site.email}
+          </a>
+          <p className={styles.place}>
+            {site.street}, {site.zip} {site.city}, {pick(site.country, lang)}
+          </p>
+          <Link href={L("/kontakt")} className={`tlink ${styles.small}`}>
+            {d.footer.contact} <span className="arrow">→</span>
+          </Link>
+        </div>
         <nav aria-label={d.footer.nav}>
           <ul className={styles.links}>
             {d.nav.map((item) => (
@@ -28,25 +38,8 @@ export default async function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <span className={`${styles.link} ${styles.lang}`} aria-hidden="true">
-                {other.toUpperCase()}
-              </span>
-            </li>
           </ul>
         </nav>
-      </div>
-
-      <div className={styles.mid}>
-        <a href={`mailto:${site.email}`} className={styles.mail}>
-          {site.email}
-        </a>
-        <p className={styles.place}>
-          {site.street}, {site.zip} {site.city}, {pick(site.country, lang)}
-        </p>
-        <Link href={L("/kontakt")} className={`tlink ${styles.small}`}>
-          {d.footer.contact} <span className="arrow">→</span>
-        </Link>
       </div>
 
       <div className={styles.bottom}>

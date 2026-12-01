@@ -1,27 +1,29 @@
 import ProjectCard from "@/components/projects/ProjectCard";
-import Columns, { distribute } from "@/components/projects/Columns";
 import { localize } from "@/i18n/config";
+import styles from "./HomeGrid.module.css";
 
-// Wechselnde Bildformate wie bei likuid.studio
-const RATIOS = [4 / 5, 1, 3 / 2, 3 / 2, 4 / 5, 1];
+// Zwei Reihen à drei Projekte (likuid). Die zweite Reihe ist umgestellt – letztes, erstes,
+// zweites –, sodass sich die Bildhöhen der ersten Reihe spiegeln.
+const ROW1 = [4 / 5, 1, 3 / 2];
+const ROW2 = [1, 4 / 5, 3 / 2]; // vor dem Umstellen; angezeigt: 3/2, 1, 4/5
 
 export default function HomeGrid({ projects, lang }) {
-  // nur Fotos und Visualisierungen, keine Präsentationstafeln
   const items = projects.filter((p) => p.images[0].kind !== "plan").slice(0, 6);
-  const columns = distribute(items, (_, i) => RATIOS[i % RATIOS.length], 3, [0, 0, 0]);
+  const row1 = items.slice(0, 3).map((p, i) => [p, ROW1[i]]);
+  const r2 = items.slice(3, 6).map((p, i) => [p, ROW2[i]]);
+  const row2 = r2.length === 3 ? [r2[2], r2[0], r2[1]] : r2;
   return (
-    <Columns
-      columns={columns}
-      render={(p, i) => (
+    <div className={styles.grid}>
+      {[...row1, ...row2].map(([p, ratio], i) => (
         <ProjectCard
+          key={p.slug}
           project={p}
           index={i}
-          ratio={RATIOS[i % RATIOS.length]}
+          ratio={ratio}
           href={localize(`/projekte/${p.slug}`, lang)}
           sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
-          priority={i < 3}
         />
-      )}
-    />
+      ))}
+    </div>
   );
 }

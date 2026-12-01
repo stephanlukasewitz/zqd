@@ -13,7 +13,7 @@ export default function FooterMotion() {
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh - sheet.getBoundingClientRect().bottom) / vh));
+      const p = Math.min(1, Math.max(0, (vh - sheet.getBoundingClientRect().bottom) / footer.offsetHeight));
       footer.toggleAttribute("data-off", p <= 0);
       document.documentElement.toggleAttribute("data-foot", p > 0);
     };

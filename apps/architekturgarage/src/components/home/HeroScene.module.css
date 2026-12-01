@@ -1,28 +1,35 @@
-/* Szene: Bühne bleibt stehen, während man scrollt */
-.scene {
+.wrap {
   position: relative;
-  height: 185vh;
-  margin-bottom: clamp(120px, 14vw, 220px);
+  margin-bottom: clamp(140px, 15vw, 240px);
 }
 
-.stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-  background: #fff;
+/* schwarze Fläche hinter allem, per clip-path auf die Größe des Kastens geschnitten */
+.black {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #0d0d0d;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+}
+
+.intro {
+  position: relative;
+  min-height: calc(100vh - 82px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(32px, 7vh, 96px) var(--margin) clamp(28px, 5vh, 56px);
 }
 
 .logo {
   --box: 1;
   --letters: 0;
-  position: absolute;
+  position: relative;
   z-index: 2;
-  left: var(--margin);
-  top: clamp(40px, 9vh, 110px);
-  width: min(calc(100% - 2 * var(--margin)), 1040px);
-  transform-origin: 0 0;
-  will-change: transform;
+  width: min(100%, 1040px);
 }
 
 .logo svg {
@@ -41,11 +48,14 @@
   opacity: var(--letters);
 }
 
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gutter) clamp(24px, 4vw, 72px);
+  align-items: end;
+}
+
 .claim {
-  position: absolute;
-  left: var(--margin);
-  width: 42%;
-  bottom: calc(82px + clamp(24px, 4vh, 56px));
   font-size: var(--fs-l);
   letter-spacing: -0.035em;
   line-height: 1.08;
@@ -55,68 +65,35 @@
   display: block;
 }
 
-.teaser {
-  position: absolute;
-  right: var(--margin);
-  width: 52%;
-  bottom: calc(82px + clamp(24px, 4vh, 56px));
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
-  align-items: end;
-}
-
-@media (max-width: 900px) {
-  .claim {
-    width: auto;
-    right: var(--margin);
-    bottom: auto;
-    top: calc(clamp(40px, 9vh, 110px) + 26vw);
-  }
-
-  .teaser {
-    left: var(--margin);
-    width: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .teaser > :nth-child(3) {
-    display: none;
-  }
-}
-
 .grey {
   color: var(--soft);
 }
 
-.black {
+.teaser {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: end;
+}
+
+/* Projekt-Sektion: liegt über der schwarzen Fläche, sichtbar nur innerhalb des Kastens */
+.work {
   --ink: #ffffff;
   --mute: #8f8f8f;
   --soft: #8f8f8f;
   --paper-2: #1b1b1b;
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 1;
-  background: #0d0d0d;
   color: #fff;
-  opacity: 0;
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
-}
-
-.content {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 82px;
-  padding: clamp(20px, 2.4vw, 36px) var(--margin) 0;
-  will-change: transform;
+  padding: clamp(24px, 3vw, 44px) var(--margin) clamp(64px, 7vw, 110px);
+  clip-path: inset(0 0 100% 0);
 }
 
 .marquee {
   overflow: hidden;
   margin: 0 calc(-1 * var(--margin)) clamp(20px, 2.4vw, 36px);
   font-size: var(--fs-xl);
+  font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.1;
   white-space: nowrap;
@@ -133,26 +110,16 @@
   }
 }
 
-/* ohne Bewegung: statischer Einstieg */
-@media (prefers-reduced-motion: reduce) {
-  .scene {
-    height: auto;
+@media (max-width: 900px) {
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .stage {
-    position: relative;
-    height: auto;
-    min-height: calc(100vh - 82px);
+  .teaser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .black {
-    position: relative;
-    opacity: 1;
-    clip-path: none;
-  }
-
-  .content {
-    position: relative;
-    top: 0;
+  .teaser > :nth-child(3) {
+    display: none;
   }
 }

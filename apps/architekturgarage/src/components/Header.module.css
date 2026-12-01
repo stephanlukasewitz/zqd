@@ -35,8 +35,8 @@
   width: 244px;
 }
 
-/* Startseite: die große Wortmarke im Einstieg übernimmt */
-:global(html[data-scene]) .header[data-state="top"] .logo {
+/* Startseite: solange die große Wortmarke sichtbar ist, gibt es keine zweite */
+:global(html[data-hero-logo]) .logo {
   visibility: hidden;
 }
 

@@ -3,15 +3,13 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-// Seitenübergang nach „Building Async Page Transitions“ (Codrops, Valentin Mor).
-// Die Leiste bleibt dabei transparent darüber stehen (siehe globals.css):
-// Beim Klick liegen alte und neue Seite gleichzeitig im DOM. Die alte (als Kopie, fest
-// über dem Bildschirm, dahinter Schwarz) rückt hoch, schrumpft und verblasst; die neue
-// wird gleichzeitig von unten über Fensterhöhe per clip-path aufgedeckt.
-const DURATION = 700;
-// Kurve der Demo („pageTransition“: M0,0 C0.38,0.05 0.48,0.58 0.65,0.82 0.82,1 1,1 1,1)
-const EASE =
-  "linear(0, 0.01, 0.026, 0.051, 0.084, 0.127, 0.182, 0.25, 0.332, 0.427, 0.533, 0.64, 0.739, 0.82, 0.868, 0.907, 0.938, 0.963, 0.981, 0.994, 1)";
+// Seitenwechsel als schwarzer Vorhang (das Kästchen aus dem Logo, bildschirmgroß):
+// Er fährt von unten herein, darin steigt der Name der Zielseite auf; darunter wird die
+// Seite gewechselt. Ist sie fertig (inkl. sichtbarer Bilder), fährt der Vorhang nach oben weg.
+// Animiert wird nur dieses eine Element – deshalb flüssig.
+const IN = 650;
+const OUT = 750;
+const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 
 export default function TransitionProvider({ children }) {
   const router = useRouter();
@@ -19,7 +17,6 @@ export default function TransitionProvider({ children }) {
   const ready = useRef(null);
   const busy = useRef(false);
 
-  // neue Seite ist gerendert
   useEffect(() => {
     ready.current?.();
     ready.current = null;
@@ -28,69 +25,70 @@ export default function TransitionProvider({ children }) {
   useEffect(() => {
     const h = document.documentElement;
 
-    const run = async (href) => {
-      const sheet = document.querySelector(".sheet");
-      if (!sheet) return router.push(href);
-      busy.current = true;
+    const imagesReady = (ms) => {
+      const imgs = [...document.querySelectorAll("main img")].filter((img) => {
+        const r = img.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0 && !img.complete;
+      });
+      return Promise.race([
+        Promise.all(imgs.map((img) => img.decode().catch(() => {}))),
+        new Promise((r) => setTimeout(r, ms)),
+      ]);
+    };
 
-      // 1. alte Seite als Kopie in einem fensterhohen Rahmen fest über den Bildschirm legen
-      const rect = sheet.getBoundingClientRect();
-      const stage = document.createElement("div");
-      stage.className = "pt-stage";
-      stage.setAttribute("aria-hidden", "true");
-      const frame = document.createElement("div");
-      frame.className = "pt-frame";
-      const old = sheet.cloneNode(true);
-      old.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-      old.style.cssText = `position:absolute;left:0;right:0;top:${rect.top}px;margin:0;`;
-      // Footer (liegt unter der Seite) mitnehmen, falls er gerade sichtbar ist
-      const foot = document.getElementById("site-footer");
-      if (foot && !foot.hasAttribute("data-off")) {
-        const f = foot.cloneNode(true);
-        f.removeAttribute("id");
-        f.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-        frame.appendChild(f);
-      }
-      frame.appendChild(old);
-      stage.appendChild(frame);
-      document.body.appendChild(stage);
-      sheet.style.clipPath = "inset(100% 0 0 0)";
+    const run = async (href, label) => {
+      busy.current = true;
+      const curtain = document.createElement("div");
+      curtain.className = "curtain";
+      curtain.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.textContent = label;
+      curtain.appendChild(text);
+      document.body.appendChild(curtain);
       h.setAttribute("data-pt", "");
 
-      const outAnim = frame.animate(
-        [
-          { transform: "translateY(0) scale(1)", opacity: 1 },
-          { transform: "translateY(-30vh) scale(0.8)", opacity: 0.4 },
-        ],
-        { duration: DURATION, easing: EASE, fill: "forwards" },
-      );
-
-      // 2. neue Seite laden (meist schon vorgeladen) …
+      // 1. Vorhang herein, Name steigt auf
+      router.prefetch(href);
+      const cover = curtain.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], {
+        duration: IN,
+        easing: EASE,
+        fill: "forwards",
+      });
+      text.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], {
+        duration: IN + 150,
+        delay: 150,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "both",
+      });
+      await cover.finished;
+      // erst jetzt – alte Seite ist verdeckt – wird gewechselt
       await new Promise((resolve) => {
         ready.current = resolve;
         router.push(href, { scroll: false });
-        setTimeout(resolve, 3000);
+        setTimeout(resolve, 4000);
       });
+
+      // 2. neue Seite oben, Bilder bereit
       window.scrollTo(0, 0);
+      await imagesReady(800);
       h.setAttribute("data-enter", "");
 
-      // … und von unten über Fensterhöhe aufdecken
-      const vh = window.innerHeight;
-      const reveal = (el) => {
-        const t = el.getBoundingClientRect().top;
-        return el.animate([{ clipPath: `inset(${Math.max(0, vh - t)}px 0 0 0)` }, { clipPath: "inset(0px 0 0 0)" }], {
-          duration: DURATION,
-          easing: EASE,
-        });
-      };
-      const anims = [reveal(sheet)];
-
-      await Promise.all([outAnim.finished, ...anims.map((a) => a.finished)]).catch(() => {});
-      sheet.style.clipPath = "";
-      stage.remove();
+      // 3. Vorhang nach oben weg
+      const away = curtain.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
+        duration: OUT,
+        easing: EASE,
+        fill: "forwards",
+      });
+      text.animate([{ transform: "translateY(0)" }, { transform: "translateY(-60%)", opacity: 0 }], {
+        duration: OUT * 0.7,
+        easing: EASE,
+        fill: "forwards",
+      });
+      await away.finished.catch(() => {});
+      curtain.remove();
       h.removeAttribute("data-pt");
       busy.current = false;
-      setTimeout(() => h.removeAttribute("data-enter"), 1800);
+      setTimeout(() => h.removeAttribute("data-enter"), 2000);
     };
 
     const onClick = (e) => {
@@ -107,7 +105,11 @@ export default function TransitionProvider({ children }) {
         router.push(href);
         return;
       }
-      run(href);
+      const label =
+        a.querySelector("[data-title]")?.textContent ||
+        a.textContent.replace(/[→↗]/g, "").trim() ||
+        "Architekturgarage";
+      run(href, label);
     };
 
     document.addEventListener("click", onClick, true);

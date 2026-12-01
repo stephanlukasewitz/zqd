@@ -1,14 +1,14 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
+  gap: clamp(20px, 2.4vw, 36px);
   align-items: start;
 }
 
 .col {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 3vw, 44px);
+  gap: clamp(56px, 6vw, 96px);
 }
 
 @media (max-width: 900px) {

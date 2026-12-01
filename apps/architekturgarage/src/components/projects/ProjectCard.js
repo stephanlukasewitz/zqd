@@ -26,7 +26,9 @@ export default function ProjectCard({ project, href, ratio, sizes, priority, onO
       <span className={styles.media} style={{ aspectRatio: r }} data-cover>
         <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={sizes} priority={priority} quality={80} />
       </span>
-      <span className={styles.title}>{project.title}</span>
+      <span className={styles.title} data-title="">
+        {project.title}
+      </span>
       <span className={styles.meta}>{project.city}</span>
     </Link>
   );
