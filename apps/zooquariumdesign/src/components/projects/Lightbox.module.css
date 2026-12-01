@@ -28,7 +28,12 @@
   inset: 0;
   z-index: 120;
   display: grid;
+  /* Spalte nie breiter als der Bildschirm – sonst schiebt eine lange Bildunterschrift
+     „Schließen“ und den Weiter-Pfeil aus dem Bild */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
   background: rgb(255 255 255 / 0.86);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
@@ -54,6 +59,7 @@
 
 .top,
 .bottom {
+  min-width: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -134,6 +140,7 @@
 
 .caption {
   flex: 1;
+  min-width: 0;
   text-align: center;
   color: var(--mute);
   white-space: nowrap;
@@ -144,5 +151,22 @@
 @media (max-width: 760px) {
   .frame {
     inset: 0;
+  }
+
+  /* mobil: Bildunterschrift darf zweizeilig umbrechen */
+  .bottom {
+    height: auto;
+    min-height: var(--header-h);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .caption {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
   }
 }
