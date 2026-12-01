@@ -10,10 +10,6 @@ import { getLang } from "@/i18n/server";
 import { isLive, site } from "@/content/site";
 import "../globals.css";
 
-// Überschriften steigen beim Laden ein (nicht bei „Bewegung reduzieren“).
-// Läuft vor dem ersten Zeichnen, daher als Inline-Skript im <head>.
-const INTRO_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-enter","");setTimeout(function(){document.documentElement.removeAttribute("data-enter")},2600)}}catch(e){}`;
-
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -65,9 +61,6 @@ export default async function RootLayout({ children }) {
   const d = dictFor(lang);
   return (
     <html lang={lang} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
-      </head>
       <body>
         <LangProvider lang={lang} ui={d.ui}>
           <a href="#inhalt" className="skip-link">

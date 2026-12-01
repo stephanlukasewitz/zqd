@@ -267,9 +267,15 @@ html[data-lock] {
   display: block;
 }
 
-html[data-enter] [data-rise] > span {
-  animation: rise 1.2s var(--expo) both;
-  animation-delay: calc(0.45s + var(--l, 0) * 0.08s);
+/* läuft genau einmal, wenn der Text erscheint – kein globaler Schalter, kein Zeitschalter */
+[data-rise] > span {
+  animation: rise 1.1s var(--expo) both;
+  animation-delay: calc(0.12s + var(--l, 0) * 0.08s);
+}
+
+/* während eines Seitenwechsels angehalten, bis die neue Seite einblendet */
+html[data-hold] [data-rise] > span {
+  animation-play-state: paused;
 }
 
 @keyframes rise {

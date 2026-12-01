@@ -38,6 +38,8 @@ export default function TransitionProvider({ children }) {
     const run = async (href) => {
       busy.current = true;
       const page = document.querySelector(".sheet");
+      // Text-Animationen der neuen Seite warten, bis sie sichtbar wird
+      h.setAttribute("data-hold", "");
       router.prefetch(href);
 
       // 1. alte Seite aus
@@ -58,10 +60,10 @@ export default function TransitionProvider({ children }) {
       if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
       await imagesReady(600);
-      h.setAttribute("data-enter", "");
 
-      // 3. neue Seite ein
+      // 3. neue Seite ein – Texte starten genau jetzt
       page.getAnimations().forEach((a) => a.cancel());
+      h.removeAttribute("data-hold");
       await page
         .animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], {
           duration: IN,
@@ -69,8 +71,16 @@ export default function TransitionProvider({ children }) {
         })
         .finished.catch(() => {});
       busy.current = false;
-      setTimeout(() => h.removeAttribute("data-enter"), 2000);
     };
+
+    const safeRun = (href) =>
+      run(href).catch(() => {
+        // im Fehlerfall nichts angehalten oder ausgeblendet lassen
+        h.removeAttribute("data-hold");
+        document.querySelector(".sheet")?.getAnimations().forEach((a) => a.cancel());
+        busy.current = false;
+        router.push(href);
+      });
 
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -86,7 +96,7 @@ export default function TransitionProvider({ children }) {
         router.push(href);
         return;
       }
-      run(href);
+      safeRun(href);
     };
 
     document.addEventListener("click", onClick, true);
