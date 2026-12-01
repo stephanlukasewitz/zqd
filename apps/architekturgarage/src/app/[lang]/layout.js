@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
-import ScrollState from "@/components/ScrollState";
+import TransitionProvider from "@/components/TransitionProvider";
 import { LangProvider } from "@/i18n/LangProvider";
 import { isLocale, localize, locales, ogLocales } from "@/i18n/config";
 import { dictFor } from "@/i18n/dict";
@@ -10,7 +10,7 @@ import "../globals.css";
 
 // Einstiegsanimation nur auf der Startseite, nur beim ersten Besuch und nicht bei
 // „Bewegung reduzieren“. Läuft vor dem ersten Zeichnen, daher als Inline-Skript im <head>.
-const INTRO_SCRIPT = `try{var p=location.pathname.replace(/\\/$/,"");if((p===""||p==="/en")&&!localStorage.getItem("ag:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.setAttribute("data-intro","");localStorage.setItem("ag:intro","1");setTimeout(function(){h.removeAttribute("data-intro")},3200)}}catch(e){}`;
+const INTRO_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-enter","");setTimeout(function(){document.documentElement.removeAttribute("data-enter")},2600)}}catch(e){}try{var p=location.pathname.replace(/\\/$/,"");if((p===""||p==="/en")&&!localStorage.getItem("ag:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.setAttribute("data-intro","");localStorage.setItem("ag:intro","1");setTimeout(function(){h.removeAttribute("data-intro")},3200)}}catch(e){}`;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -29,7 +29,7 @@ export async function generateMetadata() {
 }
 
 export const viewport = {
-  themeColor: "#f4f4ef",
+  themeColor: "#ffffff",
 };
 
 function orgData(lang, d) {
@@ -71,9 +71,13 @@ export default async function RootLayout({ children }) {
           <a href="#inhalt" className="skip-link">
             {d.ui.skip}
           </a>
-          <Header nav={d.nav} />
-          <main id="inhalt">{children}</main>
-          <ScrollState />
+          <TransitionProvider>
+            <Header nav={d.nav} />
+            {/* die Seite liegt wie ein Blatt über der Leiste */}
+            <div className="sheet">
+              <main id="inhalt">{children}</main>
+            </div>
+          </TransitionProvider>
         </LangProvider>
         <script
           type="application/ld+json"

@@ -50,30 +50,31 @@
 
 /* ───────── Gestaltung ───────── */
 :root {
-  --paper: #f4f4ef;
-  --paper-2: #ebebe5;
-  --ink: #1e1e1e;
-  --mute: #686863;
-  --soft: #8f8f89;
-  --line: #d6d6cf;
+  --paper: #ffffff;
+  --paper-2: #f2f2f0;
+  --ink: #0d0d0d;
+  --mute: #6f6f6f;
+  --soft: #a6a6a6;
+  --line: #e3e3e3;
   --accent: #37696f;
   --white: #ffffff;
 
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --margin: clamp(16px, 3.2vw, 48px);
-  --gutter: clamp(16px, 2vw, 28px);
-  --header-h: 64px;
-  --radius: 10px;
+  --margin: clamp(20px, 2.8vw, 40px);
+  --gutter: clamp(12px, 1.4vw, 20px);
+  --header-h: 82px;
+  --radius: 6px;
   --ease: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --fs-small: 13px;
-  --fs-body: 17px;
-  --fs-lead: clamp(20px, 1.7vw, 26px);
-  --fs-h3: clamp(22px, 1.9vw, 28px);
-  --fs-h2: clamp(30px, 3.4vw, 52px);
-  --fs-h1: clamp(36px, 4.6vw, 72px);
+  --fs-body: 16px;
+  --fs-m: 20px;
+  --fs-l: clamp(28px, 2.8vw, 42px);
+  --fs-xl: clamp(36px, 4.9vw, 70px);
+  --fs-xxl: clamp(64px, 11.5vw, 178px);
 
   color-scheme: light;
 }
@@ -86,13 +87,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 16px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  scroll-padding-top: 100px;
+  background: var(--paper);
 }
 
 body {
@@ -101,11 +97,10 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-body);
-  line-height: 1.55;
+  line-height: 1.5;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -125,9 +120,9 @@ blockquote {
 h1,
 h2,
 h3 {
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -175,7 +170,6 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 main {
@@ -207,46 +201,41 @@ main {
   white-space: nowrap;
 }
 
-/* Technische Beschriftung (Kennzahlen, Abschnittsnummern) */
-.mono {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+/* Seite als Blatt über der festen Leiste */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: 82px;
+  background: var(--paper);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -1px 0 var(--line), 0 -24px 48px -32px rgb(0 0 0 / 0.18);
 }
 
-/* Abschnittsmarke: das schwarze Kästchen aus dem Logo */
+@media (max-width: 720px) {
+  .sheet {
+    margin-top: 64px;
+  }
+}
+
+.wrap {
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+
+/* kleine Abschnittsüberschrift (wie „Latest work“) */
 .label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink);
+  font-size: var(--fs-m);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-.label::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  background: var(--ink);
-  flex: none;
-}
-
-/* Textlink mit Pfeil */
+/* schlichter Textlink */
 .tlink {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.45em;
-  font-weight: 500;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  padding-bottom: 2px;
-  transition: background-size 0.35s var(--ease), color 0.2s;
+  gap: 0.35em;
+  transition: color 0.2s;
 }
 
 .tlink .arrow {
@@ -255,86 +244,54 @@ main {
 }
 
 .tlink:hover {
-  background-size: 100% 1px;
-  color: var(--accent);
+  color: var(--soft);
 }
 
 .tlink:hover .arrow {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
-.wrap {
-  padding-left: var(--margin);
-  padding-right: var(--margin);
-}
-
-/* Planlinie mit Maßkette (architektonische Signatur) */
-.dim {
-  position: relative;
-  height: 1px;
-  background: var(--line);
-}
-
-.dim::before,
-.dim::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  width: 1px;
-  height: 11px;
-  background: var(--soft);
-}
-
-.dim::before {
-  left: 0;
-}
-
-.dim::after {
-  right: 0;
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
 }
 
 html[data-lock] {
   overflow: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* ───────── Seitenübergang (nach „Async Page Transitions“, Codrops) ─────────
+   Die alte Seite rückt nach oben und dunkelt vor Schwarz ab, die neue wird
+   gleichzeitig von unten aufgedeckt. Danach steigen die Überschriften ein. */
+html[data-pt]::view-transition {
+  background: #000;
 }
 
-/* ───────── Seitenübergang (View Transitions) ───────── */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
+html[data-pt]::view-transition-old(root),
+html[data-pt]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 1s;
+  animation-timing-function: linear(0, 0.01, 0.026, 0.051, 0.084, 0.127, 0.182, 0.25, 0.332, 0.427, 0.533, 0.64, 0.739, 0.82, 0.868, 0.907, 0.938, 0.963, 0.981, 0.994, 1);
+  animation-fill-mode: both;
 }
 
-::view-transition-group(.page-out),
-::view-transition-group(.page-in) {
-  animation-duration: 0.7s;
+html[data-pt]::view-transition-old(root) {
+  animation-name: pt-out;
+  transform-origin: 50% 50%;
 }
 
-::view-transition-old(.page-out) {
-  transform-origin: 50% 0;
-  animation: page-out 0.7s cubic-bezier(0.5, 0.04, 0.22, 1) both;
+html[data-pt]::view-transition-new(root) {
+  animation-name: pt-in;
 }
 
-::view-transition-new(.page-in) {
-  animation: page-in 0.7s cubic-bezier(0.5, 0.04, 0.22, 1) both;
-}
-
-@keyframes page-out {
+@keyframes pt-out {
   to {
-    transform: translateY(-30vh) scale(0.8);
+    transform: translateY(-30vh) scale(0.9);
     opacity: 0.4;
   }
 }
 
-@keyframes page-in {
+@keyframes pt-in {
   from {
     clip-path: inset(100% 0 0 0);
   }
@@ -343,9 +300,34 @@ html[data-lock] {
   }
 }
 
+/* Einstieg der Überschrift: Zeilen steigen aus einer Maske */
+[data-rise] {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+}
+
+[data-rise] > span {
+  display: block;
+}
+
+html[data-enter] [data-rise] > span {
+  animation: rise 1.2s var(--expo) both;
+  animation-delay: calc(0.45s + var(--l, 0) * 0.08s);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(.page-out),
-  ::view-transition-new(.page-in) {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -13,11 +13,14 @@ export default async function ProjectsView({ slug = null }) {
     <PageTransition>
     <div className={`wrap ${styles.page}`}>
       <header className={styles.head}>
-        <h1 className={styles.title}>{t.title}</h1>
-        <div className={styles.intro}>
-          <p className={styles.lead}>{t.lead}</p>
-          <p className={styles.text}>{t.text}</p>
-        </div>
+        <h1 className={styles.title}>
+          <span data-rise="">
+            <span>{t.title}</span>
+          </span>
+          <span data-rise="">
+            <span style={{ "--l": 1 }}>{t.lead}</span>
+          </span>
+        </h1>
       </header>
       <ProjectsBrowser
         projects={getProjects(lang)}

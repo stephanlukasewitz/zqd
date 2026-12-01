@@ -1,97 +1,35 @@
 .page {
-  padding-top: calc(var(--header-h) + clamp(40px, 7vw, 110px));
+  padding-top: clamp(48px, 8vw, 130px);
 }
 
 .head {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(32px, 4vw, 56px);
   margin-bottom: clamp(64px, 8vw, 128px);
 }
 
-/* abstrahierter Bürogrundriss als zurückhaltende Ebene */
-.plan {
-  position: absolute;
-  right: 0;
-  top: -12px;
-  width: min(44vw, 560px);
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1;
-  z-index: -1;
-}
-
-.plan path {
-  stroke-dasharray: 2400;
-  stroke-dashoffset: 2400;
-  animation: draw 2.4s var(--ease) 0.2s forwards;
-}
-
-.plan .dims {
-  stroke: var(--soft);
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .title {
-  font-size: var(--fs-h1);
+  font-size: var(--fs-xl);
   letter-spacing: -0.035em;
-  max-width: 16ch;
+  line-height: 1.08;
 }
 
-.sub {
-  font-size: var(--fs-lead);
-  color: var(--mute);
+.title > span:last-child {
+  color: var(--soft);
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(24px, 3vw, 44px);
-  margin-bottom: clamp(64px, 8vw, 120px);
-}
-
-.intro > :global(.label) {
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
-.split {
+.text {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: var(--gutter) clamp(24px, 5vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  margin-left: 50%;
+  font-size: 15px;
 }
 
-.h2 {
-  font-size: var(--fs-h2);
-  letter-spacing: -0.03em;
-}
-
-.copy {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 60ch;
-}
-
-.lead {
-  font-size: var(--fs-lead);
-  line-height: 1.35;
-}
-
-@media (max-width: 860px) {
-  .split {
+@media (max-width: 900px) {
+  .text {
+    margin-left: 0;
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .plan {
-    width: 70vw;
-    top: -30px;
-    opacity: 0.6;
   }
 }

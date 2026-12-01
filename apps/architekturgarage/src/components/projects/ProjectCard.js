@@ -1,16 +1,17 @@
 import Image from "next/image";
-import TLink from "@/components/TLink";
+import Link from "next/link";
 import styles from "./ProjectCard.module.css";
 
-// Kachel: Bild mit leicht gerundeten Ecken, darunter Titel und graue Zeile (Ort · Bauaufgabe).
-export default function ProjectCard({ project, href, ratio, sizes, priority, onOpen, index, labels = {} }) {
+// Kachel wie bei likuid.studio: Bild, darunter Titel und eine graue Zeile.
+export default function ProjectCard({ project, href, ratio, sizes, priority, onOpen, index }) {
   const cover = project.images[0];
   const r = ratio || cover.width / cover.height;
   return (
-    <TLink
+    <Link
       href={href}
       className={styles.card}
       data-slug={project.slug}
+      data-no-transition={onOpen ? "" : undefined}
       style={{ "--i": index }}
       onClick={
         onOpen
@@ -23,23 +24,10 @@ export default function ProjectCard({ project, href, ratio, sizes, priority, onO
       }
     >
       <span className={styles.media} style={{ aspectRatio: r }} data-cover>
-        <Image
-          src={cover.src}
-          alt=""
-          width={cover.width}
-          height={cover.height}
-          sizes={sizes}
-          priority={priority}
-          quality={80}
-        />
-        {labels[cover.kind] ? <span className={styles.kind}>{labels[cover.kind]}</span> : null}
+        <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes={sizes} priority={priority} quality={80} />
       </span>
-      <span className={styles.text}>
-        <span className={styles.title}>{project.title}</span>
-        <span className={styles.meta}>
-          {project.city} · {project.category}
-        </span>
-      </span>
-    </TLink>
+      <span className={styles.title}>{project.title}</span>
+      <span className={styles.meta}>{project.city}</span>
+    </Link>
   );
 }

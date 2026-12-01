@@ -25,7 +25,11 @@ export default async function Kontakt() {
       <div className={`wrap ${styles.page}`}>
         {/* C01 */}
         <header className={styles.head}>
-          <h1 className={styles.title}>{c.title}</h1>
+          <h1 className={styles.title}>
+            <span data-rise="">
+              <span>{c.title}</span>
+            </span>
+          </h1>
           <p className={styles.lead}>{c.text}</p>
         </header>
 
@@ -40,7 +44,7 @@ export default async function Kontakt() {
           </section>
 
           <aside className={styles.direct} aria-labelledby="direct">
-            <h2 id="direct" className="label">
+            <h2 id="direct" className={styles.h2}>
               {c.direct}
             </h2>
             <dl className={styles.dl}>
@@ -80,7 +84,7 @@ export default async function Kontakt() {
             <OfficeMap lat={site.geo.lat} lng={site.geo.lng} label="Architekturgarage" />
           </div>
           <div className={styles.address}>
-            <p className="label">{c.office}</p>
+
             <p>
               {site.street}
               <br />

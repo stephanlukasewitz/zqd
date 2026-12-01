@@ -40,7 +40,7 @@ export default function ProjectsBrowser({ projects, options, t, ui, lang, initia
 
   const shown = list.slice(0, limit);
   const columns = useMemo(
-    () => distribute(shown, (p) => p.images[0].width / p.images[0].height, 3, [0, 0.22, 0.1]),
+    () => distribute(shown, (p) => p.images[0].width / p.images[0].height, 3, [0, 0, 0]),
     [shown],
   );
   const filtered = q || type || service || region;
@@ -148,12 +148,12 @@ export default function ProjectsBrowser({ projects, options, t, ui, lang, initia
         </div>
 
         <div className={styles.status}>
-          <p aria-live="polite" className="mono">
+          <p aria-live="polite">
             {list.length === 1 ? t.countOne : fmt(t.count, { n: list.length })}
           </p>
           {filtered ? (
             <button type="button" className={styles.reset} onClick={reset}>
-              {t.reset} <span aria-hidden="true">×</span>
+              {t.reset}
             </button>
           ) : null}
         </div>
@@ -168,10 +168,9 @@ export default function ProjectsBrowser({ projects, options, t, ui, lang, initia
               project={p}
               index={i}
               href={localize(`/projekte/${p.slug}`, lang)}
-              sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"
+              sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
               priority={i < 3}
               onOpen={openProject}
-              labels={{ plan: ui.plan, rendering: ui.rendering }}
             />
           )}
         />

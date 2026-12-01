@@ -1,4 +1,4 @@
-import TLink from "@/components/TLink";
+import TLink from "next/link";
 import LegalPage from "@/components/legal/LegalPage";
 import { localize } from "@/i18n/config";
 import { getDict, getLang } from "@/i18n/server";

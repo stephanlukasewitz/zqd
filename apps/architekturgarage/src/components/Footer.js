@@ -1,4 +1,4 @@
-import Link from "@/components/TLink";
+import Link from "next/link";
 import { Suspense } from "react";
 import Wordmark from "@/components/brand/Wordmark";
 import Year from "@/components/Year";

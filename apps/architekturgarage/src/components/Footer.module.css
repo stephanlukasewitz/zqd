@@ -1,7 +1,7 @@
 .footer {
   margin-top: clamp(96px, 12vw, 180px);
   padding: 0 var(--margin);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .top {
@@ -20,14 +20,11 @@
 
 .mark {
   display: block;
-  max-width: 720px;
+  max-width: 560px;
 }
 
 .note {
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 13px;
   color: var(--mute);
 }
 
@@ -39,10 +36,7 @@
 }
 
 .head {
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 13px;
   color: var(--mute);
 }
 
@@ -57,7 +51,7 @@
 }
 
 .a:hover {
-  color: var(--accent);
+  color: var(--soft);
 }
 
 .bottom {
@@ -66,8 +60,7 @@
   gap: 16px;
   padding: 18px 0 22px;
   border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--mute);
 }
 

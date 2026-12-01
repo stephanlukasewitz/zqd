@@ -60,7 +60,7 @@ export default function ProjectDialog({ project, origin, originEl, closing, dire
     panel.current.animate(
       [
         { transform: from.transform, clipPath: from.clipPath },
-        { transform: "none", clipPath: "inset(0px 0px 0px 0px round 12px)" },
+        { transform: "none", clipPath: "inset(0px 0px 0px 0px round 8px)" },
       ],
       { duration: DURATION, easing: EASE },
     ).onfinish = () => {
@@ -111,7 +111,7 @@ export default function ProjectDialog({ project, origin, originEl, closing, dire
     });
     panel.current.animate(
       [
-        { transform: "none", clipPath: "inset(0px 0px 0px 0px round 12px)" },
+        { transform: "none", clipPath: "inset(0px 0px 0px 0px round 8px)" },
         { transform: to.transform, clipPath: to.clipPath },
       ],
       { duration: DURATION - 40, easing: EASE, fill: "forwards" },
@@ -220,7 +220,7 @@ export default function ProjectDialog({ project, origin, originEl, closing, dire
           </ul>
           <div className={styles.controls} data-fade>
             <p className={styles.caption}>
-              <span className="mono">
+              <span>
                 {pad(index + 1)} / {pad(images.length)}
               </span>
               <span>{images[index]?.caption}</span>

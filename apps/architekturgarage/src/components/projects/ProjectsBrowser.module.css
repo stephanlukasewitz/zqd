@@ -1,28 +1,27 @@
 .tools {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: clamp(36px, 4vw, 64px);
-  padding-top: 20px;
-  border-top: 1px solid var(--ink);
+  gap: 14px;
+  margin-bottom: clamp(28px, 3vw, 44px);
+  font-size: 15px;
 }
 
 .search {
   display: flex;
   align-items: center;
-  gap: 12px;
-  max-width: 560px;
+  gap: 10px;
+  max-width: 420px;
   border-bottom: 1px solid var(--line);
   transition: border-color 0.2s;
 }
 
 .search:focus-within {
-  border-color: var(--accent);
+  border-color: var(--ink);
 }
 
 .search svg {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   flex: none;
   fill: none;
   stroke: var(--ink);
@@ -32,10 +31,10 @@
 .search input {
   flex: 1;
   min-width: 0;
-  height: 48px;
+  height: 40px;
   border: 0;
   background: transparent;
-  font-size: 18px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -46,14 +45,13 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px clamp(24px, 4vw, 64px);
+  gap: 8px 48px;
 }
 
 .group {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 14px;
   border: 0;
   margin: 0;
   padding: 0;
@@ -63,12 +61,8 @@
 .legend {
   float: left;
   padding: 0;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--mute);
-  margin-right: 14px;
+  margin-right: 16px;
+  color: var(--ink);
 }
 
 .chips {
@@ -77,60 +71,34 @@
   gap: 2px 14px;
 }
 
-/* Filter: aktiv mit Kästchen (Petrol), sonst schlichter Text */
 .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  padding: 4px 0;
-  font-size: 15px;
-  color: var(--mute);
-  transition: color 0.2s, gap 0.3s var(--ease);
+  color: var(--soft);
+  transition: color 0.2s;
 }
 
-.chip::before {
-  content: "";
-  width: 0;
-  height: 7px;
-  background: var(--accent);
-  transition: width 0.3s var(--ease);
-}
-
-.chip:hover {
-  color: var(--ink);
-}
-
+.chip:hover,
 .chip[aria-pressed="true"] {
   color: var(--ink);
-  gap: 7px;
-}
-
-.chip[aria-pressed="true"]::before {
-  width: 7px;
 }
 
 .status {
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 28px;
+  gap: 16px;
+  min-height: 24px;
+  font-size: 13px;
   color: var(--mute);
 }
 
 .reset {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.reset:hover {
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .empty {
   padding: 48px 0;
-  font-size: var(--fs-lead);
+  font-size: var(--fs-m);
   color: var(--mute);
 }
 
@@ -141,16 +109,9 @@
 }
 
 .moreBtn {
-  padding: 12px 22px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  font-weight: 500;
-  transition: background 0.2s, color 0.2s;
-}
-
-.moreBtn:hover {
-  background: var(--ink);
-  color: var(--paper);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 720px) {
