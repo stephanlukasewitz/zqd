@@ -1,0 +1,149 @@
+.wrap {
+  position: relative;
+  margin-bottom: clamp(140px, 15vw, 240px);
+}
+
+/* der wachsende Kasten: schwarze Fläche, per clip-path auf seine Größe geschnitten */
+.black {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #0d0d0d;
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+}
+
+.intro {
+  position: relative;
+  min-height: calc(100vh - 82px);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: clamp(32px, 7vh, 96px) var(--margin) clamp(28px, 5vh, 56px);
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1040px);
+  /* vertikal mittig zwischen oberem Rand und Claim */
+  margin-block: auto;
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink);
+}
+
+/* mobil zweizeilig: „GARAGE“ unter „ARCHITEKTUR“ */
+.stacked {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .line {
+    display: none !important;
+  }
+
+  .stacked {
+    display: block !important;
+  }
+}
+
+.letters {
+  fill: #fff;
+}
+
+.boxStatic {
+  fill: #0d0d0d;
+}
+
+.wrap[data-ready] .boxStatic {
+  display: none;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gutter) clamp(24px, 4vw, 72px);
+  align-items: end;
+}
+
+.claim {
+  font-size: var(--fs-l);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.claim > span {
+  display: block;
+}
+
+.grey {
+  color: var(--soft);
+}
+
+.teaser {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: end;
+}
+
+/* Projekt-Sektion: liegt über der schwarzen Fläche, sichtbar nur innerhalb des Kastens */
+.work {
+  --ink: #ffffff;
+  --mute: #8f8f8f;
+  --soft: #8f8f8f;
+  --paper-2: #1b1b1b;
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  /* kurzer schwarzer Vorlauf, dann erscheinen Lauftext und Projekte im wachsenden Fenster */
+  padding: 22vh var(--margin) clamp(64px, 7vw, 110px);
+  clip-path: inset(0 0 100% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    padding-top: clamp(24px, 3vw, 44px);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--margin)) clamp(20px, 2.4vw, 36px);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.marquee > div {
+  display: inline-flex;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teaser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teaser > :nth-child(3) {
+    display: none;
+  }
+}

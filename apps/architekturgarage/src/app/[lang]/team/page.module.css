@@ -1,0 +1,35 @@
+.page {
+  padding-top: clamp(48px, 8vw, 130px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+  margin-bottom: clamp(64px, 8vw, 128px);
+}
+
+.title {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.title > span:last-child {
+  color: var(--soft);
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  margin-left: 50%;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .text {
+    margin-left: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

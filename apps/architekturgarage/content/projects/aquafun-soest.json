@@ -1,0 +1,130 @@
+{
+  "slug": "aquafun-soest",
+  "types": [
+    "Schwimmbäder"
+  ],
+  "services": [
+    "Beratung",
+    "Konzeption"
+  ],
+  "region": "Nordrhein-Westfalen",
+  "year": null,
+  "images": [
+    {
+      "src": "/media/projects/aquafun-soest/01.jpg",
+      "width": 1921,
+      "height": 1272,
+      "kind": "plan",
+      "caption": {
+        "de": "Präsentationstafel, Schnitt",
+        "en": "Presentation board, section"
+      }
+    },
+    {
+      "src": "/media/projects/aquafun-soest/02.jpg",
+      "width": 1863,
+      "height": 1237,
+      "kind": "plan",
+      "caption": {
+        "de": "Präsentationstafel, Lageplan mit Aquarium",
+        "en": "Presentation board, site plan with aquarium"
+      }
+    },
+    {
+      "src": "/media/projects/aquafun-soest/03.jpg",
+      "width": 1906,
+      "height": 1295,
+      "kind": "plan",
+      "caption": {
+        "de": "Präsentationstafel, Konzept",
+        "en": "Presentation board, concept"
+      }
+    },
+    {
+      "src": "/media/projects/aquafun-soest/04.jpg",
+      "width": 1900,
+      "height": 1269,
+      "kind": "plan",
+      "caption": {
+        "de": "Präsentationstafel, Gastronomie",
+        "en": "Presentation board, restaurant"
+      }
+    },
+    {
+      "src": "/media/projects/aquafun-soest/05.jpg",
+      "width": 1847,
+      "height": 1229,
+      "kind": "plan",
+      "caption": {
+        "de": "Präsentationstafel, Variante ohne Aquarium",
+        "en": "Presentation board, option without aquarium"
+      }
+    }
+  ],
+  "de": {
+    "title": "Erweiterung Aquafun",
+    "city": "Soest",
+    "category": "Konzeptstudie Wellness mit Großaquarium",
+    "facts": [
+      [
+        "Bauaufgabe",
+        "Erweiterung Wellness- und Gastronomiebereich mit Großaquarium"
+      ],
+      [
+        "Leistung",
+        "Beratung und Konzeptstudie"
+      ],
+      [
+        "Investition",
+        "ca. 3,2 Mio. € ohne Aquarium, ca. 4,5 Mio. € mit Aquarium"
+      ],
+      [
+        "Fläche",
+        "ca. 1.000 m²"
+      ],
+      [
+        "Status",
+        "Konzeptstudie"
+      ]
+    ],
+    "task": [
+      "Das Aquafun Soest wollte seine Wellnessanlage erweitern und noch attraktiver machen. Als Alleinstellungsmerkmal sollten Tiere sensibel in die Erweiterung integriert werden – unter Einhaltung und möglichst Übertreffen aller geltenden Mindesthaltungsrichtlinien."
+    ],
+    "approach": [
+      "Gemeinsam mit dem Auftraggeber entstand eine neue Eventgastronomie mit internem und externem Bereich, angelehnt an die vorhandenen Wellnessräume. Ein südamerikanisches Großaquarium trennt beide Gastbereiche voneinander. Wechselnde Perspektiven auf verschiedenen Ebenen machen die Erweiterung zum Erlebnis. Die Studie wurde in zwei Varianten ausgearbeitet: mit und ohne Aquarium."
+    ]
+  },
+  "en": {
+    "title": "Aquafun Extension",
+    "city": "Soest",
+    "category": "Concept study, spa with large aquarium",
+    "facts": [
+      [
+        "Building type",
+        "Extension of spa and restaurant areas with a large aquarium"
+      ],
+      [
+        "Scope",
+        "Consulting and concept study"
+      ],
+      [
+        "Investment",
+        "approx. €3.2 million without, approx. €4.5 million with aquarium"
+      ],
+      [
+        "Area",
+        "approx. 1,000 m²"
+      ],
+      [
+        "Status",
+        "Concept study"
+      ]
+    ],
+    "task": [
+      "Aquafun Soest wanted to extend its spa and make it even more attractive. As a unique feature, animals were to be integrated sensitively into the extension – meeting and, wherever possible, exceeding all applicable minimum husbandry standards."
+    ],
+    "approach": [
+      "Together with the client, we developed a new events restaurant with an internal and an external area, inspired by the existing spa rooms. A large South American aquarium separates the two guest areas. Changing perspectives on different levels turn the extension into an experience. The study was worked out in two options: with and without the aquarium."
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+.mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink);
+  overflow: visible;
+}
+
+.box {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.word path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}

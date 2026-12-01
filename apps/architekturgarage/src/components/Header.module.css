@@ -1,0 +1,180 @@
+/* Feste Leiste unter der Seite (z-index 0); die Seite (.sheet im Layout) liegt darüber. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px var(--margin);
+  background: #fff;
+}
+
+/* nach dem Runterscrollen über der Seite, aber oben herausgeschoben */
+.header[data-state="away"],
+.header[data-state="shown"] {
+  z-index: 40;
+  transform: translateY(-100%);
+  transition: transform 0.5s var(--expo);
+}
+
+.header[data-state="shown"] {
+  transform: none;
+}
+
+/* unsichtbare Wechsel ohne Animation */
+.header[data-instant] {
+  transition: none;
+}
+
+/* am Seitenende übernimmt die Bottom Bar */
+:global(html[data-foot]) .header[data-state="shown"] {
+  transform: translateY(-100%);
+}
+
+
+.logo {
+  display: block;
+  width: 244px;
+  transition: opacity 0.45s var(--ease);
+}
+
+/* Startseite: Das Logo in der Leiste ist von Anfang an aus (auch im HTML, kein Aufblitzen)
+   und blendet erst ein, wenn die große Wortmarke aus dem Bild gescrollt ist. */
+.header[data-home] .logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(html[data-hero-gone]) .header[data-home] .logo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.link {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--soft);
+}
+
+.lang {
+  color: var(--soft);
+}
+
+.lang:hover {
+  color: var(--ink);
+}
+
+.toggle {
+  display: none;
+}
+
+.sheet {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .links {
+    gap: 22px;
+  }
+
+  .link {
+    font-size: 18px;
+  }
+
+  .logo {
+    width: 194px;
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    height: 64px;
+    padding: 12px var(--margin);
+  }
+
+  .logo {
+    width: 180px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .bars,
+  .bars::before {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--ink);
+  }
+
+  .bars {
+    position: relative;
+    transform: translateY(-2.5px);
+  }
+
+  .bars::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+  }
+
+  .sheet {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 45;
+    padding: 24px var(--margin);
+    background: var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+
+  .sheet[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .sheet .link {
+    font-size: 44px;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+}

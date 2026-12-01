@@ -1,0 +1,23 @@
+{
+  "name": "Architekturgarage",
+  "legalName": "ZQD GmbH",
+  "brandNote": {
+    "de": "Eine Marke der ZQD GmbH",
+    "en": "A brand of ZQD GmbH"
+  },
+  "url": "https://architekturgarage.de",
+  "email": "info@zqd-gmbh.com",
+  "phone": "+49 40 81 95 13 86",
+  "street": "Große Elbstraße 131",
+  "zip": "22767",
+  "city": "Hamburg",
+  "country": {
+    "de": "Deutschland",
+    "en": "Germany"
+  },
+  "mapsQuery": "ZQD GmbH, Große Elbstraße 131, 22767 Hamburg",
+  "geo": {
+    "lat": 53.5451,
+    "lng": 9.9332
+  }
+}

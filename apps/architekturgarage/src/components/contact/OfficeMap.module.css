@@ -1,0 +1,79 @@
+.map {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--paper-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-2);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+
+.map[data-ready] .canvas {
+  opacity: 1;
+}
+
+/* OSM-Standardkarte, graustufig und hell – wie ein Lageplan */
+.canvas :global(.leaflet-tile-pane) {
+  filter: grayscale(1) contrast(0.9) brightness(1.06) sepia(0.06);
+}
+
+.canvas :global(.leaflet-control-attribution) {
+  background: rgb(244 244 239 / 0.85);
+  color: var(--mute);
+  font-size: 10px;
+}
+
+.canvas :global(.leaflet-control-zoom) {
+  border: 0;
+  box-shadow: none;
+}
+
+.canvas :global(.leaflet-control-zoom a) {
+  width: 36px;
+  height: 36px;
+  line-height: 34px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 300;
+}
+
+.canvas :global(.leaflet-control-zoom a:hover) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pin {
+  background: none;
+  border: 0;
+}
+
+.pin span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--ink);
+  box-shadow: 0 0 0 6px rgb(55 105 111 / 0.3);
+}
+
+.pin em {
+  position: absolute;
+  left: 24px;
+  top: -4px;
+  padding: 2px 6px;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--paper);
+  white-space: nowrap;
+}

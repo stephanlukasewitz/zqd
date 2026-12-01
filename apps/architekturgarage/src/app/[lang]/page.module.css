@@ -1,0 +1,201 @@
+.grey {
+  color: var(--soft);
+}
+
+/* Projekte: schwarze Sektion direkt im Anschluss an den gewachsenen Kasten */
+.work {
+  --ink: #ffffff;
+  --mute: #8f8f8f;
+  --soft: #8f8f8f;
+  --paper-2: #1b1b1b;
+  background: #0d0d0d;
+  color: #fff;
+  padding: clamp(24px, 3vw, 40px) var(--margin) clamp(80px, 9vw, 140px);
+  margin-bottom: clamp(120px, 14vw, 220px);
+}
+
+.workHead {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+/* H02 */
+.statement {
+  padding-bottom: clamp(120px, 14vw, 220px);
+}
+
+.big {
+  max-width: 22ch;
+  font-size: var(--fs-l);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+/* H03 */
+.scale {
+  padding-bottom: clamp(120px, 14vw, 220px);
+}
+
+.wide {
+  margin: 0 var(--margin) clamp(32px, 4vw, 56px);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.wide img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+}
+
+.huge {
+  font-size: var(--fs-xxl);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  max-width: 11ch;
+}
+
+/* das Kästchen aus dem Logo setzt den Punkt */
+.last {
+  white-space: nowrap;
+}
+
+.square {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.56em;
+  margin-left: 0.08em;
+  background: var(--ink);
+}
+
+.scaleText {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  margin-top: clamp(32px, 4vw, 64px);
+  margin-left: 50%;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.fields {
+  color: var(--mute);
+}
+
+/* H04 – wie die Projektseite: groß, halbfett, zweifarbig */
+.steps {
+  padding-bottom: clamp(120px, 14vw, 220px);
+}
+
+.statement {
+  max-width: 22ch;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: clamp(56px, 7vw, 120px);
+}
+
+.stepList li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--gutter);
+  padding: clamp(24px, 2.6vw, 40px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.stepList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.stepMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  padding-top: 0.5em;
+}
+
+.stepText {
+  max-width: 30ch;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+@media (max-width: 720px) {
+  .stepList li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .stepMeta {
+    flex-direction: row;
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .stepText {
+    font-size: 26px;
+  }
+
+  .statement {
+    margin-bottom: 48px;
+  }
+}
+
+/* H05 */
+.general {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+}
+
+.generalText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 46ch;
+  font-size: 15px;
+  padding-top: 8px;
+}
+
+.disciplines {
+  color: var(--mute);
+}
+
+@media (max-width: 900px) {
+  .scaleText {
+    margin-left: 0;
+  }
+
+  .stepList,
+  .general {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepList h3 {
+    margin-top: 16px;
+  }
+
+  .wide img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .scaleText {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
