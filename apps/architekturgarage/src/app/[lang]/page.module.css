@@ -91,46 +91,68 @@
   color: var(--mute);
 }
 
-/* H04 */
+/* H04 – wie die Projektseite: groß, halbfett, zweifarbig */
 .steps {
   padding-bottom: clamp(120px, 14vw, 220px);
 }
 
-.stepList {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
-  margin-top: 24px;
+.statement {
+  max-width: 22ch;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: clamp(56px, 7vw, 120px);
 }
 
 .stepList li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--gutter);
+  padding: clamp(24px, 2.6vw, 40px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.stepList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.stepMeta {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid var(--ink);
-  font-size: 15px;
-}
-
-.stepList h3 {
-  font-size: var(--fs-m);
+  gap: 4px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-top: 40px;
+  padding-top: 0.5em;
 }
 
-.stepList p {
-  color: var(--mute);
-  max-width: 34ch;
+.stepText {
+  max-width: 30ch;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
-.num {
-  font-size: 13px;
-}
+@media (max-width: 720px) {
+  .stepList li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 
-.stepList .phases {
-  color: var(--ink);
-  font-size: 13px;
+  .stepMeta {
+    flex-direction: row;
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .stepText {
+    font-size: 26px;
+  }
+
+  .statement {
+    margin-bottom: 48px;
+  }
 }
 
 /* H05 */

@@ -92,18 +92,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* H04 – drei Schritte */}
+      {/* H04 – drei Schritte, groß und zweifarbig wie auf der Projektseite */}
       <section className={`wrap ${styles.steps}`} aria-labelledby="steps">
-        <h2 id="steps" className="label">
-          {h.steps.title}
+        <h2 id="steps" className={styles.statement}>
+          {h.steps.title} <span className={styles.grey}>{h.steps.closing}</span>
         </h2>
         <ol className={styles.stepList}>
           {h.steps.items.map((s, i) => (
             <li key={s.title}>
-              <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-              <h3>{s.title}</h3>
-              <p>{s.short}</p>
-              <p className={styles.phases}>{s.phases}</p>
+              <p className={styles.stepMeta}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <span className={styles.grey}>{s.phases}</span>
+              </p>
+              <h3 className={styles.stepText}>
+                {s.title} <span className={styles.grey}>{s.short}</span>
+              </h3>
             </li>
           ))}
         </ol>
