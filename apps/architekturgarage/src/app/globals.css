@@ -204,8 +204,10 @@ main {
 /* Seite als Blatt über der festen Leiste */
 .sheet {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-top: 82px;
+  /* am Ende zieht die Seite nach oben weg und gibt den Footer frei */
+  margin-bottom: 100vh;
   background: #fff;
 }
 
@@ -259,43 +261,37 @@ html[data-lock] {
 }
 
 /* ───────── Seitenübergang (nach „Async Page Transitions“, Codrops) ─────────
-   Die alte Seite rückt nach oben und dunkelt vor Schwarz ab, die neue wird
-   gleichzeitig von unten aufgedeckt. Danach steigen die Überschriften ein. */
-html[data-pt]::view-transition {
+   siehe components/TransitionProvider.js */
+.pt-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
   background: #000;
+  pointer-events: none;
 }
 
-html[data-pt]::view-transition-old(root),
-html[data-pt]::view-transition-new(root) {
-  mix-blend-mode: normal;
-  animation-duration: 1s;
-  animation-timing-function: linear(0, 0.01, 0.026, 0.051, 0.084, 0.127, 0.182, 0.25, 0.332, 0.427, 0.533, 0.64, 0.739, 0.82, 0.868, 0.907, 0.938, 0.963, 0.981, 0.994, 1);
-  animation-fill-mode: both;
-}
-
-html[data-pt]::view-transition-old(root) {
-  animation-name: pt-out;
+.pt-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
   transform-origin: 50% 50%;
+  will-change: transform, opacity;
 }
 
-html[data-pt]::view-transition-new(root) {
-  animation-name: pt-in;
+/* die Kopie der alten Seite behält ihren Zustand */
+.pt-frame [data-rise] > span {
+  animation: none !important;
 }
 
-@keyframes pt-out {
-  to {
-    transform: translateY(-30vh) scale(0.9);
-    opacity: 0.4;
-  }
+/* während des Übergangs: Leiste über der alten Seite, neue Seite darüber */
+html[data-pt] header {
+  z-index: 35;
 }
 
-@keyframes pt-in {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+html[data-pt] .sheet {
+  z-index: 36;
+  will-change: clip-path;
 }
 
 /* Einstieg der Überschrift: Zeilen steigen aus einer Maske */

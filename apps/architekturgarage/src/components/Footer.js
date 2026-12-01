@@ -2,78 +2,75 @@ import Link from "next/link";
 import { Suspense } from "react";
 import Wordmark from "@/components/brand/Wordmark";
 import Year from "@/components/Year";
-import { localize } from "@/i18n/config";
+import FooterMotion from "@/components/FooterMotion";
+import { localize, locales } from "@/i18n/config";
 import { getDict, getLang } from "@/i18n/server";
 import { pick, site } from "@/content/site";
 import styles from "./Footer.module.css";
 
-// Bottom Bar (F01–F04): große Wortmarke, Korrespondenz & Standort, Menü, Rechtliches.
+// Bottom Bar (F00–F04): liegt fest unter der Seite und ist der zweite Zustand der Leiste.
+// Die Links stehen genau dort, wo sie in der Leiste stehen; die Wortmarke fährt beim
+// Freigeben aus der Leistenposition nach unten und wächst auf volle Breite (FooterMotion).
 export default async function Footer() {
   const lang = await getLang();
   const d = await getDict();
   const L = (href) => localize(href, lang);
+  const other = locales.find((l) => l !== lang);
   return (
-    <footer className={styles.footer}>
+    <footer id="site-footer" className={styles.footer} data-off="">
       <div className={styles.top}>
-        <div className={styles.brand}>
-          <Link href={L("/")} className={styles.mark} aria-label={d.ui.homeLink}>
-            <Wordmark title="" aria-hidden="true" />
-          </Link>
-          <p className={styles.note}>{pick(site.brandNote, lang)}</p>
-        </div>
-
-        <div className={styles.col}>
-          <p className={styles.head}>{d.footer.correspondence}</p>
-          <p>
-            <a href={`mailto:${site.email}`} className={styles.a}>
-              {site.email}
-            </a>
-            <br />
-            {site.city}, {pick(site.country, lang)}
-          </p>
-          <p>
-            <Link href={L("/kontakt")} className="tlink">
-              {d.footer.contact} <span className="arrow">→</span>
-            </Link>
-          </p>
-        </div>
-
-        <nav className={styles.col} aria-label={d.footer.nav}>
-          <p className={styles.head}>{d.footer.nav}</p>
-          <ul>
-            <li>
-              <Link href={L("/")} className={styles.a}>
-                {d.ui.home}
-              </Link>
-            </li>
+        <nav aria-label={d.footer.nav}>
+          <ul className={styles.links}>
             {d.nav.map((item) => (
               <li key={item.href}>
-                <Link href={L(item.href)} className={styles.a}>
+                <Link href={L(item.href)} className={styles.link}>
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <span className={`${styles.link} ${styles.lang}`} aria-hidden="true">
+                {other.toUpperCase()}
+              </span>
+            </li>
           </ul>
         </nav>
       </div>
 
-      <div className={styles.bottom}>
-        <p>
-          © <Suspense fallback="2026"><Year /></Suspense> {d.footer.rights}
+      <div className={styles.mid} data-fade="">
+        <a href={`mailto:${site.email}`} className={styles.mail}>
+          {site.email}
+        </a>
+        <p className={styles.place}>
+          {site.street}, {site.zip} {site.city}, {pick(site.country, lang)}
         </p>
-        <ul>
-          <li>
-            <Link href={L("/impressum")} className={styles.a}>
-              {d.meta.imprint.title}
-            </Link>
-          </li>
-          <li>
-            <Link href={L("/datenschutz")} className={styles.a}>
-              {d.meta.privacy.title}
-            </Link>
-          </li>
-        </ul>
+        <Link href={L("/kontakt")} className={`tlink ${styles.small}`}>
+          {d.footer.contact} <span className="arrow">→</span>
+        </Link>
       </div>
+
+      <div className={styles.bottom}>
+        <Link href={L("/")} className={styles.mark} id="footer-mark" aria-label={d.ui.homeLink}>
+          <Wordmark title="" aria-hidden="true" />
+        </Link>
+        <div className={styles.legal} data-fade="">
+          <p>
+            {pick(site.brandNote, lang)} · ©{" "}
+            <Suspense fallback="2026">
+              <Year />
+            </Suspense>
+          </p>
+          <ul>
+            <li>
+              <Link href={L("/impressum")}>{d.meta.imprint.title}</Link>
+            </li>
+            <li>
+              <Link href={L("/datenschutz")}>{d.meta.privacy.title}</Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <FooterMotion />
     </footer>
   );
 }

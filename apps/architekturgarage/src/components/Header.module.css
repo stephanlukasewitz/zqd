@@ -76,6 +76,11 @@
   transform: none;
 }
 
+/* am Seitenende übernimmt die Bottom Bar */
+:global(html[data-foot]) .bar {
+  transform: translateY(-100%);
+}
+
 .bar .link {
   font-size: 18px;
 }

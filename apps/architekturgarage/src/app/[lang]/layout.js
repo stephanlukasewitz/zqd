@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import TransitionProvider from "@/components/TransitionProvider";
 import { LangProvider } from "@/i18n/LangProvider";
 import { isLocale, localize, locales, ogLocales } from "@/i18n/config";
@@ -77,6 +78,8 @@ export default async function RootLayout({ children }) {
             <div className="sheet">
               <main id="inhalt">{children}</main>
             </div>
+            {/* Bottom Bar: liegt fest unter der Seite (F00–F04) */}
+            <Footer />
           </TransitionProvider>
         </LangProvider>
         <script
