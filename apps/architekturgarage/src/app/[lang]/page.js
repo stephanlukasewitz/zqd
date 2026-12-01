@@ -42,7 +42,8 @@ export default async function Home() {
         ))}
       >
         <div className={styles.workHead}>
-          <h2 id="work" className="label">
+          {/* sichtbar steht der Titel schon im Lauftext; für Screenreader bleibt die Überschrift */}
+          <h2 id="work" className="visually-hidden">
             {h.latest}
           </h2>
           <Link href={localize("/projekte", lang)} className={`tlink ${styles.small}`}>
