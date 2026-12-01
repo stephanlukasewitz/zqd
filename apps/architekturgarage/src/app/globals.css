@@ -59,7 +59,7 @@
   --gutter: clamp(12px, 1.4vw, 20px);
   --header-h: 82px;
   --footer-h: max(50vh, 380px);
-  --radius: 12px;
+  --radius: 20px;
   --ease: cubic-bezier(0.22, 0.61, 0.24, 1);
   --expo: cubic-bezier(0.16, 1, 0.3, 1);
 

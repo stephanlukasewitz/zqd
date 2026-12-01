@@ -1,14 +1,25 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(56px, 6vw, 96px) clamp(20px, 2.4vw, 36px);
+  gap: clamp(20px, 2.4vw, 36px);
   align-items: start;
+}
+
+/* je Spalte ein Stapel: gleicher Abstand zwischen erstem und zweitem Bild */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 5vw, 80px);
 }
 
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 32px;
+  }
+
+  .col {
+    display: contents;
   }
 }
 
