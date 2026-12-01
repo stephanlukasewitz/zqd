@@ -149,6 +149,126 @@
         "width": 1202,
         "height": 1600
       }
+    },
+    {
+      "id": "person-db6ibx",
+      "name": "Atacan Candan",
+      "role": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/person-db6ibx-wa0phc.jpg",
+        "width": 267,
+        "height": 401
+      }
+    },
+    {
+      "id": "person-wsjg5u",
+      "name": "Daniel Illunga Matthiesen",
+      "role": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/person-wsjg5u-tqwfz8.jpg",
+        "width": 267,
+        "height": 401
+      }
+    },
+    {
+      "id": "person-w1p6e7",
+      "name": "Bettina Stolzenburg",
+      "role": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/person-w1p6e7-ae42st.jpg",
+        "width": 267,
+        "height": 401
+      }
+    },
+    {
+      "id": "person-z46du5",
+      "name": "Paul",
+      "role": {
+        "de": "Feel good manager",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "experience": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "email": "",
+      "image": {
+        "src": "/media/team/person-z46du5-0qzdde.jpg",
+        "width": 267,
+        "height": 401
+      }
     }
   ],
   "partners": [
