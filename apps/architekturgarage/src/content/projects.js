@@ -5,8 +5,10 @@ import { dictFor } from "@/i18n/dict";
 // Je Sprache ein Block (de/en) mit Titel, Ort, Kategorie, Eckdaten, Aufgabe und Ansatz;
 // images[0] ist das Titelbild. types, services und region bleiben intern deutsch
 // (Filter), für die Anzeige gibt es die Übersetzungen aus content/texts.
-const raw = readContent("projects/index.json").map((slug) => readContent(`projects/${slug}.json`));
+const load = () => readContent("projects/index.json").map((slug) => readContent(`projects/${slug}.json`));
+const raw = load();
 const cache = {};
+const dev = process.env.NODE_ENV === "development";
 
 const TYPE_ORDER = ["Wohnen", "Gewerbe", "Umbau & Ausbau", "Öffentliche Bauten", "Schwimmbäder"];
 const SERVICE_ORDER = ["Beratung", "Konzeption", "Architektur", "Generalplanung", "Projektleitung"];
@@ -41,6 +43,8 @@ function localizeProject(p, lang) {
 }
 
 export function getProjects(lang = "de") {
+  // im Dev-Modus frisch, damit geänderte Projektdateien ohne Neustart greifen
+  if (dev) return load().map((p) => localizeProject(p, lang));
   if (!cache[lang]) cache[lang] = raw.map((p) => localizeProject(p, lang));
   return cache[lang];
 }
