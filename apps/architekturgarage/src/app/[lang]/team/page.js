@@ -40,28 +40,37 @@ export default async function Team() {
         <TeamList people={getTeam(lang)} />
 
         <section className={styles.partners} aria-labelledby="partner">
-          <p className={styles.label}>{t.partnersLabel}</p>
-          <h2 id="partner" className={styles.statement}>
-            {t.partnersTitle} <span>{t.partnersText}</span>
-          </h2>
-          <ul className={styles.logos}>
-            {getPartners(lang).map((p) => {
+          <div className={styles.pHead}>
+            <p className={styles.label}>{t.partnersLabel}</p>
+            <h2 id="partner" className={styles.statement}>
+              {t.partnersTitle} <span>{t.partnersText}</span>
+            </h2>
+          </div>
+          <ol className={styles.pList}>
+            {getPartners(lang).map((p, i) => {
               const inner = (
                 <>
-                  <span className={styles.logoBox}>
+                  <span className={styles.pNo}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.pText}>
+                    <span className={styles.pName}>{p.name}</span>
+                    {p.field && (
+                      <span className={styles.pField}>{p.field}</span>
+                    )}
+                  </span>
+                  <span className={styles.pLogo}>
                     <Image
                       src={p.logo.src}
                       alt={fmt(t.logo, { name: p.name })}
                       width={p.logo.width}
                       height={p.logo.height}
-                      sizes="240px"
+                      sizes="160px"
                     />
                   </span>
-                  <span className={styles.pName}>
-                    {p.name}
-                    {p.url && <span aria-hidden="true">{" ↗\uFE0E"}</span>}
+                  <span className={styles.pArrow} aria-hidden="true">
+                    {p.url ? "↗\uFE0E" : ""}
                   </span>
-                  {p.field && <span className={styles.pField}>{p.field}</span>}
                 </>
               );
               return (
@@ -71,18 +80,18 @@ export default async function Team() {
                       href={p.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.partner}
+                      className={styles.pRow}
                       aria-label={fmt(t.external, { name: p.name })}
                     >
                       {inner}
                     </a>
                   ) : (
-                    <div className={styles.partner}>{inner}</div>
+                    <div className={styles.pRow}>{inner}</div>
                   )}
                 </li>
               );
             })}
-          </ul>
+          </ol>
         </section>
       </div>
     </PageTransition>
