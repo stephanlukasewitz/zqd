@@ -209,7 +209,12 @@
       "Behind every project are people who contribute their experience, their ideas and their passion for architecture.",
       "We combine long-standing knowledge with new perspectives and grow together with the tasks we take on."
     ],
-    "count": "{n} people, one office dog"
+    "count": "{n} people, one office dog",
+    "partnersLabel": "Partners",
+    "partnersTitle": "Expertise in a network.",
+    "partnersText": "For complex tasks, we work with specialised partners.",
+    "logo": "{name} logo",
+    "external": "{name} – website opens in a new tab"
   },
   "contact": {
     "title": "Every good idea starts with a conversation.",

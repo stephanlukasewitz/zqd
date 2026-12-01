@@ -161,10 +161,8 @@ function LangMenu({ lang, label, publicPath, onOpen }) {
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", () => setOpen(false), {
-      once: true,
-      passive: true,
-    });
+    const onScroll = () => setOpen(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);

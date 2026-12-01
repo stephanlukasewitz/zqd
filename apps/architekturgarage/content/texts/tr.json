@@ -23,9 +23,18 @@
     }
   },
   "nav": [
-    { "href": "/projekte", "label": "Projeler" },
-    { "href": "/team", "label": "Ekip" },
-    { "href": "/kontakt", "label": "İletişim" }
+    {
+      "href": "/projekte",
+      "label": "Projeler"
+    },
+    {
+      "href": "/team",
+      "label": "Ekip"
+    },
+    {
+      "href": "/kontakt",
+      "label": "İletişim"
+    }
   ],
   "ui": {
     "skip": "İçeriğe geç",
@@ -67,7 +76,11 @@
         "İşlevi, tasarımı ve sorumluluğu, yalnızca bugün değil, uzun vadede de ikna eden özenli çözümlerde bir araya getiriyoruz.",
         "Bunu yaparken alışılmış olanı sorguluyor, yeni bakış açıları açıyor ve bireysel fikirlere alan bırakıyoruz."
       ],
-      "words": ["Netlik.", "Sorumluluk.", "Öngörü."]
+      "words": [
+        "Netlik.",
+        "Sorumluluk.",
+        "Öngörü."
+      ]
     },
     "scale": {
       "label": "Temel yetkinlik",
@@ -77,7 +90,13 @@
         "Konut, ticari yapı, kamu binası, yüzme havuzu ya da mevcut yapıların geliştirilmesi: her proje kendine özgü bir çözüm gerektirir."
       ],
       "closing": "Farklı görevler. Ortak bir kalite anlayışı.",
-      "fields": ["Konut", "Ticari yapılar", "Dönüşüm ve iç düzenleme", "Kamu binaları", "Yüzme havuzları"],
+      "fields": [
+        "Konut",
+        "Ticari yapılar",
+        "Dönüşüm ve iç düzenleme",
+        "Kamu binaları",
+        "Yüzme havuzları"
+      ],
       "link": "Mimarlık projelerimizi keşfedin"
     },
     "steps": {
@@ -118,7 +137,12 @@
         "Genel planlamacı olarak ilgili tüm disiplinleri koordine ediyor; tasarım, teknik ve işlevsel gereksinimleri tek bir uyumlu bütün konseptte buluşturuyoruz.",
         "Böylece karmaşık planlama süreçlerinde netlik oluşur – ve bütün hep göz önünde kalır."
       ],
-      "disciplines": ["Mimarlık", "Statik", "Tesisat mühendisliği", "Peyzaj tasarımı"],
+      "disciplines": [
+        "Mimarlık",
+        "Statik",
+        "Tesisat mühendisliği",
+        "Peyzaj tasarımı"
+      ],
       "center": "Genel planlama",
       "teamLink": "Planlamamızın arkasındaki insanları tanıyın"
     }
@@ -185,7 +209,12 @@
       "Her projenin arkasında deneyimini, fikirlerini ve mimarlığa olan tutkusunu katan insanlar var.",
       "Uzun yılların bilgisini yeni bakış açılarıyla birleştiriyor ve üstlendiğimiz görevlerle birlikte büyüyoruz."
     ],
-    "count": "{n} kişi, bir ofis köpeği"
+    "count": "{n} kişi, bir ofis köpeği",
+    "partnersLabel": "Ortaklar",
+    "partnersTitle": "Ağ içinde uzmanlık.",
+    "partnersText": "Karmaşık görevlerde uzman ortaklarla birlikte çalışıyoruz.",
+    "logo": "{name} logosu",
+    "external": "{name} – web sitesi yeni sekmede açılır"
   },
   "contact": {
     "title": "Her iyi fikir bir sohbetle başlar.",

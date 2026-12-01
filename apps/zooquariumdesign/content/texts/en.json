@@ -78,7 +78,8 @@
       "office": "Location",
       "route": "Directions",
       "index": "Index",
-      "nav": "Footer navigation"
+      "nav": "Footer navigation",
+      "brand": "A brand of ZQD GmbH"
     },
     "hero": {
       "label": "Introduction",

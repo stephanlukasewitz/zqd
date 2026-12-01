@@ -67,7 +67,8 @@
       "office": "Standort",
       "route": "Anfahrt",
       "index": "Index",
-      "nav": "Footer-Navigation"
+      "nav": "Footer-Navigation",
+      "brand": "Eine Marke der ZQD GmbH"
     },
     "hero": {
       "label": "Einstieg",

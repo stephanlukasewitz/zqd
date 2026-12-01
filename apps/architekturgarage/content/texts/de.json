@@ -209,7 +209,12 @@
       "Hinter jedem Projekt stehen Menschen, die ihre Erfahrung, ihre Ideen und ihre Leidenschaft für Architektur einbringen.",
       "Wir verbinden gewachsenes Wissen mit neuen Perspektiven und entwickeln uns gemeinsam mit unseren Aufgaben weiter."
     ],
-    "count": "{n} Menschen, ein Bürohund"
+    "count": "{n} Menschen, ein Bürohund",
+    "partnersLabel": "Partner",
+    "partnersTitle": "Kompetenz im Netzwerk.",
+    "partnersText": "Für komplexe Aufgaben arbeiten wir mit spezialisierten Partnern zusammen.",
+    "logo": "Logo {name}",
+    "external": "{name} – Website öffnet in neuem Tab"
   },
   "contact": {
     "title": "Jede gute Idee beginnt mit einem Gespräch.",

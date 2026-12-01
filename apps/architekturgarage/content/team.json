@@ -283,5 +283,111 @@
       "visible": false
     }
   ],
-  "partners": []
+  "partners": [
+    {
+      "id": "zooquariumdesign",
+      "name": "Zooquariumdesign",
+      "field": {
+        "de": "Zoo- und Aquarienplanung",
+        "en": "Zoo and aquarium design",
+        "tr": "Hayvanat bahçesi ve akvaryum tasarımı"
+      },
+      "url": "https://zqd-gmbh.com",
+      "logo": {
+        "src": "/media/partners/zooquariumdesign.svg",
+        "width": 1408,
+        "height": 114
+      }
+    },
+    {
+      "id": "vdz-logo-name-cmyk",
+      "name": "Verband der Zoologischen Gärten",
+      "field": {
+        "de": "Verband",
+        "en": "Association",
+        "tr": "Birlik"
+      },
+      "url": "",
+      "logo": {
+        "src": "/media/partners/vdz-logo-name-cmyk.png",
+        "width": 485,
+        "height": 700
+      }
+    },
+    {
+      "id": "logo-pinck",
+      "name": "Pinck Ingenieur Consulting",
+      "field": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "url": "https://www.pinck.de/",
+      "logo": {
+        "src": "/media/partners/logo-pinck.png",
+        "width": 700,
+        "height": 256
+      }
+    },
+    {
+      "id": "logo-wetzel-von-seht",
+      "name": "Wetzel & von Seht",
+      "field": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "url": "https://www.wvs.eu/",
+      "logo": {
+        "src": "/media/partners/logo-wetzel-von-seht.png",
+        "width": 700,
+        "height": 97
+      }
+    },
+    {
+      "id": "logo-isc-arc",
+      "name": "isc.arc",
+      "field": {
+        "de": "Architektur",
+        "en": "Architecture",
+        "tr": "Mimarlık"
+      },
+      "url": "https://ics-arc.com/en/",
+      "logo": {
+        "src": "/media/partners/logo-isc-arc.png",
+        "width": 699,
+        "height": 700
+      }
+    },
+    {
+      "id": "logo-team-leisure",
+      "name": "Team Leisure",
+      "field": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "url": "https://www.team-leisure.com/",
+      "logo": {
+        "src": "/media/partners/logo-team-leisure.png",
+        "width": 700,
+        "height": 279
+      }
+    },
+    {
+      "id": "global-supplies",
+      "name": "Global Supplies",
+      "field": {
+        "de": "",
+        "en": "",
+        "tr": ""
+      },
+      "url": "",
+      "logo": {
+        "src": "/media/partners/global-supplies.png",
+        "width": 441,
+        "height": 197
+      }
+    }
+  ]
 }
