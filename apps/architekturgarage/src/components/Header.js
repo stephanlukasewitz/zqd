@@ -94,9 +94,7 @@ export default function Header({ nav }) {
       {/* liegt unter der Seite */}
       <header className={styles.header}>
         <Link href={localize("/", lang)} className={styles.logo} aria-label={ui.homeLink}>
-          <span data-intro-mark={path === "/" ? "" : undefined}>
-            <Wordmark title="" aria-hidden="true" />
-          </span>
+          <Wordmark title="" aria-hidden="true" />
         </Link>
         <nav aria-label={ui.menu} className={styles.nav}>
           <ul className={styles.links}>{links}</ul>

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Bottom Bar: liegt fest unter der Seite und wird am Seitenende freigegeben.
-// p = freigegebener Anteil (0 … 1) – nur für einen leichten Versatz des Inhalts.
+// Blendet ihn aus, solange er vollständig verdeckt ist.
 export default function FooterMotion() {
   useEffect(() => {
     const footer = document.getElementById("site-footer");
@@ -16,7 +16,6 @@ export default function FooterMotion() {
       const p = Math.min(1, Math.max(0, (vh - sheet.getBoundingClientRect().bottom) / vh));
       footer.toggleAttribute("data-off", p <= 0);
       document.documentElement.toggleAttribute("data-foot", p > 0);
-      footer.style.setProperty("--fp", p.toFixed(4));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

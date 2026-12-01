@@ -1,0 +1,144 @@
+/* Szene: Bühne bleibt stehen, während man scrollt */
+.scene {
+  position: relative;
+  height: 185vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+}
+
+.logo {
+  --box: 1;
+  --letters: 0;
+  position: absolute;
+  z-index: 2;
+  left: var(--margin);
+  top: clamp(40px, 9vh, 110px);
+  width: min(calc(100% - 2 * var(--margin)), 1040px);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink);
+}
+
+.box {
+  opacity: var(--box);
+}
+
+.letters {
+  fill: var(--ink);
+  opacity: var(--letters);
+}
+
+.claim {
+  position: absolute;
+  left: var(--margin);
+  width: 42%;
+  bottom: calc(82px + clamp(24px, 4vh, 56px));
+  font-size: var(--fs-l);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.claim > span {
+  display: block;
+}
+
+.teaser {
+  position: absolute;
+  right: var(--margin);
+  width: 52%;
+  bottom: calc(82px + clamp(24px, 4vh, 56px));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .claim {
+    width: auto;
+    right: var(--margin);
+    bottom: auto;
+    top: calc(clamp(40px, 9vh, 110px) + 26vw);
+  }
+
+  .teaser {
+    left: var(--margin);
+    width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teaser > :nth-child(3) {
+    display: none;
+  }
+}
+
+.grey {
+  color: var(--soft);
+}
+
+.black {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0d0d0d;
+  color: #fff;
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.rest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(24px, 4vh, 48px);
+  opacity: 0;
+}
+
+.marquee {
+  overflow: hidden;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.marquee > div {
+  display: inline-flex;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ohne Bewegung: statischer Einstieg */
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+    min-height: calc(100vh - 82px);
+  }
+
+  .black {
+    display: none;
+  }
+}

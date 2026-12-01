@@ -9,9 +9,9 @@ import { getLang } from "@/i18n/server";
 import { isLive, site } from "@/content/site";
 import "../globals.css";
 
-// Einstiegsanimation nur auf der Startseite, nur beim ersten Besuch und nicht bei
-// „Bewegung reduzieren“. Läuft vor dem ersten Zeichnen, daher als Inline-Skript im <head>.
-const INTRO_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-enter","");setTimeout(function(){document.documentElement.removeAttribute("data-enter")},2600)}}catch(e){}try{var p=location.pathname.replace(/\\/$/,"");if((p===""||p==="/en")&&!localStorage.getItem("ag:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.setAttribute("data-intro","");localStorage.setItem("ag:intro","1");setTimeout(function(){h.removeAttribute("data-intro")},3200)}}catch(e){}`;
+// Überschriften steigen beim Laden ein (nicht bei „Bewegung reduzieren“).
+// Läuft vor dem ersten Zeichnen, daher als Inline-Skript im <head>.
+const INTRO_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-enter","");setTimeout(function(){document.documentElement.removeAttribute("data-enter")},2600)}}catch(e){}`;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

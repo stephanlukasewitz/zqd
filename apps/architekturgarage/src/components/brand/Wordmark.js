@@ -31,7 +31,6 @@ export default function Wordmark({ className = "", title = "Architekturgarage", 
           </g>
         </g>
       </g>
-      <rect className={styles.square} x="1171" y="0" width="715" height="177" aria-hidden="true" />
     </svg>
   );
 }

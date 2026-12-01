@@ -18,6 +18,11 @@
   width: 244px;
 }
 
+/* Startseite: die große Wortmarke im Einstieg übernimmt */
+:global(html[data-scene]) .logo {
+  visibility: hidden;
+}
+
 .logo svg,
 .mark svg {
   display: block;
@@ -76,9 +81,11 @@
   transform: none;
 }
 
-/* am Seitenende übernimmt die Bottom Bar */
-:global(html[data-foot]) .bar {
+/* am Seitenende übernimmt die Bottom Bar, beim Seitenwechsel gehört die Leiste zur Seite */
+:global(html[data-foot]) .bar,
+:global(html[data-pt]) .bar {
   transform: translateY(-100%);
+  transition: none;
 }
 
 .bar .link {

@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PageTransition from "@/components/PageTransition";
 import HomeGrid from "@/components/home/HomeGrid";
-import DropMotion from "@/components/home/DropMotion";
+import HeroScene from "@/components/home/HeroScene";
+import ProjectCard from "@/components/projects/ProjectCard";
 import { getProject, getProjects } from "@/content/projects";
 import { localize } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
@@ -13,19 +14,6 @@ export async function generateMetadata() {
   return pageMeta(await getLang(), "/");
 }
 
-// Zeilen einer Überschrift, die beim Einstieg nacheinander aufsteigen
-function Lines({ lines, className, as: Tag = "h2", id }) {
-  return (
-    <Tag className={className} id={id}>
-      {lines.map((l, i) => (
-        <span key={i} data-rise="" className={l.className}>
-          <span style={{ "--l": i }}>{l.text}</span>
-        </span>
-      ))}
-    </Tag>
-  );
-}
-
 export default async function Home() {
   const lang = await getLang();
   const d = await getDict();
@@ -33,39 +21,37 @@ export default async function Home() {
   const projects = getProjects(lang);
   const wide = getProject("amazonia-tropical-islands", lang).images[6];
   const [c1, c2] = h.claim.split(/(?<=\.)\s+/);
+  const teaser = projects.filter((p) => p.images[0].kind !== "plan").slice(0, 3);
 
   return (
     <PageTransition>
-      {/* H01 – ein Satz, dann die Arbeit */}
-      <section className={`wrap ${styles.hero}`}>
-        <Lines
-          as="h1"
-          className={styles.claim}
-          lines={[{ text: c1 }, { text: c2 }, { text: h.message, className: styles.grey }]}
-        />
-      </section>
+      {/* H01 – Wortmarke, Claim, erste Projekte; der Kasten aus „GARAGE“ wird zur Projekt-Sektion */}
+      <HeroScene
+        lines={[c1, c2, h.message]}
+        latest={h.latest}
+        teaser={teaser.map((p, i) => (
+          <ProjectCard
+            key={p.slug}
+            project={p}
+            index={i}
+            ratio={[4 / 5, 1, 3 / 2][i]}
+            href={localize(`/projekte/${p.slug}`, lang)}
+            sizes="(max-width: 900px) 50vw, 18vw"
+            priority
+          />
+        ))}
+      />
 
-      {/* Projekte: schwarze Fläche – das Kästchen aus „GARAGE“ zieht sich auf (PaperDrops) */}
-      <section id="drop" className={styles.drop} aria-labelledby="work">
-        <div className={styles.marquee} aria-hidden="true">
-          <div>
-            {Array.from({ length: 8 }, (_, i) => (
-              <span key={i}>{h.latest} ·&nbsp;</span>
-            ))}
-          </div>
+      <section className={styles.work} aria-labelledby="work">
+        <div className={styles.workHead}>
+          <h2 id="work" className="label">
+            {h.latest}
+          </h2>
+          <Link href={localize("/projekte", lang)} className={`tlink ${styles.small}`}>
+            {d.ui.allProjects} <span className="arrow">→</span>
+          </Link>
         </div>
-        <div className={styles.dropInner}>
-          <div className={styles.workHead}>
-            <h2 id="work" className="visually-hidden">
-              {h.latest}
-            </h2>
-            <Link href={localize("/projekte", lang)} className={`tlink ${styles.small}`}>
-              {d.ui.allProjects} <span className="arrow">→</span>
-            </Link>
-          </div>
-          <HomeGrid projects={projects} lang={lang} />
-        </div>
-        <DropMotion target="drop" />
+        <HomeGrid projects={projects} lang={lang} />
       </section>
 
       {/* H02 – Haltung in einem Satz */}
