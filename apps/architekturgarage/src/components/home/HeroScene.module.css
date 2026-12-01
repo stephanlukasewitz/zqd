@@ -3,11 +3,12 @@
   margin-bottom: clamp(140px, 15vw, 240px);
 }
 
-/* schwarze Fläche hinter allem, per clip-path auf die Größe des Kastens geschnitten */
+/* der wachsende Kasten: fest am Bildschirm, per clip-path auf seine Größe geschnitten */
 .black {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 3;
+  pointer-events: none;
   background: #0d0d0d;
   opacity: 0;
   clip-path: inset(0 0 100% 0);
@@ -86,14 +87,18 @@
   position: relative;
   z-index: 1;
   color: #fff;
-  /* schwarzer Vorlauf, bevor die Projekte hereinscrollen */
-  padding: 70vh var(--margin) clamp(64px, 7vw, 110px);
-  clip-path: inset(0 0 100% 0);
+  /* schwarzer Vorlauf: die Projekte kommen erst herein, wenn der Kasten voll aufgezogen ist */
+  padding: calc(160vh - 82px) var(--margin) clamp(64px, 7vw, 110px);
+}
+
+.work[data-full] {
+  background: #0d0d0d;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .work {
     padding-top: clamp(24px, 3vw, 44px);
+    background: #0d0d0d;
   }
 }
 

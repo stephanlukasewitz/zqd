@@ -40,38 +40,33 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       const W = wrap.current;
       const L = logo.current;
       const S = work.current;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scrollY = window.scrollY;
+      const wrapTop = W.getBoundingClientRect().top + scrollY;
       const lw = L.offsetWidth;
       const lh = (lw * 177) / 1886;
-      const from = { x: L.offsetLeft + lw * BOX_X, y: L.offsetTop, w: lw * BOX_W, h: lh };
-      const to = { x: 0, y: S.offsetTop, w: W.clientWidth, h: S.offsetHeight };
-      // langsam: fertig, wenn der schwarze Vorlauf durchgescrollt ist und die Projekte oben ankommen
-      const wrapTop = W.getBoundingClientRect().top + window.scrollY;
-      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + window.innerHeight * 0.6);
-      const target = reduce ? 1 : clamp(window.scrollY / dist);
+      // Kasten im Logo, in Bildschirmkoordinaten bei Scroll 0
+      const from = { x: L.offsetLeft + lw * BOX_X, y: wrapTop + L.offsetTop, w: lw * BOX_W, h: lh };
+      // voll aufgezogen, kurz bevor die Projekte unten hereinkommen
+      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + vh * 0.6);
+      const target = reduce ? 1 : clamp(scrollY / dist);
       cur = cur === null ? target : cur + (target - cur) * 0.14;
       if (Math.abs(target - cur) < 0.0005) cur = target;
       else raf = requestAnimationFrame(update);
       const p = cur;
       const e = ease(p);
 
-      // Oberkante am Bildschirm ausgerichtet: sie rückt beim Wachsen nur allmählich nach oben
-      // und erreicht den oberen Rand erst, wenn der Kasten volle Breite hat
-      const scrollY = window.scrollY;
-      const startView = wrapTop + from.y; // Lage des Kastens im Logo bei Scroll 0
-      const view = p >= 1 ? to.y + wrapTop - scrollY : lerp(startView, 0, e);
-      const y = Math.min(view + scrollY - wrapTop, to.y + to.h - from.h);
-      const bottom = lerp(from.y + from.h, to.y + to.h, e);
-      const r = {
-        x: lerp(from.x, to.x, e),
-        y,
-        w: lerp(from.w, to.w, e),
-        h: Math.max(from.h, bottom - y),
-      };
-      const right = W.clientWidth - r.x - r.w;
-      black.current.style.clipPath = `inset(${r.y}px ${right}px ${W.offsetHeight - r.y - r.h}px ${r.x}px)`;
-      // Projekte nur innerhalb des schwarzen Kastens sichtbar (gleiche Kante, eigene Koordinaten)
-      const top = Math.max(0, r.y - to.y);
-      S.style.clipPath = `inset(${top}px ${right}px ${Math.max(0, to.y + to.h - r.y - r.h)}px ${r.x}px)`;
+      // Kasten fest am Bildschirm – hängt nur vom (geglätteten) Fortschritt ab, nicht vom Scrollen
+      const x = lerp(from.x, 0, e);
+      const y = lerp(from.y, 0, e);
+      const w = lerp(from.w, vw, e);
+      const h = lerp(from.h, vh, e);
+      const full = p >= 0.999;
+      black.current.style.clipPath = `inset(${y}px ${vw - x - w}px ${vh - y - h}px ${x}px)`;
+      black.current.style.visibility = full ? "hidden" : "visible";
+      // voll aufgezogen: die schwarze Sektion übernimmt
+      S.toggleAttribute("data-full", full);
 
       // Übergabe: Kasten mit weißem „GARAGE“ → schwarze Fläche + schwarzes „GARAGE“
       const f = reduce ? 1 : clamp(p / 0.02);
