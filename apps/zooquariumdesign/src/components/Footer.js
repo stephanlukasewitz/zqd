@@ -49,10 +49,7 @@ export default async function Footer() {
         <p className={styles.copy}>
           <Logo variant="mark" className={styles.mark} />
           <span>
-            © <Year /> Zooquariumdesign · {t.brand} ·{" "}
-            <a href="https://www.architekturgarage.com/" target="_blank" rel="noopener">
-              Architekturgarage
-            </a>
+            © <Year /> Zooquariumdesign · {t.brand}
           </span>
         </p>
         <ul>
