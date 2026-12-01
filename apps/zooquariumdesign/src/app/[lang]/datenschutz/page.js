@@ -100,10 +100,20 @@ export default async function Datenschutz() {
 
       <h2>Cookies und lokale Speicherung</h2>
       <p>
-        Diese Website setzt keine Cookies und verwendet keine Analyse- oder Trackingdienste. Damit
-        Filter und Scrollposition auf der Projektseite beim Zurückgehen erhalten bleiben, wird diese
-        Einstellung für die Dauer Ihres Besuchs im Sitzungsspeicher Ihres Browsers abgelegt; sie
-        wird beim Schließen des Tabs gelöscht und nicht an uns übertragen.
+        Diese Website verwendet keine Analyse- oder Trackingdienste. Wenn Sie über das Sprachmenü
+        selbst eine Sprache auswählen, speichern wir diese Auswahl in einem Cookie („lang“), damit
+        Ihnen die Startseite beim nächsten Besuch in derselben Sprache angezeigt wird. Das Cookie
+        enthält nur das Sprachkürzel (z. B. „en“), wird nach einem Jahr automatisch gelöscht und
+        nicht zu anderen Zwecken ausgewertet. Es ist technisch erforderlich, um Ihre ausdrückliche
+        Auswahl umzusetzen (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. f DSGVO). Sie können es
+        jederzeit in Ihrem Browser löschen. Ohne gespeicherte Auswahl richtet sich die Sprache der
+        Startseite nach der Spracheinstellung Ihres Browsers.
+      </p>
+      <p>
+        Damit Filter und Scrollposition auf der Projektseite beim Zurückgehen erhalten bleiben und
+        die Einstiegsanimation der Startseite nur einmal erscheint, werden diese Einstellungen für
+        die Dauer Ihres Besuchs im Sitzungsspeicher Ihres Browsers abgelegt; sie werden beim
+        Schließen des Tabs gelöscht und nicht an uns übertragen.
       </p>
 
       <h2>Schriftarten</h2>
