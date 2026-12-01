@@ -182,11 +182,10 @@ function LangMenu({ lang, label, publicPath, onOpen }) {
         aria-label={`${label}: ${langNames[lang]}`}
         onClick={() => setOpen((o) => !o)}
       >
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.25" />
-          <path d="M2.75 12h18.5M12 2.75c2.6 2.6 3.9 5.7 3.9 9.25s-1.3 6.65-3.9 9.25M12 2.75C9.4 5.35 8.1 8.45 8.1 12s1.3 6.65 3.9 9.25" />
+        {/* Übersetzen-Symbol (文A) */}
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="M2.5 6h10M7.5 3.5V6M10.6 6c-.6 3.9-3 7-7 9.2M5.6 8.4c1.2 2 2.7 3.6 4.4 4.8M11.5 20.5 15.5 10l4 10.5M12.9 17h5.2" />
         </svg>
-        <span>{lang.toUpperCase()}</span>
       </button>
       <ul id="sprachen" className={styles.langList} inert={!open}>
         {locales.map((l) => (
