@@ -11,6 +11,17 @@
   background: #fff;
 }
 
+/* Inhalt rückt beim Freigeben leicht nach (Parallaxe) */
+.footer > * {
+  transform: translateY(calc((1 - var(--fp)) * -12vh));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer > * {
+    transform: none;
+  }
+}
+
 .footer[data-off] {
   visibility: hidden;
 }
@@ -73,11 +84,6 @@ a.link:hover {
   font-size: 15px;
 }
 
-.footer [data-fade] {
-  opacity: clamp(0, calc(var(--fp) * 2.2 - 1.1), 1);
-  transform: translateY(calc((1 - var(--fp)) * 40px));
-}
-
 .bottom {
   display: flex;
   flex-direction: column;
@@ -87,8 +93,6 @@ a.link:hover {
 .mark {
   display: block;
   width: 100%;
-  transform-origin: 0 0;
-  will-change: transform;
 }
 
 .legal {
@@ -144,9 +148,3 @@ a.link:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .footer [data-fade] {
-    opacity: 1;
-    transform: none;
-  }
-}

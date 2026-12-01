@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageTransition from "@/components/PageTransition";
 import HomeGrid from "@/components/home/HomeGrid";
+import DropMotion from "@/components/home/DropMotion";
 import { getProject, getProjects } from "@/content/projects";
 import { localize } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
@@ -44,16 +45,27 @@ export default async function Home() {
         />
       </section>
 
-      <section className={`wrap ${styles.work}`} aria-labelledby="work">
-        <div className={styles.workHead}>
-          <h2 id="work" className="label">
-            {h.latest}
-          </h2>
-          <Link href={localize("/projekte", lang)} className={`tlink ${styles.small}`}>
-            {d.ui.allProjects}
-          </Link>
+      {/* Projekte: schwarze Fläche – das Kästchen aus „GARAGE“ zieht sich auf (PaperDrops) */}
+      <section id="drop" className={styles.drop} aria-labelledby="work">
+        <div className={styles.marquee} aria-hidden="true">
+          <div>
+            {Array.from({ length: 8 }, (_, i) => (
+              <span key={i}>{h.latest} ·&nbsp;</span>
+            ))}
+          </div>
         </div>
-        <HomeGrid projects={projects} lang={lang} />
+        <div className={styles.dropInner}>
+          <div className={styles.workHead}>
+            <h2 id="work" className="visually-hidden">
+              {h.latest}
+            </h2>
+            <Link href={localize("/projekte", lang)} className={`tlink ${styles.small}`}>
+              {d.ui.allProjects} <span className="arrow">→</span>
+            </Link>
+          </div>
+          <HomeGrid projects={projects} lang={lang} />
+        </div>
+        <DropMotion target="drop" />
       </section>
 
       {/* H02 – Haltung in einem Satz */}

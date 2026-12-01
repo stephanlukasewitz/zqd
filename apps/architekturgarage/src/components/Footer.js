@@ -37,7 +37,7 @@ export default async function Footer() {
         </nav>
       </div>
 
-      <div className={styles.mid} data-fade="">
+      <div className={styles.mid}>
         <a href={`mailto:${site.email}`} className={styles.mail}>
           {site.email}
         </a>
@@ -50,10 +50,10 @@ export default async function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <Link href={L("/")} className={styles.mark} id="footer-mark" aria-label={d.ui.homeLink}>
+        <Link href={L("/")} className={styles.mark} aria-label={d.ui.homeLink}>
           <Wordmark title="" aria-hidden="true" />
         </Link>
-        <div className={styles.legal} data-fade="">
+        <div className={styles.legal}>
           <p>
             {pick(site.brandNote, lang)} · ©{" "}
             <Suspense fallback="2026">
