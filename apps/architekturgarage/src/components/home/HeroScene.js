@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { BOX, BOX_T, WORD, WORD_T } from "@/components/brand/paths";
 import styles from "./HeroScene.module.css";
 
-// Einstieg nach dem Prinzip von PaperDrops: Der schwarze Kasten hinter „GARAGE“ löst sich
-// beim Scrollen aus dem Logo und wächst zum Fenster auf die Projekt-Sektion, bis er sie ganz
-// ausfüllt. „GARAGE“ bleibt als schwarze Schrift stehen.
+// Einstieg nach dem Prinzip von PaperDrops: Die Wortmarke ist nachgebaut – „ARCHITEKTUR“
+// schwarz, „GARAGE“ weiß, dahinter der schwarze Kasten. Beim Scrollen löst sich der Kasten und
+// wächst zum Fenster auf die Projekt-Sektion; das weiße „GARAGE“ verschwindet auf dem Weiß.
 const BOX_X = 1171 / 1886;
 const BOX_W = 715 / 1886;
 
@@ -77,11 +77,6 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       const bt = Math.max(0, S.offsetTop + S.offsetHeight - r.y - r.h);
       S.style.clipPath = `inset(${t}px ${right}px ${bt}px ${r.x}px)`;
 
-      // Übergabe: Kasten mit weißem „GARAGE“ → schwarzes Fenster + schwarzes „GARAGE“
-      const f = reduce ? 1 : clamp(p / 0.02);
-      black.current.style.opacity = f;
-      L.style.setProperty("--box", 1 - f);
-      L.style.setProperty("--letters", f);
       claim.current.style.opacity = 1 - clamp((p - 0.1) / 0.4);
       tease.current.style.opacity = 1 - clamp((p - 0.05) / 0.35);
     };
@@ -97,6 +92,7 @@ export default function HeroScene({ lines, latest, teaser, children }) {
         });
     };
     update();
+    wrap.current.setAttribute("data-ready", "");
     window.addEventListener("ag:scroll", update);
     window.addEventListener("scroll", onNative, { passive: true });
     window.addEventListener("resize", update);
@@ -123,7 +119,8 @@ export default function HeroScene({ lines, latest, teaser, children }) {
           <svg viewBox="0 0 1886 177" role="img" aria-label="Architekturgarage">
             <defs>
               <mask id="ag-garage" maskUnits="userSpaceOnUse" x="1171" y="0" width="715" height="177">
-                <rect x="1171" y="0" width="715" height="177" fill="#fff" />
+                {/* leicht eingerückt, damit an den Kanten des Kastens kein Saum entsteht */}
+                <rect x="1180" y="8" width="697" height="161" fill="#fff" />
                 <g transform="translate(1171 0) scale(0.25)">
                   <g transform={BOX_T} fill="#000">
                     {BOX.map((d, i) => (
@@ -140,14 +137,10 @@ export default function HeroScene({ lines, latest, teaser, children }) {
                 ))}
               </g>
             </g>
+            {/* fester Kasten, bis die Animation übernimmt (und ohne JavaScript) */}
+            <rect x="1171" y="0" width="715" height="177" className={styles.boxStatic} />
+            {/* „GARAGE“ weiß – sichtbar, solange der schwarze Kasten dahinter liegt */}
             <rect x="1171" y="0" width="715" height="177" mask="url(#ag-garage)" className={styles.letters} />
-            <g transform="translate(1171 0) scale(0.25)" className={styles.box}>
-              <g transform={BOX_T}>
-                {BOX.map((d, i) => (
-                  <path key={i} d={d} />
-                ))}
-              </g>
-            </g>
           </svg>
         </div>
 

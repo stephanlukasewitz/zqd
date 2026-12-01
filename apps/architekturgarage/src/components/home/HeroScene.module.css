@@ -10,7 +10,6 @@
   z-index: 1;
   pointer-events: none;
   background: #0d0d0d;
-  opacity: 0;
   clip-path: inset(0 0 100% 0);
   will-change: clip-path;
 }
@@ -25,8 +24,6 @@
 }
 
 .logo {
-  --box: 1;
-  --letters: 0;
   position: relative;
   z-index: 2;
   width: min(100%, 1040px);
@@ -41,13 +38,16 @@
   fill: var(--ink);
 }
 
-.box {
-  opacity: var(--box);
+.letters {
+  fill: #fff;
 }
 
-.letters {
-  fill: var(--ink);
-  opacity: var(--letters);
+.boxStatic {
+  fill: #0d0d0d;
+}
+
+.wrap[data-ready] .boxStatic {
+  display: none;
 }
 
 .bottom {
