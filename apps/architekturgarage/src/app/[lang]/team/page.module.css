@@ -27,7 +27,7 @@
   font-size: 15px;
 }
 
-/* Partner: links die Überschrift (bleibt stehen), rechts eine Liste mit Haarlinien */
+/* Partner: links die Überschrift, rechts eine Liste mit Haarlinien */
 .partners {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -37,8 +37,6 @@
 }
 
 .pHead {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
   padding-right: clamp(24px, 4vw, 80px);
 }
 
@@ -153,7 +151,6 @@
   }
 
   .pHead {
-    position: static;
     padding-right: 0;
   }
 
