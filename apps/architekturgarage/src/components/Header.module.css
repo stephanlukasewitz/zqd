@@ -24,6 +24,11 @@
   transform: none;
 }
 
+/* unsichtbare Wechsel ohne Animation */
+.header[data-instant] {
+  transition: none;
+}
+
 /* am Seitenende übernimmt die Bottom Bar */
 :global(html[data-foot]) .header[data-state="shown"] {
   transform: translateY(-100%);

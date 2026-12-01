@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { fmt, localize, parsePath } from "@/i18n/config";
+import { useMemo, useState } from "react";
+import { fmt, localize } from "@/i18n/config";
 import ProjectCard from "./ProjectCard";
-import ProjectDialog from "./ProjectDialog";
 import Columns, { distribute } from "./Columns";
 import styles from "./ProjectsBrowser.module.css";
 
@@ -15,17 +14,13 @@ const norm = (s) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
-// P02–P04 und D01–D06: Suche, kombinierbare Filter, Galerie und Detailansicht mit eigener URL.
-// Die Detailansicht liegt über der Galerie – Filter, Scrollposition und Fokus bleiben erhalten.
-export default function ProjectsBrowser({ projects, options, t, ui, lang, initialSlug = null, baseTitle }) {
+// P02–P04: Suche, kombinierbare Filter und Galerie; jede Kachel führt zur Projektseite.
+export default function ProjectsBrowser({ projects, options, t, lang }) {
   const [q, setQ] = useState("");
   const [type, setType] = useState("");
   const [service, setService] = useState("");
   const [region, setRegion] = useState("");
   const [limit, setLimit] = useState(PAGE);
-  const [open, setOpen] = useState(initialSlug ? { slug: initialSlug, origin: null, direct: true } : null);
-  const pushed = useRef(false);
-
   const list = useMemo(() => {
     const words = norm(q).split(/\s+/).filter(Boolean);
     return projects.filter((p) => {
@@ -44,48 +39,6 @@ export default function ProjectsBrowser({ projects, options, t, ui, lang, initia
     [shown],
   );
   const filtered = q || type || service || region;
-  const current = open && projects.find((p) => p.slug === open.slug);
-
-  const listUrl = localize("/projekte", lang);
-
-  const openProject = useCallback(
-    (slug, el) => {
-      const media = el?.querySelector("[data-cover]");
-      setOpen({ slug, origin: media ? media.getBoundingClientRect() : null, el: media });
-      window.history.pushState({ ag: slug }, "", localize(`/projekte/${slug}`, lang));
-      pushed.current = true;
-    },
-    [lang],
-  );
-
-  const closeProject = useCallback(() => {
-    if (pushed.current) {
-      pushed.current = false;
-      window.history.back();
-    } else {
-      window.history.replaceState(window.history.state, "", listUrl);
-      setOpen((o) => (o ? { ...o, closing: true } : null));
-    }
-  }, [listUrl]);
-
-  // Zurück/Vor im Browser
-  useEffect(() => {
-    const onPop = () => {
-      const { path } = parsePath(window.location.pathname);
-      const m = path.match(/^\/projekte\/([^/]+)$/);
-      const slug = m && projects.some((p) => p.slug === m[1]) ? m[1] : null;
-      pushed.current = false;
-      setOpen((o) => (slug ? (o?.slug === slug ? o : { slug, origin: null }) : o ? { ...o, closing: true } : null));
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, [projects]);
-
-  // Seitentitel
-  useEffect(() => {
-    document.title = current ? `${current.title} – Architekturgarage` : baseTitle;
-  }, [current, baseTitle]);
-
   const reset = () => {
     setQ("");
     setType("");
@@ -170,7 +123,6 @@ export default function ProjectsBrowser({ projects, options, t, ui, lang, initia
               href={localize(`/projekte/${p.slug}`, lang)}
               sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
               priority={i < 3}
-              onOpen={openProject}
             />
           )}
         />
@@ -186,21 +138,6 @@ export default function ProjectsBrowser({ projects, options, t, ui, lang, initia
         </div>
       ) : null}
 
-      {current ? (
-        <ProjectDialog
-          key={current.slug}
-          project={current}
-          origin={open.origin}
-          originEl={open.el}
-          closing={open.closing}
-          direct={open.direct}
-          t={t}
-          ui={ui}
-          lang={lang}
-          onRequestClose={closeProject}
-          onClosed={() => setOpen((o) => (o?.closing ? null : o))}
-        />
-      ) : null}
     </>
   );
 }

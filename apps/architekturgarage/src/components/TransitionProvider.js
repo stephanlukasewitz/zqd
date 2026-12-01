@@ -3,13 +3,12 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-// Seitenwechsel als schwarzer Vorhang (das Kästchen aus dem Logo, bildschirmgroß):
-// Er fährt von unten herein, darin steigt der Name der Zielseite auf; darunter wird die
-// Seite gewechselt. Ist sie fertig (inkl. sichtbarer Bilder), fährt der Vorhang nach oben weg.
-// Animiert wird nur dieses eine Element – deshalb flüssig.
-const IN = 650;
-const OUT = 750;
-const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
+// Seitenwechsel, ruhig: Die alte Seite blendet kurz aus und rückt ein Stück nach oben,
+// die neue blendet weich ein und gleitet von unten in Position; die Überschrift steigt
+// zeilenweise auf. Die Leiste bleibt unverändert stehen.
+const OUT = 300;
+const IN = 700;
+const EXPO = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 export default function TransitionProvider({ children }) {
   const router = useRouter();
@@ -36,58 +35,39 @@ export default function TransitionProvider({ children }) {
       ]);
     };
 
-    const run = async (href, label) => {
+    const run = async (href) => {
       busy.current = true;
-      const curtain = document.createElement("div");
-      curtain.className = "curtain";
-      curtain.setAttribute("aria-hidden", "true");
-      const text = document.createElement("span");
-      text.textContent = label;
-      curtain.appendChild(text);
-      document.body.appendChild(curtain);
-      h.setAttribute("data-pt", "");
-
-      // 1. Vorhang herein, Name steigt auf
+      const page = document.querySelector(".sheet");
       router.prefetch(href);
-      const cover = curtain.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], {
-        duration: IN,
-        easing: EASE,
-        fill: "forwards",
-      });
-      text.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], {
-        duration: IN + 150,
-        delay: 150,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "both",
-      });
-      await cover.finished;
-      // erst jetzt – alte Seite ist verdeckt – wird gewechselt
+
+      // 1. alte Seite aus
+      await page
+        .animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px)" }], {
+          duration: OUT,
+          easing: "cubic-bezier(0.4, 0, 1, 1)",
+          fill: "forwards",
+        })
+        .finished.catch(() => {});
+
+      // 2. wechseln, nach oben, sichtbare Bilder abwarten
       await new Promise((resolve) => {
         ready.current = resolve;
         router.push(href, { scroll: false });
         setTimeout(resolve, 4000);
       });
-
-      // 2. neue Seite oben, Bilder bereit
       if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
-      await imagesReady(800);
+      await imagesReady(600);
       h.setAttribute("data-enter", "");
 
-      // 3. Vorhang nach oben weg
-      const away = curtain.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
-        duration: OUT,
-        easing: EASE,
-        fill: "forwards",
-      });
-      text.animate([{ transform: "translateY(0)" }, { transform: "translateY(-60%)", opacity: 0 }], {
-        duration: OUT * 0.7,
-        easing: EASE,
-        fill: "forwards",
-      });
-      await away.finished.catch(() => {});
-      curtain.remove();
-      h.removeAttribute("data-pt");
+      // 3. neue Seite ein
+      page.getAnimations().forEach((a) => a.cancel());
+      await page
+        .animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], {
+          duration: IN,
+          easing: EXPO,
+        })
+        .finished.catch(() => {});
       busy.current = false;
       setTimeout(() => h.removeAttribute("data-enter"), 2000);
     };
@@ -106,11 +86,7 @@ export default function TransitionProvider({ children }) {
         router.push(href);
         return;
       }
-      const label =
-        a.querySelector("[data-title]")?.textContent ||
-        a.textContent.replace(/[→↗]/g, "").trim() ||
-        "Architekturgarage";
-      run(href, label);
+      run(href);
     };
 
     document.addEventListener("click", onClick, true);

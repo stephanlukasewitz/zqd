@@ -4,8 +4,8 @@ import ProjectsBrowser from "./ProjectsBrowser";
 import PageTransition from "@/components/PageTransition";
 import styles from "./ProjectsView.module.css";
 
-// Projektseite (P01–P04); mit slug ist die Detailansicht direkt geöffnet.
-export default async function ProjectsView({ slug = null }) {
+// Projektübersicht (P01–P04).
+export default async function ProjectsView() {
   const lang = await getLang();
   const d = await getDict();
   const t = d.projects;
@@ -26,10 +26,7 @@ export default async function ProjectsView({ slug = null }) {
         projects={getProjects(lang)}
         options={filterOptions(lang)}
         t={t}
-        ui={d.ui}
         lang={lang}
-        initialSlug={slug}
-        baseTitle={`${d.meta.projects.title} – Architekturgarage`}
       />
     </div>
     </PageTransition>

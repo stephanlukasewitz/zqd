@@ -2,16 +2,39 @@
   "meta": {
     "title": "Architekturgarage – Architektur und Generalplanung",
     "description": "Architekturgarage, eine Marke der ZQD GmbH in Hamburg: Architektur und Generalplanung – vom kleinen Ausbau bis zum großen Bauvorhaben.",
-    "projects": { "title": "Projekte", "description": "Ausgewählte Projekte der Architekturgarage: Wohnen, Gewerbe, Umbau & Ausbau und Schwimmbäder." },
-    "team": { "title": "Team", "description": "Die Menschen hinter der Architekturgarage." },
-    "contact": { "title": "Kontakt", "description": "Sprechen wir über Ihr Vorhaben – Architekturgarage, Große Elbstraße 131, Hamburg." },
-    "imprint": { "title": "Impressum" },
-    "privacy": { "title": "Datenschutz", "heading": "Datenschutz­erklärung" }
+    "projects": {
+      "title": "Projekte",
+      "description": "Ausgewählte Projekte der Architekturgarage: Wohnen, Gewerbe, Umbau & Ausbau und Schwimmbäder."
+    },
+    "team": {
+      "title": "Team",
+      "description": "Die Menschen hinter der Architekturgarage."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "Sprechen wir über Ihr Vorhaben – Architekturgarage, Große Elbstraße 131, Hamburg."
+    },
+    "imprint": {
+      "title": "Impressum"
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "heading": "Datenschutz­erklärung"
+    }
   },
   "nav": [
-    { "href": "/projekte", "label": "Projekte" },
-    { "href": "/team", "label": "Team" },
-    { "href": "/kontakt", "label": "Kontakt" }
+    {
+      "href": "/projekte",
+      "label": "Projekte"
+    },
+    {
+      "href": "/team",
+      "label": "Team"
+    },
+    {
+      "href": "/kontakt",
+      "label": "Kontakt"
+    }
   ],
   "ui": {
     "skip": "Zum Inhalt springen",
@@ -46,7 +69,11 @@
         "Wir verbinden Funktionalität, Gestaltung und Verantwortung zu durchdachten Lösungen, die nicht nur heute überzeugen, sondern auch morgen Bestand haben.",
         "Dabei hinterfragen wir Gewohntes, entwickeln neue Perspektiven und schaffen Raum für individuelle Ideen."
       ],
-      "words": ["Klarheit.", "Verantwortung.", "Weitblick."]
+      "words": [
+        "Klarheit.",
+        "Verantwortung.",
+        "Weitblick."
+      ]
     },
     "scale": {
       "label": "Kernkompetenz",
@@ -56,7 +83,13 @@
         "Ob Wohnungsbau, Gewerbeimmobilien, öffentliche Gebäude, Schwimmbäder oder die Weiterentwicklung bestehender Bausubstanz: Jedes Projekt verlangt nach einer individuellen Lösung."
       ],
       "closing": "Unterschiedliche Aufgaben. Ein gemeinsamer Anspruch an Qualität.",
-      "fields": ["Wohnen", "Gewerbe", "Umbau & Ausbau", "Öffentliche Bauten", "Schwimmbäder"],
+      "fields": [
+        "Wohnen",
+        "Gewerbe",
+        "Umbau & Ausbau",
+        "Öffentliche Bauten",
+        "Schwimmbäder"
+      ],
       "link": "Architekturprojekte entdecken"
     },
     "steps": {
@@ -69,9 +102,24 @@
       "closing": "Durchdacht von Anfang an. Konsequent bis ins Detail.",
       "more": "Details",
       "items": [
-        { "title": "Beratung & Konzeption", "short": "Bedarf, Machbarkeit, Varianten, Bestandsaufnahme und erste Ideen.", "detail": "Wir klären mit Ihnen Ziele, Raumprogramm und Rahmenbedingungen, prüfen Grundstück oder Bestand und zeigen in Varianten, was möglich ist – als belastbare Grundlage für Ihre Entscheidung.", "phases": "Beratung · Konzept" },
-        { "title": "Entwurf & Planung", "short": "Grundlagen, Entwurf, Genehmigungs- und Ausführungsplanung.", "detail": "Aus dem Konzept entsteht ein abgestimmter Entwurf, der zur Genehmigung geführt und bis ins Detail ausgearbeitet wird – im Leistungsbild nach HOAI, soweit beauftragt.", "phases": "HOAI LPH 1–5" },
-        { "title": "Ausschreibung & Realisierung", "short": "Vergabe, Bauüberwachung und Objektbetreuung.", "detail": "Wir bereiten die Vergabe vor, wirken bei ihr mit, überwachen die Ausführung auf der Baustelle und begleiten das Gebäude über die Fertigstellung hinaus – soweit beauftragt.", "phases": "HOAI LPH 6–9" }
+        {
+          "title": "Beratung & Konzeption",
+          "short": "Bedarf, Machbarkeit, Varianten, Bestandsaufnahme und erste Ideen.",
+          "detail": "Wir klären mit Ihnen Ziele, Raumprogramm und Rahmenbedingungen, prüfen Grundstück oder Bestand und zeigen in Varianten, was möglich ist – als belastbare Grundlage für Ihre Entscheidung.",
+          "phases": "Beratung · Konzept"
+        },
+        {
+          "title": "Entwurf & Planung",
+          "short": "Grundlagen, Entwurf, Genehmigungs- und Ausführungsplanung.",
+          "detail": "Aus dem Konzept entsteht ein abgestimmter Entwurf, der zur Genehmigung geführt und bis ins Detail ausgearbeitet wird – im Leistungsbild nach HOAI, soweit beauftragt.",
+          "phases": "HOAI LPH 1–5"
+        },
+        {
+          "title": "Ausschreibung & Realisierung",
+          "short": "Vergabe, Bauüberwachung und Objektbetreuung.",
+          "detail": "Wir bereiten die Vergabe vor, wirken bei ihr mit, überwachen die Ausführung auf der Baustelle und begleiten das Gebäude über die Fertigstellung hinaus – soweit beauftragt.",
+          "phases": "HOAI LPH 6–9"
+        }
       ]
     },
     "general": {
@@ -82,7 +130,12 @@
         "Als Generalplaner koordinieren wir die beteiligten Fachdisziplinen und führen gestalterische, technische und funktionale Anforderungen zu einem abgestimmten Gesamtkonzept zusammen.",
         "So schaffen wir Klarheit in komplexen Planungsprozessen und behalten das Ganze im Blick."
       ],
-      "disciplines": ["Architektur", "Tragwerksplanung", "Technische Gebäudeausrüstung", "Freianlagenplanung"],
+      "disciplines": [
+        "Architektur",
+        "Tragwerksplanung",
+        "Technische Gebäudeausrüstung",
+        "Freianlagenplanung"
+      ],
       "center": "Generalplanung",
       "teamLink": "Die Menschen hinter unserer Planung kennenlernen"
     }
@@ -93,7 +146,11 @@
     "text": "Jedes Projekt erzählt seine eigene Geschichte – geprägt von individuellen Anforderungen, besonderen Herausforderungen und durchdachten Lösungen.",
     "search": "Projekt, Gebäude oder Ort suchen …",
     "searchLabel": "Projekte durchsuchen",
-    "filters": { "type": "Bauaufgabe", "service": "Leistung", "region": "Ort" },
+    "filters": {
+      "type": "Bauaufgabe",
+      "service": "Leistung",
+      "region": "Ort"
+    },
     "all": "Alle",
     "reset": "Zurücksetzen",
     "count": "{n} Projekte",
@@ -104,12 +161,33 @@
     "approach": "Unser Ansatz.",
     "facts": "Eckdaten",
     "place": "Ort",
-    "year": "Jahr"
+    "year": "Jahr",
+    "nextProject": "Nächstes Projekt",
+    "gallery": "Bilder und Pläne"
   },
   "values": {
-    "types": { "Wohnen": "Wohnen", "Gewerbe": "Gewerbe", "Umbau & Ausbau": "Umbau & Ausbau", "Öffentliche Bauten": "Öffentliche Bauten", "Schwimmbäder": "Schwimmbäder" },
-    "services": { "Beratung": "Beratung", "Konzeption": "Konzeption", "Architektur": "Architektur", "Generalplanung": "Generalplanung", "Projektleitung": "Projektleitung" },
-    "regions": { "Hamburg": "Hamburg", "Schleswig-Holstein": "Schleswig-Holstein", "Niedersachsen": "Niedersachsen", "Nordrhein-Westfalen": "Nordrhein-Westfalen", "Hessen": "Hessen", "Brandenburg": "Brandenburg" }
+    "types": {
+      "Wohnen": "Wohnen",
+      "Gewerbe": "Gewerbe",
+      "Umbau & Ausbau": "Umbau & Ausbau",
+      "Öffentliche Bauten": "Öffentliche Bauten",
+      "Schwimmbäder": "Schwimmbäder"
+    },
+    "services": {
+      "Beratung": "Beratung",
+      "Konzeption": "Konzeption",
+      "Architektur": "Architektur",
+      "Generalplanung": "Generalplanung",
+      "Projektleitung": "Projektleitung"
+    },
+    "regions": {
+      "Hamburg": "Hamburg",
+      "Schleswig-Holstein": "Schleswig-Holstein",
+      "Niedersachsen": "Niedersachsen",
+      "Nordrhein-Westfalen": "Nordrhein-Westfalen",
+      "Hessen": "Hessen",
+      "Brandenburg": "Brandenburg"
+    }
   },
   "team": {
     "title": "Erfahrung verbindet. Neue Perspektiven bewegen.",
@@ -142,7 +220,14 @@
     "phone": "Telefon",
     "location": "Ort des Vorhabens",
     "type": "Bauaufgabe",
-    "types": { "Wohnen": "Wohnen", "Gewerbe": "Gewerbe", "Umbau & Ausbau": "Umbau & Ausbau", "Öffentliche Bauten": "Öffentliche Bauten", "Schwimmbad": "Schwimmbad", "Sonstiges": "Sonstiges" },
+    "types": {
+      "Wohnen": "Wohnen",
+      "Gewerbe": "Gewerbe",
+      "Umbau & Ausbau": "Umbau & Ausbau",
+      "Öffentliche Bauten": "Öffentliche Bauten",
+      "Schwimmbad": "Schwimmbad",
+      "Sonstiges": "Sonstiges"
+    },
     "message": "Nachricht",
     "optional": "optional",
     "consentA": "Ich habe die",
@@ -169,6 +254,12 @@
     "legal": "Rechtliches",
     "rights": "ZQD GmbH"
   },
-  "legal": { "note": "" },
-  "notFound": { "title": "Diese Seite gibt es nicht.", "text": "Die Adresse ist falsch oder die Seite wurde verschoben.", "home": "Zur Startseite" }
+  "legal": {
+    "note": ""
+  },
+  "notFound": {
+    "title": "Diese Seite gibt es nicht.",
+    "text": "Die Adresse ist falsch oder die Seite wurde verschoben.",
+    "home": "Zur Startseite"
+  }
 }

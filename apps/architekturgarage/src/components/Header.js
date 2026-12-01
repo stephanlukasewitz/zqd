@@ -18,16 +18,31 @@ export default function Header({ nav }) {
   const [openedAt, setOpenedAt] = useState(path);
   // top: liegt unter der Seite · away: über der Seite, aber oben herausgeschoben · shown: hereingeglitten
   const [state, setState] = useState("top");
+  const [instant, setInstant] = useState(true);
 
   if (open && openedAt !== path) setOpen(false);
 
   useEffect(() => {
+    // Eine Leiste, zwei Lagen – die Wechsel passieren nur dort, wo man sie nicht sieht:
+    // „top“ → „away“ erst, wenn die Seite die Leiste schon verdeckt (ohne Animation);
+    // „shown“ → „top“ erst ganz oben (Scroll 0), wo beide Lagen identisch aussehen.
     let last = window.scrollY;
+    let st = "top";
+    const set = (next, instant = false) => {
+      if (next === st) return;
+      st = next;
+      setInstant(instant);
+      setState(next);
+    };
+    if (window.scrollY > 82) set("away", true);
     const on = () => {
       const y = window.scrollY;
-      if (y < 82) setState("top");
-      else if (y > last + 4) setState("away");
-      else if (y < last - 6) setState("shown");
+      if (y <= 0) set("top", true);
+      else if (y > last + 2) {
+        if (st === "top") {
+          if (y > 82) set("away", true);
+        } else set("away");
+      } else if (y < last - 2 && st !== "top") set("shown");
       last = y;
     };
     window.addEventListener("scroll", on, { passive: true });
@@ -91,7 +106,7 @@ export default function Header({ nav }) {
 
   return (
     <>
-      <header className={styles.header} data-state={state}>
+      <header className={styles.header} data-state={state} data-instant={instant || undefined}>
         <Link href={localize("/", lang)} className={styles.logo} aria-label={ui.homeLink}>
           <Wordmark title="" aria-hidden="true" />
         </Link>

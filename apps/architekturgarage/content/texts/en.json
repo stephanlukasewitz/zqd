@@ -2,16 +2,39 @@
   "meta": {
     "title": "Architekturgarage – Architecture and General Planning",
     "description": "Architekturgarage, a brand of ZQD GmbH in Hamburg: architecture and general planning – from small fit-outs to large building projects.",
-    "projects": { "title": "Projects", "description": "Selected projects by Architekturgarage: residential, commercial, conversions and swimming pools." },
-    "team": { "title": "Team", "description": "The people behind Architekturgarage." },
-    "contact": { "title": "Contact", "description": "Let's talk about your project – Architekturgarage, Große Elbstraße 131, Hamburg." },
-    "imprint": { "title": "Imprint" },
-    "privacy": { "title": "Privacy", "heading": "Privacy policy" }
+    "projects": {
+      "title": "Projects",
+      "description": "Selected projects by Architekturgarage: residential, commercial, conversions and swimming pools."
+    },
+    "team": {
+      "title": "Team",
+      "description": "The people behind Architekturgarage."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Let's talk about your project – Architekturgarage, Große Elbstraße 131, Hamburg."
+    },
+    "imprint": {
+      "title": "Imprint"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "heading": "Privacy policy"
+    }
   },
   "nav": [
-    { "href": "/projekte", "label": "Projects" },
-    { "href": "/team", "label": "Team" },
-    { "href": "/kontakt", "label": "Contact" }
+    {
+      "href": "/projekte",
+      "label": "Projects"
+    },
+    {
+      "href": "/team",
+      "label": "Team"
+    },
+    {
+      "href": "/kontakt",
+      "label": "Contact"
+    }
   ],
   "ui": {
     "skip": "Skip to content",
@@ -46,7 +69,11 @@
         "We bring function, design and responsibility together in well-considered solutions that convince not only today but stand the test of time.",
         "In doing so, we question the familiar, open up new perspectives and leave room for individual ideas."
       ],
-      "words": ["Clarity.", "Responsibility.", "Foresight."]
+      "words": [
+        "Clarity.",
+        "Responsibility.",
+        "Foresight."
+      ]
     },
     "scale": {
       "label": "Core competence",
@@ -56,7 +83,13 @@
         "Whether housing, commercial property, public buildings, swimming pools or the further development of existing buildings: every project calls for an individual solution."
       ],
       "closing": "Different tasks. One shared standard of quality.",
-      "fields": ["Residential", "Commercial", "Conversion & fit-out", "Public buildings", "Swimming pools"],
+      "fields": [
+        "Residential",
+        "Commercial",
+        "Conversion & fit-out",
+        "Public buildings",
+        "Swimming pools"
+      ],
       "link": "Explore our architecture projects"
     },
     "steps": {
@@ -69,9 +102,24 @@
       "closing": "Considered from the start. Consistent down to the detail.",
       "more": "Details",
       "items": [
-        { "title": "Consulting & concept", "short": "Requirements, feasibility, options, surveys of existing buildings and first ideas.", "detail": "Together with you, we clarify goals, brief and constraints, assess the site or existing building and show in options what is possible – a solid basis for your decision.", "phases": "Consulting · Concept" },
-        { "title": "Design & planning", "short": "Basic evaluation, design, planning permission and detailed design.", "detail": "The concept is developed into a coordinated design, taken through the permit process and worked out in detail – following the German HOAI scope of services, as commissioned.", "phases": "HOAI stages 1–5" },
-        { "title": "Tendering & construction", "short": "Tendering, site supervision and aftercare.", "detail": "We prepare and support the tendering process, supervise the works on site and look after the building beyond completion – as commissioned.", "phases": "HOAI stages 6–9" }
+        {
+          "title": "Consulting & concept",
+          "short": "Requirements, feasibility, options, surveys of existing buildings and first ideas.",
+          "detail": "Together with you, we clarify goals, brief and constraints, assess the site or existing building and show in options what is possible – a solid basis for your decision.",
+          "phases": "Consulting · Concept"
+        },
+        {
+          "title": "Design & planning",
+          "short": "Basic evaluation, design, planning permission and detailed design.",
+          "detail": "The concept is developed into a coordinated design, taken through the permit process and worked out in detail – following the German HOAI scope of services, as commissioned.",
+          "phases": "HOAI stages 1–5"
+        },
+        {
+          "title": "Tendering & construction",
+          "short": "Tendering, site supervision and aftercare.",
+          "detail": "We prepare and support the tendering process, supervise the works on site and look after the building beyond completion – as commissioned.",
+          "phases": "HOAI stages 6–9"
+        }
       ]
     },
     "general": {
@@ -82,7 +130,12 @@
         "As general planners, we coordinate all disciplines involved and bring design, technical and functional requirements together into one coordinated overall concept.",
         "This creates clarity in complex planning processes – and keeps the whole in view."
       ],
-      "disciplines": ["Architecture", "Structural engineering", "Building services", "Landscape design"],
+      "disciplines": [
+        "Architecture",
+        "Structural engineering",
+        "Building services",
+        "Landscape design"
+      ],
       "center": "General planning",
       "teamLink": "Meet the people behind our planning"
     }
@@ -93,7 +146,11 @@
     "text": "Every project tells its own story – shaped by individual requirements, particular challenges and well-considered solutions.",
     "search": "Search by project, building or place …",
     "searchLabel": "Search projects",
-    "filters": { "type": "Building type", "service": "Scope", "region": "Location" },
+    "filters": {
+      "type": "Building type",
+      "service": "Scope",
+      "region": "Location"
+    },
     "all": "All",
     "reset": "Reset",
     "count": "{n} projects",
@@ -104,12 +161,33 @@
     "approach": "Our approach.",
     "facts": "Key facts",
     "place": "Location",
-    "year": "Year"
+    "year": "Year",
+    "nextProject": "Next project",
+    "gallery": "Images and plans"
   },
   "values": {
-    "types": { "Wohnen": "Residential", "Gewerbe": "Commercial", "Umbau & Ausbau": "Conversion & fit-out", "Öffentliche Bauten": "Public buildings", "Schwimmbäder": "Swimming pools" },
-    "services": { "Beratung": "Consulting", "Konzeption": "Concept", "Architektur": "Architecture", "Generalplanung": "General planning", "Projektleitung": "Project management" },
-    "regions": { "Hamburg": "Hamburg", "Schleswig-Holstein": "Schleswig-Holstein", "Niedersachsen": "Lower Saxony", "Nordrhein-Westfalen": "North Rhine-Westphalia", "Hessen": "Hesse", "Brandenburg": "Brandenburg" }
+    "types": {
+      "Wohnen": "Residential",
+      "Gewerbe": "Commercial",
+      "Umbau & Ausbau": "Conversion & fit-out",
+      "Öffentliche Bauten": "Public buildings",
+      "Schwimmbäder": "Swimming pools"
+    },
+    "services": {
+      "Beratung": "Consulting",
+      "Konzeption": "Concept",
+      "Architektur": "Architecture",
+      "Generalplanung": "General planning",
+      "Projektleitung": "Project management"
+    },
+    "regions": {
+      "Hamburg": "Hamburg",
+      "Schleswig-Holstein": "Schleswig-Holstein",
+      "Niedersachsen": "Lower Saxony",
+      "Nordrhein-Westfalen": "North Rhine-Westphalia",
+      "Hessen": "Hesse",
+      "Brandenburg": "Brandenburg"
+    }
   },
   "team": {
     "title": "Experience connects. New perspectives move us forward.",
@@ -142,7 +220,14 @@
     "phone": "Phone",
     "location": "Project location",
     "type": "Building type",
-    "types": { "Wohnen": "Residential", "Gewerbe": "Commercial", "Umbau & Ausbau": "Conversion & fit-out", "Öffentliche Bauten": "Public building", "Schwimmbad": "Swimming pool", "Sonstiges": "Other" },
+    "types": {
+      "Wohnen": "Residential",
+      "Gewerbe": "Commercial",
+      "Umbau & Ausbau": "Conversion & fit-out",
+      "Öffentliche Bauten": "Public building",
+      "Schwimmbad": "Swimming pool",
+      "Sonstiges": "Other"
+    },
     "message": "Message",
     "optional": "optional",
     "consentA": "I have read the",
@@ -169,6 +254,12 @@
     "legal": "Legal",
     "rights": "ZQD GmbH"
   },
-  "legal": { "note": "The legally binding version of this page is available in German only." },
-  "notFound": { "title": "This page does not exist.", "text": "The address is wrong or the page has moved.", "home": "Back to home" }
+  "legal": {
+    "note": "The legally binding version of this page is available in German only."
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "text": "The address is wrong or the page has moved.",
+    "home": "Back to home"
+  }
 }
