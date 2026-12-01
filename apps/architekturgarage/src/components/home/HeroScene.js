@@ -10,7 +10,8 @@ import styles from "./HeroScene.module.css";
 const BOX_X = 1171 / 1886;
 const BOX_W = 715 / 1886;
 
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// sanfte Kurve ohne steilen Mittelteil
+const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -32,6 +33,7 @@ export default function HeroScene({ lines, latest, teaser, children }) {
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let cur = null; // geglätteter Fortschritt (gleitet dem Scrollen hinterher)
 
     const update = () => {
       raf = 0;
@@ -42,10 +44,14 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       const lh = (lw * 177) / 1886;
       const from = { x: L.offsetLeft + lw * BOX_X, y: L.offsetTop, w: lw * BOX_W, h: lh };
       const to = { x: 0, y: S.offsetTop, w: W.clientWidth, h: S.offsetHeight };
-      // fertig, wenn die Projekt-Sektion oben an der Leiste ankommt
+      // langsam: fertig etwas nachdem die Projekt-Sektion oben an der Leiste ankommt
       const wrapTop = W.getBoundingClientRect().top + window.scrollY;
-      const dist = Math.max(1, wrapTop + S.offsetTop - 82);
-      const p = reduce ? 1 : clamp(window.scrollY / dist);
+      const dist = Math.max(1, wrapTop + S.offsetTop - 82 + window.innerHeight * 0.3);
+      const target = reduce ? 1 : clamp(window.scrollY / dist);
+      cur = cur === null ? target : cur + (target - cur) * 0.14;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      else raf = requestAnimationFrame(update);
+      const p = cur;
       const e = ease(p);
 
       const r = {
