@@ -361,6 +361,21 @@
         "width": 441,
         "height": 197
       }
+    },
+    {
+      "id": "partner-0rafai",
+      "name": "Architekturgarage",
+      "field": {
+        "de": "Architektur",
+        "en": "",
+        "tr": ""
+      },
+      "url": "https://www.architekturgarage.de/",
+      "logo": {
+        "src": "/media/partners/partner-0rafai-72ubha.png",
+        "width": 800,
+        "height": 107
+      }
     }
   ]
 }
