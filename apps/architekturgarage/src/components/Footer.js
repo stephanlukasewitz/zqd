@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import Wordmark from "@/components/brand/Wordmark";
@@ -6,17 +7,22 @@ import FooterMotion from "@/components/FooterMotion";
 import { localize } from "@/i18n/config";
 import { getDict, getLang } from "@/i18n/server";
 import { pick, site } from "@/content/site";
+import { getProject } from "@/content/projects";
 import styles from "./Footer.module.css";
 
-// Bottom Bar (F00–F04): liegt fest unter der Seite und ist der zweite Zustand der Leiste.
+// Bottom Bar (F00–F04): liegt fest unter der Seite, mit Architekturfoto im Hintergrund.
 // Die Links stehen genau dort, wo sie in der Leiste stehen; die Wortmarke fährt beim
 // Freigeben aus der Leistenposition nach unten und wächst auf volle Breite (FooterMotion).
 export default async function Footer() {
   const lang = await getLang();
   const d = await getDict();
   const L = (href) => localize(href, lang);
+  const bg = getProject("amazonia-tropical-islands", lang).images[6];
   return (
     <footer id="site-footer" className={styles.footer} data-off="">
+      <div className={styles.photo} aria-hidden="true">
+        <Image src={bg.src} alt="" width={bg.width} height={bg.height} sizes="100vw" quality={70} />
+      </div>
       <div className={styles.top}>
         <div className={styles.contact}>
           <a href={`mailto:${site.email}`} className={styles.mail}>
