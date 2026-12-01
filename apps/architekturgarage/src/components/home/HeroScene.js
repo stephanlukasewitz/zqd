@@ -7,13 +7,49 @@ import styles from "./HeroScene.module.css";
 // Einstieg nach dem Prinzip von PaperDrops: Die Wortmarke ist nachgebaut – „ARCHITEKTUR“
 // schwarz, „GARAGE“ weiß, dahinter der schwarze Kasten. Beim Scrollen löst sich der Kasten und
 // wächst zum Fenster auf die Projekt-Sektion; das weiße „GARAGE“ verschwindet auf dem Weiß.
-const BOX_X = 1171 / 1886;
-const BOX_W = 715 / 1886;
-
 // sanfte Kurve ohne steilen Mittelteil
 const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+
+// Wortmarke: „ARCHITEKTUR“ schwarz, „GARAGE“ weiß (Aussparungen des Kastens). Der schwarze
+// Kasten dahinter ist das wachsende Element; data-boxref markiert seine Lage im Logo.
+// stacked: zweizeilig (mobil) – „GARAGE“ unter „ARCHITEKTUR“.
+const GAP = 34;
+function LogoSvg({ id, className, stacked = false }) {
+  const bx = stacked ? 0 : 1171;
+  const by = stacked ? 177 + GAP : 0;
+  const vb = stacked ? `0 0 1160 ${177 * 2 + GAP}` : "0 0 1886 177";
+  return (
+    <svg viewBox={vb} className={className} role="img" aria-label="Architekturgarage">
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x={bx} y={by} width="715" height="177">
+          {/* leicht eingerückt, damit an den Kanten des Kastens kein Saum entsteht */}
+          <rect x={bx + 9} y={by + 8} width="697" height="161" fill="#fff" />
+          <g transform={`translate(${bx} ${by}) scale(0.25)`}>
+            <g transform={BOX_T} fill="#000">
+              {BOX.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g transform="scale(0.25)">
+        <g transform={WORD_T}>
+          {WORD.map((d, i) => (
+            <path key={i} d={d} />
+          ))}
+        </g>
+      </g>
+      {/* fester Kasten, bis die Animation übernimmt (und ohne JavaScript) */}
+      <rect x={bx} y={by} width="715" height="177" className={styles.boxStatic} />
+      <rect x={bx} y={by} width="715" height="177" fill="none" data-boxref="" />
+      {/* „GARAGE“ weiß – sichtbar, solange der schwarze Kasten dahinter liegt */}
+      <rect x={bx} y={by} width="715" height="177" mask={`url(#${id})`} className={styles.letters} />
+    </svg>
+  );
+}
 
 export default function HeroScene({ lines, latest, teaser, children }) {
   const wrap = useRef(null);
@@ -45,9 +81,11 @@ export default function HeroScene({ lines, latest, teaser, children }) {
       const vh = window.innerHeight;
       const sy = window.scrollY;
       const wrapTop = W.getBoundingClientRect().top + sy;
-      const lw = L.offsetWidth;
-      const lh = (lw * 177) / 1886;
-      const box = { x: L.offsetLeft + lw * BOX_X, y: L.offsetTop, w: lw * BOX_W, h: lh };
+      // Lage des Kastens im (sichtbaren) Logo, in Koordinaten des Rahmens – unabhängig vom Scrollen
+      const ref = [...L.querySelectorAll("[data-boxref]")].find((el) => el.getBoundingClientRect().width > 0);
+      const rr = ref.getBoundingClientRect();
+      const wr = W.getBoundingClientRect();
+      const box = { x: rr.left - wr.left, y: rr.top - wr.top, w: rr.width, h: rr.height };
       const dist = Math.max(1, wrapTop + S.offsetTop - 82 + vh * 0.25);
       const p = reduce ? 1 : clamp(sy / dist);
 
@@ -116,32 +154,8 @@ export default function HeroScene({ lines, latest, teaser, children }) {
 
       <section className={styles.intro}>
         <div ref={logo} className={styles.logo}>
-          <svg viewBox="0 0 1886 177" role="img" aria-label="Architekturgarage">
-            <defs>
-              <mask id="ag-garage" maskUnits="userSpaceOnUse" x="1171" y="0" width="715" height="177">
-                {/* leicht eingerückt, damit an den Kanten des Kastens kein Saum entsteht */}
-                <rect x="1180" y="8" width="697" height="161" fill="#fff" />
-                <g transform="translate(1171 0) scale(0.25)">
-                  <g transform={BOX_T} fill="#000">
-                    {BOX.map((d, i) => (
-                      <path key={i} d={d} />
-                    ))}
-                  </g>
-                </g>
-              </mask>
-            </defs>
-            <g transform="scale(0.25)">
-              <g transform={WORD_T}>
-                {WORD.map((d, i) => (
-                  <path key={i} d={d} />
-                ))}
-              </g>
-            </g>
-            {/* fester Kasten, bis die Animation übernimmt (und ohne JavaScript) */}
-            <rect x="1171" y="0" width="715" height="177" className={styles.boxStatic} />
-            {/* „GARAGE“ weiß – sichtbar, solange der schwarze Kasten dahinter liegt */}
-            <rect x="1171" y="0" width="715" height="177" mask="url(#ag-garage)" className={styles.letters} />
-          </svg>
+          <LogoSvg id="ag-garage-1" className={styles.line} />
+          <LogoSvg id="ag-garage-2" className={styles.stacked} stacked />
         </div>
 
         <div className={styles.bottom}>

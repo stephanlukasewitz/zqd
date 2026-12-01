@@ -38,6 +38,21 @@
   fill: var(--ink);
 }
 
+/* mobil zweizeilig: „GARAGE“ unter „ARCHITEKTUR“ */
+.stacked {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .line {
+    display: none !important;
+  }
+
+  .stacked {
+    display: block !important;
+  }
+}
+
 .letters {
   fill: #fff;
 }
