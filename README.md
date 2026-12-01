@@ -2,6 +2,19 @@
 
 Next.js-Website für ZQD Zooquariumdesign / Architekturgarage.
 
+## Apps (pnpm-Workspace)
+
+| App | Inhalt | Start (im Hauptordner) |
+|---|---|---|
+| `apps/zooquariumdesign` | Website Zooquariumdesign | `pnpm --filter zooquariumdesign dev` |
+| `apps/architekturgarage` | Website Architekturgarage (DE/EN) | `pnpm --filter architekturgarage dev --port 3002` |
+| `apps/admin` | Admin-Dashboard | `pnpm --filter admin dev` |
+
+Architekturgarage: Inhalte in `apps/architekturgarage/content/*.json`, Bilder in
+`apps/architekturgarage/public/media`. Auf Vercel als eigenes Projekt mit Root Directory
+`apps/architekturgarage`; Umgebungsvariablen `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`,
+später `SITE_URL` und `SITE_LIVE=1` (bis dahin für Suchmaschinen gesperrt).
+
 ## Entwicklung
 
 ```bash

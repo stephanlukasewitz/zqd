@@ -1,4 +1,4 @@
-// Aus dem Original-Logo (Rasterbild) mit potrace nachgezeichnet – siehe scripts/import-material.mjs.
+// Aus dem Original-Logo (Rasterbild) mit potrace nachgezeichnet.
 // Koordinaten: Wortmarke 1886 × 177, „ARCHITEKTUR“ als einzelne Buchstaben (links → rechts), „GARAGE“-Kasten ab x 1171.
 export const WORD_T = "translate(0.000000,708.000000) scale(0.100000,-0.100000)";
 export const BOX_T = "translate(0.000000,708.000000) scale(0.100000,-0.100000)";
