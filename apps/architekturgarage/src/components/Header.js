@@ -194,6 +194,10 @@ function LangMenu({ lang, label, publicPath, onOpen }) {
               lang={l}
               aria-current={l === lang ? "true" : undefined}
               data-no-transition=""
+              // gewählte Sprache merken – die Startseite leitet dann nicht mehr automatisch um
+              onClick={() => {
+                document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
+              }}
             >
               {langNames[l]}
               <span>{l.toUpperCase()}</span>

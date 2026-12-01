@@ -15,7 +15,11 @@ function isActive(pathname, href) {
 }
 
 // previews: ein Bild je Menüpunkt (content/home.json → menu), contact: Kontaktdaten (content/site.json)
-export default function Header({ nav: labels, previews: PREVIEW = {}, contact: site }) {
+export default function Header({
+  nav: labels,
+  previews: PREVIEW = {},
+  contact: site,
+}) {
   const publicPath = usePathname();
   const pathname = parsePath(publicPath).path;
   const { ui, values } = useLang();
@@ -33,9 +37,12 @@ export default function Header({ nav: labels, previews: PREVIEW = {}, contact: s
   useEffect(() => {
     const zone = document.querySelector("[data-brand-zone]");
     if (!zone) return;
-    const io = new IntersectionObserver(([e]) => setBrandHidden(e.isIntersecting), {
-      rootMargin: "-20% 0px 0px 0px",
-    });
+    const io = new IntersectionObserver(
+      ([e]) => setBrandHidden(e.isIntersecting),
+      {
+        rootMargin: "-20% 0px 0px 0px",
+      },
+    );
     io.observe(zone);
     return () => {
       io.disconnect();
@@ -50,7 +57,8 @@ export default function Header({ nav: labels, previews: PREVIEW = {}, contact: s
     const seen = new Set();
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+        for (const e of entries)
+          e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
         setOnDark(seen.size > 0);
       },
       { rootMargin: "0px 0px -94% 0px" },
@@ -112,7 +120,8 @@ export default function Header({ nav: labels, previews: PREVIEW = {}, contact: s
     };
   }, [open]);
 
-  const shown = hover || nav.find((n) => isActive(pathname, n.href))?.href || "/projekte";
+  const shown =
+    hover || nav.find((n) => isActive(pathname, n.href))?.href || "/projekte";
 
   return (
     <header
@@ -136,20 +145,20 @@ export default function Header({ nav: labels, previews: PREVIEW = {}, contact: s
         <div className={styles.actions}>
           <Lang className={styles.lang} path={publicPath} />
 
-        <button
-          ref={menuButton}
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={toggle}
-        >
-          <span className={styles.menuLabel} data-open={open || undefined}>
-            <span>{ui.menu}</span>
-            <span aria-hidden="true">{ui.close}</span>
-          </span>
-          <span className={styles.menuIcon} aria-hidden="true" />
-        </button>
+          <button
+            ref={menuButton}
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={toggle}
+          >
+            <span className={styles.menuLabel} data-open={open || undefined}>
+              <span>{ui.menu}</span>
+              <span aria-hidden="true">{ui.close}</span>
+            </span>
+            <span className={styles.menuIcon} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -175,7 +184,9 @@ export default function Header({ nav: labels, previews: PREVIEW = {}, contact: s
                 <TLink
                   href={item.href}
                   className={styles.panelLink}
-                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                  aria-current={
+                    isActive(pathname, item.href) ? "page" : undefined
+                  }
                   data-dim={(hover && hover !== item.href) || undefined}
                   onPointerEnter={() => setHover(item.href)}
                   onFocus={() => setHover(item.href)}
@@ -235,6 +246,8 @@ function Lang({ className, path }) {
           aria-current={code === lang ? "true" : undefined}
           onClick={(e) => {
             if (code === lang) return e.preventDefault();
+            // gewählte Sprache merken – die Startseite leitet dann nicht mehr automatisch um
+            document.cookie = `lang=${code}; path=/; max-age=31536000; samesite=lax`;
             const search = window.location.search;
             if (search) e.currentTarget.href = switchLocale(path, search, code);
           }}
