@@ -4,7 +4,7 @@
       "id": "1dsc-9540-ca",
       "name": "Sezai I. Candan",
       "role": {
-        "de": "Architekt, Managing Partner",
+        "de": "Architekt, Geschäftsführer",
         "en": "Architect, Managing Partner",
         "tr": "Mimar, Yönetici Ortak"
       },
@@ -19,11 +19,11 @@
         "tr": "[Aufgabenbereich]"
       },
       "experience": {
-        "de": "[Berufserfahrung]",
+        "de": "1995",
         "en": "[Berufserfahrung]",
         "tr": "[Berufserfahrung]"
       },
-      "email": "",
+      "email": "info@zqd-gmbh.com",
       "image": {
         "src": "/media/team/1dsc-9540-ca.jpg",
         "width": 1600,
@@ -34,12 +34,12 @@
       "id": "person-db6ibx",
       "name": "Atacan Candan",
       "role": {
-        "de": "",
+        "de": "Planer",
         "en": "",
         "tr": ""
       },
       "degree": {
-        "de": "",
+        "de": "Tischler, Bachelor Architektur",
         "en": "",
         "tr": ""
       },
@@ -49,11 +49,11 @@
         "tr": ""
       },
       "experience": {
-        "de": "",
+        "de": "2019",
         "en": "",
         "tr": ""
       },
-      "email": "",
+      "email": "ac@zqd-gmbh.com",
       "image": {
         "src": "/media/team/person-db6ibx-wa0phc.jpg",
         "width": 267,
@@ -64,7 +64,7 @@
       "id": "christof2",
       "name": "Christof Knoblauch",
       "role": {
-        "de": "[Funktion]",
+        "de": "Architekt",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
@@ -79,11 +79,11 @@
         "tr": "[Aufgabenbereich]"
       },
       "experience": {
-        "de": "[Berufserfahrung]",
+        "de": "2002",
         "en": "[Berufserfahrung]",
         "tr": "[Berufserfahrung]"
       },
-      "email": "",
+      "email": "ck@zqd-gmbh.com",
       "image": {
         "src": "/media/team/christof2.jpg",
         "width": 1200,
@@ -92,24 +92,24 @@
     },
     {
       "id": "irem-foto-raf",
-      "name": "İrem [Nachname]",
+      "name": "İrem Nur Öksel",
       "role": {
-        "de": "[Funktion]",
+        "de": "Planerin",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
       "degree": {
-        "de": "[Abschluss / Qualifikation]",
+        "de": "Architektin",
         "en": "[Abschluss / Qualifikation]",
         "tr": "[Abschluss / Qualifikation]"
       },
       "focus": {
-        "de": "[Aufgabenbereich]",
+        "de": "",
         "en": "[Aufgabenbereich]",
         "tr": "[Aufgabenbereich]"
       },
       "experience": {
-        "de": "[Berufserfahrung]",
+        "de": "2020",
         "en": "[Berufserfahrung]",
         "tr": "[Berufserfahrung]"
       },
@@ -122,24 +122,24 @@
     },
     {
       "id": "sena-foto-raf",
-      "name": "Sena [Nachname]",
+      "name": "Sena Akay",
       "role": {
-        "de": "[Funktion]",
+        "de": "Planerin",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
       "degree": {
-        "de": "[Abschluss / Qualifikation]",
+        "de": "Landschaftsarchitektin",
         "en": "[Abschluss / Qualifikation]",
         "tr": "[Abschluss / Qualifikation]"
       },
       "focus": {
-        "de": "[Aufgabenbereich]",
+        "de": "",
         "en": "[Aufgabenbereich]",
         "tr": "[Aufgabenbereich]"
       },
       "experience": {
-        "de": "[Berufserfahrung]",
+        "de": "2022",
         "en": "[Berufserfahrung]",
         "tr": "[Berufserfahrung]"
       },
@@ -152,24 +152,24 @@
     },
     {
       "id": "tu-e-foto-raf",
-      "name": "Tuğçe [Nachname]",
+      "name": "Tuğçe Nur Cetin",
       "role": {
-        "de": "[Funktion]",
+        "de": "Planerin",
         "en": "[Funktion]",
         "tr": "[Funktion]"
       },
       "degree": {
-        "de": "[Abschluss / Qualifikation]",
+        "de": "Architektin",
         "en": "[Abschluss / Qualifikation]",
         "tr": "[Abschluss / Qualifikation]"
       },
       "focus": {
-        "de": "[Aufgabenbereich]",
+        "de": "",
         "en": "[Aufgabenbereich]",
         "tr": "[Aufgabenbereich]"
       },
       "experience": {
-        "de": "[Berufserfahrung]",
+        "de": "2019",
         "en": "[Berufserfahrung]",
         "tr": "[Berufserfahrung]"
       },
@@ -184,12 +184,12 @@
       "id": "person-wsjg5u",
       "name": "Daniel Illunga Matthiesen",
       "role": {
-        "de": "",
+        "de": "Planer",
         "en": "",
         "tr": ""
       },
       "degree": {
-        "de": "",
+        "de": "M.Sc.Architektur",
         "en": "",
         "tr": ""
       },
@@ -199,11 +199,11 @@
         "tr": ""
       },
       "experience": {
-        "de": "",
+        "de": "2020",
         "en": "",
         "tr": ""
       },
-      "email": "",
+      "email": "di@zqd-gmbh.com",
       "image": {
         "src": "/media/team/person-wsjg5u-tqwfz8.jpg",
         "width": 267,
@@ -211,15 +211,15 @@
       }
     },
     {
-      "id": "person-w1p6e7",
-      "name": "Bettina Stolzenburg",
+      "id": "person-psl4jb",
+      "name": "Franziska Groß",
       "role": {
-        "de": "",
+        "de": "Teamassistenz",
         "en": "",
         "tr": ""
       },
       "degree": {
-        "de": "",
+        "de": "Industriekauffrau",
         "en": "",
         "tr": ""
       },
@@ -229,11 +229,41 @@
         "tr": ""
       },
       "experience": {
+        "de": "2017",
+        "en": "",
+        "tr": ""
+      },
+      "email": "fg@zqd-gmbh.com",
+      "image": {
+        "src": "/media/team/person-psl4jb-0h7091.jpg",
+        "width": 748,
+        "height": 720
+      }
+    },
+    {
+      "id": "person-w1p6e7",
+      "name": "Bettina Stolzenburg",
+      "role": {
+        "de": "Buchaltung",
+        "en": "",
+        "tr": ""
+      },
+      "degree": {
+        "de": "Dipl. Kauffrau",
+        "en": "",
+        "tr": ""
+      },
+      "focus": {
         "de": "",
         "en": "",
         "tr": ""
       },
-      "email": "",
+      "experience": {
+        "de": "1993",
+        "en": "",
+        "tr": ""
+      },
+      "email": "bs@zqd-gmbh.com",
       "image": {
         "src": "/media/team/person-w1p6e7-ae42st.jpg",
         "width": 267,
@@ -244,7 +274,7 @@
       "id": "person-z46du5",
       "name": "Paul",
       "role": {
-        "de": "Feel good manager",
+        "de": "Bürohund",
         "en": "",
         "tr": ""
       },
@@ -254,12 +284,12 @@
         "tr": ""
       },
       "focus": {
-        "de": "",
+        "de": "Feel good manager",
         "en": "",
         "tr": ""
       },
       "experience": {
-        "de": "",
+        "de": "2018",
         "en": "",
         "tr": ""
       },
