@@ -205,6 +205,11 @@ main {
   /* Abstand zwischen dem Ende der Inhalte und dem Footer */
   padding-bottom: clamp(120px, 13vw, 220px);
   background: #fff;
+  /* die Seite liegt wie ein Blatt über dem Footer: runde Unterkante, weicher Schatten */
+  border-radius: 0 0 28px 28px;
+  box-shadow:
+    0 30px 60px -20px rgb(0 0 0 / 0.18),
+    0 12px 24px -12px rgb(0 0 0 / 0.1);
 }
 
 @media (max-width: 720px) {

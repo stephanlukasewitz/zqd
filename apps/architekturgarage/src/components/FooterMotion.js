@@ -15,6 +15,7 @@ export default function FooterMotion() {
       const vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, (vh - sheet.getBoundingClientRect().bottom) / footer.offsetHeight));
       footer.toggleAttribute("data-off", p <= 0);
+      footer.style.setProperty("--fp", p.toFixed(3));
       document.documentElement.toggleAttribute("data-foot", p > 0);
     };
     const onScroll = () => {
