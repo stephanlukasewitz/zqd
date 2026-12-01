@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 24px;
   padding: 16px var(--margin);
-  background: var(--paper);
+  background: #fff;
   /* beim Überfahren leicht zurückweichen */
   animation: recede linear both;
   animation-timeline: scroll(root);
@@ -19,7 +19,6 @@
 @keyframes recede {
   to {
     transform: translateY(-18px) scale(0.985);
-    opacity: 0.35;
   }
 }
 
@@ -76,9 +75,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--margin);
-  background: rgb(255 255 255 / 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #fff;
   border-bottom: 1px solid var(--line);
   transform: translateY(-100%);
   transition: transform 0.55s var(--expo);
