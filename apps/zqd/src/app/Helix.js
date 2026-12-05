@@ -7,8 +7,10 @@ import { useEffect, useRef } from "react";
 // Die Seite selbst scrollt nicht – Mausrad, Wischen und Pfeiltasten beschleunigen die Spirale
 // (auch rückwärts), danach kommt sie wieder zur Ruhe.
 // Ein Klick auf ein Bild holt es groß nach vorn: Es wächst aus seiner Lage im Band heraus (die
-// Spirale hält solange an) und kehrt beim Schließen dorthin zurück. Bewegt wird dabei nur ein
-// einzelnes Element (transform + clip-path), die große Fassung lädt erst beim Öffnen.
+// Spirale hält solange an) und kehrt beim Schließen dorthin zurück. Das geschieht im selben
+// 3D-Modell: Die Bildfläche selbst formt sich vom gebogenen Stück Band zum geraden Rechteck
+// (uMorph) – es wird nichts ausgetauscht, also springt auch nichts. Die große Fassung des Fotos
+// lädt erst beim Öffnen.
 const BASE = 0.11; // Grundtempo: Bilder pro Sekunde
 const SEG = 10; // Unterteilungen je Bild entlang der Krümmung (rundes Band)
 const TILT_Z = (-2.5 * Math.PI) / 180;
@@ -25,37 +27,58 @@ uniform float uR;       // Radius
 uniform float uBand;    // Bandhöhe
 uniform float uGap;     // Fuge (Anteil der Bildbreite)
 uniform float uAspect;  // Seitenverhältnis des Fotos (B/H)
+uniform float uMorph;   // 0 = im Band, 1 = große Vorschau
+uniform vec4 uRect;     // Vorschau: Mitte (x, y) und halbe Größe (w, h) in Bildschirmkoordinaten −1…1
 varying vec2 vUv;
-varying float vDepth;
+varying float vKeep; // Tiefe: vorne klar, hinten zurückgenommen
+varying float vY;    // Höhe auf dem Bildschirm (−1…1) für das Auslaufen ins Weiß
+varying float vFree; // 1 = Vorschau: kein Auslaufen
 void main() {
   float u = mix(uGap, 1.0 - uGap, a.x);
   float pos = uJ + u;
   float ang = pos * uStep;
   vec3 p = vec3(sin(ang) * uR, -(pos * uRise + a.y * uBand), cos(ang) * uR);
-  vec4 world = uModel * vec4(p, 1.0);
-  // Tiefe relativ zur Achse: 1 = vorne, 0 = hinten
-  vDepth = clamp(cos(ang) * 0.5 + 0.5, 0.0, 1.0);
-  gl_Position = uProj * world;
+  vec4 clip = uProj * (uModel * vec4(p, 1.0));
   // Motiv bleibt gerade: Lage im (abgewickelten) Rechteck, das die schräge Karte umschließt
   float w = uR * uStep;
   float boxH = uBand + uRise;
   vec2 q = vec2(u, (a.y * uBand + (u - 0.5) * uRise) / boxH + 0.5);
   float box = w / boxH;
   vec2 s = uAspect > box ? vec2(box / uAspect, 1.0) : vec2(1.0, uAspect / box);
-  vUv = (q - 0.5) * s + 0.5;
+  vec2 uv = (q - 0.5) * s + 0.5;
+  // Tiefe relativ zur Achse (vorne klar, hinten zurückgenommen)
+  float depth = clamp(cos(ang) * 0.5 + 0.5, 0.0, 1.0);
+  float keep = 0.13 + 0.87 * depth * depth;
+  // Vorschau: dieselbe Fläche wandert zum geraden Rechteck in der Bildmitte und zeigt das ganze
+  // Foto. Bei uMorph = 0 ist das exakt die Lage im Band (auch die perspektivische Verteilung des
+  // Motivs, w), bei 1 eine ebene Fläche – dazwischen stufenlos, ohne Umschalten.
+  vec3 from = clip.xyz / clip.w;
+  vec3 to = vec3(uRect.x + (a.x - 0.5) * 2.0 * uRect.z, uRect.y - a.y * 2.0 * uRect.w, -0.98);
+  float wm = mix(clip.w, 1000.0, uMorph);
+  gl_Position = vec4(mix(from, to, uMorph) * wm, wm);
+  vUv = mix(uv, vec2(a.x, a.y + 0.5), uMorph);
+  vFree = min(1.0, uMorph * 3.0);
+  vKeep = mix(keep, 1.0, vFree);
+  vY = gl_Position.y / gl_Position.w;
 }`;
 
 const FRAG = `
 precision mediump float;
 uniform sampler2D uTex;
-uniform float uShow; // Einblenden nach dem Laden
+uniform sampler2D uBigTex; // große Fassung des geöffneten Fotos
+uniform float uBig;        // Anteil der großen Fassung (0 im Band, 1 in der Vorschau)
+uniform float uShow; // Einblenden nach dem Laden; bei offener Vorschau treten die übrigen Bilder zurück
+uniform vec4 uFade;  // Auslaufen ins Weiß oben/unten: y-Werte (oben aus, oben voll, unten voll, unten aus)
 varying vec2 vUv;
-varying float vDepth;
+varying float vKeep;
+varying float vY;
+varying float vFree;
 void main() {
+  float fade = (1.0 - smoothstep(uFade.y, uFade.x, vY)) * smoothstep(uFade.w, uFade.z, vY);
+  fade = mix(fade, 1.0, vFree);
   vec3 c = texture2D(uTex, vUv).rgb;
-  // Tiefe: vorne klar, hinten ins Weiß zurückgenommen
-  float keep = (0.13 + 0.87 * vDepth * vDepth) * uShow;
-  gl_FragColor = vec4(mix(vec3(1.0), c, keep), 1.0);
+  if (uBig > 0.0) c = mix(c, texture2D(uBigTex, vUv).rgb, uBig);
+  gl_FragColor = vec4(mix(vec3(1.0), c, vKeep * uShow * fade), 1.0);
 }`;
 
 function perspective(fovy, aspect, near, far) {
@@ -82,9 +105,9 @@ function model(dist, offsetY) {
 }
 
 const BRANDS = { zoo: "Zooquariumdesign", ag: "Architekturgarage" };
-const MORPH = 720; // ms
-const MORPH_EASE = "cubic-bezier(0.62, 0, 0.16, 1)";
-const EDGE = 6; // Stützpunkte je Kante für die Umrissform eines Bildes
+const MORPH = 780; // ms
+const EDGE = 6; // Stützpunkte je Kante für die Umrissform eines Bildes (Treffer-Erkennung)
+const ease = (k) => (k < 0.5 ? 8 * k * k * k * k : 1 - Math.pow(-2 * k + 2, 4) / 2);
 
 export default function Helix({ items }) {
   const canvas = useRef(null);
@@ -112,7 +135,7 @@ export default function Helix({ items }) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
     gl.useProgram(prog);
     const U = Object.fromEntries(
-      ["uProj", "uModel", "uJ", "uStep", "uRise", "uR", "uBand", "uGap", "uAspect", "uTex", "uShow"].map((k) => [
+      ["uProj", "uModel", "uJ", "uStep", "uRise", "uR", "uBand", "uGap", "uAspect", "uTex", "uShow", "uMorph", "uRect", "uFade", "uBigTex", "uBig"].map((k) => [
         k,
         gl.getUniformLocation(prog, k),
       ]),
@@ -134,6 +157,7 @@ export default function Helix({ items }) {
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(1, 1, 1, 1);
     gl.uniform1i(U.uTex, 0);
+    gl.uniform1i(U.uBigTex, 1);
     gl.activeTexture(gl.TEXTURE0);
 
     // ---- Maße
@@ -164,6 +188,9 @@ export default function Helix({ items }) {
       // anklickbarer Bereich: dort, wo die Spirale nicht schon ins Weiß ausläuft
       g.top = h * (narrow ? 0.17 : 0.2);
       g.bottom = h * (narrow ? 0.58 : 0.84);
+      // Auslaufen ins Weiß (Anteil der Höhe von oben → Bildschirmkoordinate y = 1 − 2·Anteil)
+      const fade = narrow ? [0.13, 0.24, 0.5, 0.63] : [0.13, 0.3, 0.72, 0.91];
+      gl.uniform4f(U.uFade, ...fade.map((f) => 1 - 2 * f));
       gl.uniformMatrix4fv(U.uProj, false, g.proj);
       gl.uniformMatrix4fv(U.uModel, false, g.model);
       gl.uniform1f(U.uStep, g.step);
@@ -180,22 +207,51 @@ export default function Helix({ items }) {
     let raf = 0;
     let running = true;
     let alive = true;
-    let hidden = null; // Bild (Platz j), das gerade als Vorschau geöffnet ist – im Band ausgespart
+    // Vorschau: geöffnetes Bild (Platz j, Zielrechteck), Stand der Verwandlung 0…1
+    let opened = null;
+    let morph = 0;
+    let morphFrom = 0;
+    let morphTo = 0;
+    let morphStart = 0;
+    let bigTex = null; // große Fassung des geöffneten Fotos
+    let bigIn = 0; // weiches Einblenden der großen Fassung nach dem Laden (0…1)
 
     // ---- Fotos als Texturen (werden einzeln eingeblendet, sobald sie geladen sind)
     const tex = items.map((im) => ({ tex: null, show: 0, aspect: im.w / im.h }));
 
+    const drawTile = (j, im, show) => {
+      gl.uniform1f(U.uJ, j + t);
+      gl.uniform1f(U.uAspect, im.aspect);
+      gl.uniform1f(U.uShow, show);
+      gl.drawArrays(gl.TRIANGLES, 0, SEG * 6);
+    };
     const draw = () => {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform1f(U.uMorph, 0);
+      gl.uniform1f(U.uBig, 0);
+      // offene Vorschau: die übrigen Bilder treten fast ganz ins Weiß zurück
+      const veil = 1 - 0.95 * morph;
       const first = Math.floor(-t) - g.reach;
       for (let j = first; j <= first + g.reach * 2 + 1; j++) {
         const im = tex[((j % n) + n) % n];
-        if (!im.tex || j === hidden) continue;
+        if (!im.tex || (opened && j === opened.j)) continue;
         gl.bindTexture(gl.TEXTURE_2D, im.tex);
-        gl.uniform1f(U.uJ, j + t);
-        gl.uniform1f(U.uAspect, im.aspect);
-        gl.uniform1f(U.uShow, im.show);
-        gl.drawArrays(gl.TRIANGLES, 0, SEG * 6);
+        drawTile(j, im, im.show * veil);
+      }
+      // das geöffnete Bild zuletzt und über allem
+      if (opened) {
+        const im = tex[((opened.j % n) + n) % n];
+        gl.bindTexture(gl.TEXTURE_2D, im.tex);
+        if (bigTex) {
+          // große Fassung stufenlos dazu: im Band (morph → 0) ist wieder genau das Foto aus dem Band zu sehen
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, bigTex);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.uniform1f(U.uBig, bigIn * Math.min(1, Math.max(0, (morph - 0.04) / 0.4)));
+        }
+        gl.uniform1f(U.uMorph, morph);
+        gl.uniform4f(U.uRect, opened.cx, opened.cy, opened.hw, opened.hh);
+        drawTile(opened.j, im, 1);
       }
     };
     // ohne Bewegung (reduzierte Bewegung): Zustand direkt setzen und einmal zeichnen
@@ -204,19 +260,22 @@ export default function Helix({ items }) {
       draw();
     };
 
+    const upload = (img) => {
+      const tx = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return tx;
+    };
     items.forEach((im, i) => {
       const img = new Image();
       img.decoding = "async";
       img.onload = () => {
         if (!alive) return;
-        const tx = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tx);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        tex[i].tex = tx;
+        tex[i].tex = upload(img);
         if (reduce) still();
       };
       img.src = im.src;
@@ -272,96 +331,64 @@ export default function Helix({ items }) {
 
     // ---- Vorschau: Bild wächst aus dem Band heraus und kehrt beim Schließen zurück
     const pv = preview.current;
-    const fig = pv.querySelector("[data-fig]");
-    const small = pv.querySelector("[data-small]");
-    const large = pv.querySelector("[data-large]");
     const cap = pv.querySelector("[data-cap]");
-    let opened = null; // { j, W, H, X, Y }
-    let busy = false;
-
-    // Start-/Zielzustand der Vorschau: Verschiebung, Maßstab und Umriss des Bildes im Band,
-    // umgerechnet in die Fläche der großen Darstellung
-    const tileState = (o) => {
-      const pts = outline(o.j);
-      const xs = pts.map((p) => p[0]);
-      const ys = pts.map((p) => p[1]);
-      const bx = (Math.min(...xs) + Math.max(...xs)) / 2;
-      const by = (Math.min(...ys) + Math.max(...ys)) / 2;
-      const bw = Math.max(...xs) - Math.min(...xs);
-      const bh = Math.max(...ys) - Math.min(...ys);
-      const s = Math.max(bw / o.W, bh / o.H); // Foto füllt das Feld (wie im Band beschnitten)
-      const poly = pts.map(([x, y]) => `${((x - bx) / s + o.W / 2).toFixed(1)}px ${((y - by) / s + o.H / 2).toFixed(1)}px`);
-      return {
-        transform: `translate(${(bx - (o.X + o.W / 2)).toFixed(1)}px, ${(by - (o.Y + o.H / 2)).toFixed(1)}px) scale(${s.toFixed(4)})`,
-        clipPath: `polygon(${poly.join(", ")})`,
-      };
+    const root = document.documentElement;
+    // Zielrechteck der großen Darstellung (in Bildschirmkoordinaten −1…1)
+    const fit = (o) => {
+      const W = Math.min(g.w * 0.88, 1500, g.h * 0.74 * o.aspect);
+      const H = W / o.aspect;
+      const y = (g.h - H) / 2 - g.h * 0.012;
+      Object.assign(o, { cx: 0, cy: 1 - ((y + H / 2) / g.h) * 2, hw: W / g.w, hh: H / g.h });
     };
-    const fullState = (o) => {
-      const pts = [];
-      for (let k = 0; k <= EDGE; k++) pts.push(`${((k / EDGE) * o.W).toFixed(1)}px 0px`);
-      for (let k = EDGE; k >= 0; k--) pts.push(`${((k / EDGE) * o.W).toFixed(1)}px ${o.H.toFixed(1)}px`);
-      return { transform: "translate(0px, 0px) scale(1)", clipPath: `polygon(${pts.join(", ")})` };
+    const animate = (to) => {
+      morphFrom = morph;
+      morphTo = to;
+      morphStart = performance.now();
+      if (reduce) {
+        morph = to;
+        settle();
+        draw();
+      } else start(true);
     };
-
+    // Verwandlung fertig: geschlossen → Spirale läuft weiter
+    const settle = () => {
+      if (morphTo === 0 && opened) {
+        opened = null;
+        if (bigTex) gl.deleteTexture(bigTex);
+        bigTex = null;
+        bigIn = 0;
+        pv.hidden = true;
+      }
+    };
     const openPreview = (j) => {
-      if (busy || opened) return;
+      if (opened) return;
       const item = items[((j % n) + n) % n];
-      const a = item.lw / item.lh;
-      const W = Math.min(g.w * 0.88, 1500, g.h * 0.74 * a);
-      const H = W / a;
-      opened = { j, W, H, X: (g.w - W) / 2, Y: (g.h - H) / 2 - g.h * 0.012 };
-      busy = true;
-      // Spirale anhalten, das Bild im Band aussparen
-      running = false;
-      cancelAnimationFrame(raf);
-      raf = 0;
-      hidden = j;
-      Object.assign(fig.style, { left: `${opened.X}px`, top: `${opened.Y}px`, width: `${W}px`, height: `${H}px` });
-      small.src = item.src;
-      large.style.opacity = 0;
-      large.onload = () => (large.style.opacity = 1);
-      large.src = item.large;
+      opened = { j, aspect: item.lw / item.lh };
+      fit(opened);
       cap.textContent = `${item.title} · ${BRANDS[item.brand]}`;
       pv.hidden = false;
+      root.setAttribute("data-preview", "");
       document.body.style.cursor = "";
-      const from = tileState(opened);
-      Object.assign(fig.style, from);
-      // erst im nächsten Bild das Original im Band ausblenden – kein Aufblitzen
-      requestAnimationFrame(() => {
-        draw();
-        pv.setAttribute("data-open", "");
-        const anim = fig.animate([from, fullState(opened)], { duration: reduce ? 1 : MORPH, easing: MORPH_EASE, fill: "forwards" });
-        anim.finished.then(() => {
-          Object.assign(fig.style, fullState(opened));
-          anim.cancel();
-          busy = false;
-        });
-      });
+      // große Fassung nachladen; bis dahin zeigt die Vorschau das schon geladene Foto
+      const big = new Image();
+      big.decoding = "async";
+      big.onload = () => {
+        if (!alive || !opened || opened.j !== j || morphTo === 0) return;
+        bigTex = upload(big);
+        if (reduce) bigIn = 1;
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        start(true);
+      };
+      big.src = item.large;
+      animate(1);
     };
     const closePreview = () => {
-      if (busy || !opened) return;
-      busy = true;
-      pv.removeAttribute("data-open");
-      const to = tileState(opened);
-      const anim = fig.animate([fullState(opened), to], { duration: reduce ? 1 : MORPH, easing: MORPH_EASE, fill: "forwards" });
-      anim.finished.then(() => {
-        // Bild wieder im Band zeigen, dann die Vorschau wegnehmen
-        hidden = null;
-        draw();
-        requestAnimationFrame(() => {
-          pv.hidden = true;
-          anim.cancel();
-          large.onload = null;
-          large.removeAttribute("src");
-          opened = null;
-          busy = false;
-          running = !document.hidden;
-          start();
-        });
-      });
+      if (!opened || morphTo === 0) return;
+      root.removeAttribute("data-preview");
+      animate(0);
     };
     const onClick = (e) => {
-      if (opened || busy || e.target.closest("a, button")) return;
+      if (opened || e.target.closest("a, button")) return;
       const j = pick(e.clientX, e.clientY);
       if (j != null) openPreview(j);
     };
@@ -372,7 +399,7 @@ export default function Helix({ items }) {
       const { clientX, clientY, target } = e;
       hoverRaf = requestAnimationFrame(() => {
         hoverRaf = 0;
-        const over = !opened && !busy && !target.closest?.("a, button") && pick(clientX, clientY) != null;
+        const over = !opened && !target.closest?.("a, button") && pick(clientX, clientY) != null;
         document.body.style.cursor = over ? "pointer" : "";
       });
     };
@@ -382,16 +409,30 @@ export default function Helix({ items }) {
       raf = 0;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      t += (BASE + v) * dt;
-      v *= Math.exp(-dt * 1.6); // Schwung klingt ab
-      if (Math.abs(v) < 0.003) v = 0;
+      let again = running && !reduce;
+      if (opened) {
+        if (bigTex && bigIn < 1) bigIn = Math.min(1, bigIn + dt / 0.35);
+        // Vorschau: die Spirale steht, nur die Verwandlung läuft
+        const k = Math.min(1, (now - morphStart) / MORPH);
+        morph = morphFrom + (morphTo - morphFrom) * ease(k);
+        if (k >= 1) {
+          morph = morphTo;
+          settle();
+          // offen und fertig: nichts mehr zu rechnen, bis geschlossen wird
+          if (opened && (!bigTex || bigIn >= 1)) again = false;
+        }
+      } else {
+        t += (BASE + v) * dt;
+        v *= Math.exp(-dt * 1.6); // Schwung klingt ab
+        if (Math.abs(v) < 0.003) v = 0;
+      }
       // Fotos nach dem Laden weich einblenden
       for (const im of tex) if (im.tex && im.show < 1) im.show = Math.min(1, im.show + dt / 1.2);
       draw();
-      if (running && !reduce) raf = requestAnimationFrame(frame);
+      if (again) raf = requestAnimationFrame(frame);
     };
-    const start = () => {
-      if (!raf && running && !reduce) {
+    const start = (force) => {
+      if (!raf && running && (!reduce || force)) {
         last = performance.now();
         raf = requestAnimationFrame(frame);
       }
@@ -431,18 +472,13 @@ export default function Helix({ items }) {
       else if (["ArrowUp", "PageUp"].includes(e.key)) push(-5);
     };
     const onVisible = () => {
-      running = !document.hidden && !opened;
-      if (running) start();
+      running = !document.hidden;
+      if (running && !(opened && morph === morphTo)) start();
     };
     const onResize = () => {
       measure();
       // Vorschau offen: neu einpassen
-      if (opened && !busy) {
-        const a = opened.W / opened.H;
-        const W = Math.min(g.w * 0.88, 1500, g.h * 0.74 * a);
-        Object.assign(opened, { W, H: W / a, X: (g.w - W) / 2, Y: (g.h - W / a) / 2 - g.h * 0.012 });
-        Object.assign(fig.style, { left: `${opened.X}px`, top: `${opened.Y}px`, width: `${opened.W}px`, height: `${opened.H}px` }, fullState(opened));
-      }
+      if (opened) fit(opened);
       if (reduce) still();
       else draw();
     };
@@ -462,6 +498,7 @@ export default function Helix({ items }) {
     return () => {
       cancelAnimationFrame(hoverRaf);
       document.body.style.cursor = "";
+      root.removeAttribute("data-preview");
       pv.removeEventListener("click", closePreview);
       window.removeEventListener("click", onClick);
       window.removeEventListener("pointermove", onHover);
@@ -483,13 +520,6 @@ export default function Helix({ items }) {
       <canvas ref={canvas} className="stage" aria-hidden="true" />
       {/* Vorschau eines Bildes (wird per Skript befüllt und bewegt) */}
       <div ref={preview} className="preview" role="dialog" aria-modal="true" aria-label="Bildvorschau" hidden>
-        <div className="previewBg" />
-        <figure className="previewFig" data-fig="">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img data-small="" alt="" draggable={false} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img data-large="" alt="" draggable={false} />
-        </figure>
         <p className="previewCap" data-cap="" />
         <button type="button" className="previewClose" data-close="">
           Schließen <span aria-hidden="true">✕</span>

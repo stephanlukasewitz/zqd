@@ -39,42 +39,19 @@ h1, p { margin: 0; font-weight: 400; }
   height: 100%;
   display: block;
   pointer-events: none;
-  /* oben und unten läuft die Spirale weich ins Weiß – Logo und Fußzeile bleiben frei */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 13%, #000 30%, #000 72%, transparent 91%);
-  mask-image: linear-gradient(to bottom, transparent 13%, #000 30%, #000 72%, transparent 91%);
+  /* oben und unten läuft die Spirale weich ins Weiß (im Shader) – Logo und Fußzeile bleiben frei */
   opacity: 0;
   transition: opacity 1.2s ease 0.1s;
 }
 .stage[data-ready] { opacity: 1; }
 
-/* ---------- Vorschau eines Bildes aus der Spirale */
+/* ---------- Vorschau eines Bildes aus der Spirale (das Bild selbst zeichnet die WebGL-Fläche) */
 .preview { position: fixed; inset: 0; z-index: 20; cursor: zoom-out; }
 .preview[hidden] { display: none; }
-.previewBg {
-  position: absolute;
-  inset: 0;
-  background: rgb(255 255 255 / 0.96);
-  opacity: 0;
-  transition: opacity 0.55s ease;
-}
-.preview[data-open] .previewBg { opacity: 1; }
-.previewFig {
-  position: absolute;
-  margin: 0;
-  transform-origin: 50% 50%;
-  will-change: transform, clip-path;
-  background: #eee;
-}
-.previewFig img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.previewFig img[data-large] { opacity: 0; transition: opacity 0.4s ease; }
-.previewFig img:not([src]) { visibility: hidden; }
+/* Logo, Büros und Fußzeile treten zurück, solange ein Bild groß zu sehen ist */
+.top, .brands, .foot { transition: opacity 0.5s ease; }
+html[data-preview] .top, html[data-preview] .brands, html[data-preview] .foot { opacity: 0; pointer-events: none; }
+html[data-preview] .brand { pointer-events: none; }
 .previewCap, .previewClose {
   position: absolute;
   font-size: 13px;
@@ -82,7 +59,7 @@ h1, p { margin: 0; font-weight: 400; }
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-.preview[data-open] .previewCap, .preview[data-open] .previewClose { opacity: 1; transition: opacity 0.5s ease 0.45s; }
+html[data-preview] .previewCap, html[data-preview] .previewClose { opacity: 1; transition: opacity 0.5s ease 0.45s; }
 .previewCap { left: var(--margin); right: var(--margin); bottom: clamp(18px, 3.4vh, 34px); text-align: center; }
 .previewClose {
   top: clamp(18px, 3.4vh, 34px);
@@ -111,7 +88,7 @@ h1, p { margin: 0; font-weight: 400; }
   display: block;
   width: auto;
   height: clamp(54px, 8.5vh, 84px);
-  animation: in 1.2s var(--expo) both;
+  animation: in 1.2s var(--expo) backwards;
 }
 
 /* ---------- die beiden Büros */
@@ -129,7 +106,7 @@ h1, p { margin: 0; font-weight: 400; }
   display: grid;
   gap: 8px;
   max-width: 30vw;
-  animation: in 1.2s var(--expo) 0.15s both;
+  animation: in 1.2s var(--expo) 0.15s backwards;
 }
 .brand.ag { text-align: right; justify-items: end; animation-delay: 0.25s; }
 /* Namen der beiden Büros: als Schriftzug; mit „?logos“ in der Adresse als Logo (Wortmarke) */
@@ -174,7 +151,7 @@ html[data-logos] .brand { gap: 12px; }
   padding: 0 0 clamp(16px, 2.6vh, 26px);
   font-size: 12.5px;
   color: var(--mute);
-  animation: in 1.2s var(--expo) 0.4s both;
+  animation: in 1.2s var(--expo) 0.4s backwards;
 }
 .foot nav { display: flex; gap: 18px; justify-content: flex-end; }
 .foot a { transition: color 0.2s; }
@@ -186,10 +163,6 @@ html[data-logos] .brand { gap: 12px; }
 
 /* ---------- schmal: Büros untereinander über der Fußzeile */
 @media (max-width: 760px) {
-  .stage {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 13%, #000 24%, #000 50%, transparent 63%);
-    mask-image: linear-gradient(to bottom, transparent 13%, #000 24%, #000 50%, transparent 63%);
-  }
   .brands {
     flex-direction: column;
     justify-content: flex-end;
