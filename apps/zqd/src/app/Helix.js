@@ -391,7 +391,13 @@ export default function Helix({ items }) {
       pv.removeAttribute("data-open");
       animate(0);
     };
+    // Niedrige Bildschirme (Handy quer): keine Spirale, nur Logo und die beiden Büros (siehe CSS).
+    // Dann wird auch nichts gezeichnet oder gerechnet.
+    const compactQuery = window.matchMedia("(max-height: 520px)");
+    let compact = compactQuery.matches;
+
     const onClick = (e) => {
+      if (compact) return;
       if (opened || e.target.closest("a, button")) return;
       const j = pick(e.clientX, e.clientY);
       if (j != null) openPreview(j);
@@ -403,7 +409,7 @@ export default function Helix({ items }) {
       const { clientX, clientY, target } = e;
       hoverRaf = requestAnimationFrame(() => {
         hoverRaf = 0;
-        const over = !opened && !target.closest?.("a, button") && pick(clientX, clientY) != null;
+        const over = !compact && !opened && !target.closest?.("a, button") && pick(clientX, clientY) != null;
         document.body.style.cursor = over ? "pointer" : "";
       });
     };
@@ -477,8 +483,26 @@ export default function Helix({ items }) {
       else if (["ArrowUp", "PageUp"].includes(e.key)) push(-5);
     };
     const onVisible = () => {
-      running = !document.hidden;
+      running = !document.hidden && !compact;
       if (running && !(opened && morph === morphTo)) start();
+    };
+    const onCompact = () => {
+      compact = compactQuery.matches;
+      // Vorschau offen und Gerät gedreht: sofort schließen (ohne Animation)
+      if (compact && opened) {
+        root.removeAttribute("data-preview");
+        pv.removeAttribute("data-open");
+        morph = morphTo = 0;
+        settle();
+      }
+      if (compact) {
+        running = false;
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        measure();
+        onVisible();
+      }
     };
     const onResize = () => {
       measure();
@@ -490,7 +514,9 @@ export default function Helix({ items }) {
     measure();
     if (reduce) still();
     cv.setAttribute("data-ready", "");
+    if (compact) running = false;
     start();
+    compactQuery.addEventListener("change", onCompact);
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -504,6 +530,7 @@ export default function Helix({ items }) {
       cancelAnimationFrame(hoverRaf);
       document.body.style.cursor = "";
       root.removeAttribute("data-preview");
+      compactQuery.removeEventListener("change", onCompact);
       pv.removeEventListener("click", closePreview);
       window.removeEventListener("click", onClick);
       window.removeEventListener("pointermove", onHover);

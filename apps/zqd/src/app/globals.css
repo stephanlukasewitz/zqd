@@ -185,6 +185,34 @@ html[data-text] .name { line-height: 1.05; }
   .foot nav { gap: 14px; }
 }
 
+/* ---------- niedrige Bildschirme (Handy quer): nur Logo und die beiden Büros, keine Spirale */
+@media (max-height: 520px) {
+  .stage { display: none; }
+  .top { padding-top: clamp(14px, 4vh, 28px); }
+  .top img { height: clamp(44px, 13vh, 64px); }
+  .brands {
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding-bottom: 0;
+  }
+  .brand, .brand.ag {
+    max-width: none;
+    text-align: left;
+    justify-items: start;
+    gap: 0;
+    padding: clamp(14px, 4.5vh, 24px) 0;
+    border-top: 1px solid rgb(15 15 15 / 0.12);
+  }
+  .brand.ag { border-bottom: 1px solid rgb(15 15 15 / 0.12); }
+  .name { justify-content: space-between; align-items: center; width: 100%; font-size: 26px; }
+  .name .mark { width: min(56vw, 300px); }
+  .foot { grid-template-columns: 1fr auto; padding-bottom: clamp(10px, 3vh, 20px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .top img, .brand, .foot { animation: none; }
   .stage { transition: none; }
