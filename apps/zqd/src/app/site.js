@@ -1,6 +1,6 @@
 // Ziele der beiden Marken (bei Bedarf über Umgebungsvariablen anpassen)
 export const LINKS = {
-  zooquariumdesign: process.env.NEXT_PUBLIC_ZOOQUARIUMDESIGN_URL || "https://vercel.zqd-xyz.app",
+  zooquariumdesign: process.env.NEXT_PUBLIC_ZOOQUARIUMDESIGN_URL || "https://zooquariumdesign.com",
   architekturgarage: process.env.NEXT_PUBLIC_ARCHITEKTURGARAGE_URL || "https://www.architekturgarage.com",
 };
 export const CONTACT = {
