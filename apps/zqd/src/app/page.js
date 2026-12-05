@@ -37,9 +37,6 @@ export default function Home() {
         <span>
           {CONTACT.legal} · {CONTACT.street}, {CONTACT.city}
         </span>
-        <span className="hint" aria-hidden="true">
-          Scrollen dreht
-        </span>
         <nav aria-label="Rechtliches">
           <a href={`${LINKS.zooquariumdesign}/impressum`}>Impressum</a>
           <a href={`${LINKS.zooquariumdesign}/datenschutz`}>Datenschutz</a>

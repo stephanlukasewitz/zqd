@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-// Bilderspirale: Die Projektbilder beider Büros wandern langsam auf einer Helix nach oben.
+// Bilderspirale: Die Projektbilder beider Büros wandern als geschlossenes Band langsam eine
+// Helix hinab. Jede Karte ist entlang der Steigung schräg zugeschnitten, sodass Kante an Kante
+// liegt; das Motiv selbst bleibt gerade.
 // Die Seite selbst scrollt nicht – Mausrad, Wischen und Pfeiltasten beschleunigen die Spirale
 // (auch rückwärts), danach kommt sie wieder zur Ruhe. Pro Frame wird je Bild nur transform und
 // opacity geschrieben.
@@ -20,6 +22,7 @@ export default function Helix({ items }) {
     let R = 0;
     let H = 0;
     let turns = 4; // Windungen über die ganze Höhe
+    let skew = 0; // Steigung des Bandes (Grad)
     let t = 0; // Lage entlang der Spirale
     let v = reduce ? 0 : 0.5; // zusätzlicher Schwung (Start: die Spirale dreht sich ein)
     let last = performance.now();
@@ -35,24 +38,33 @@ export default function Helix({ items }) {
       turns = n / per;
       R = narrow ? w * 0.3 : Math.min(w * 0.19, h * 0.33, 300);
       H = turns * h * (narrow ? 0.27 : 0.4);
-      const chord = 2 * R * Math.sin(Math.PI / per);
-      el.style.setProperty("--tile", `${Math.round(chord * 0.94)}px`);
+      // Breite einer Karte: so, dass die Kanten benachbarter Karten aufeinandertreffen (2 px Fuge)
+      const width = 2 * R * Math.tan(Math.PI / per) - 2;
+      const height = width * 1.25;
+      // Steigung: Höhenversatz von Karte zu Karte über die Kartenbreite
+      const tan = H / n / (width + 2);
+      skew = (Math.atan(tan) * 180) / Math.PI;
+      el.style.setProperty("--tile", `${width.toFixed(1)}px`);
+      el.style.setProperty("--tile-h", `${height.toFixed(1)}px`);
+      // Motiv: Schrägschnitt ausgleichen und so weit vergrößern, dass es die schräge Karte füllt
+      el.style.setProperty("--unskew", `${(-skew).toFixed(3)}deg`);
+      el.style.setProperty("--cover", (1 + (width * tan) / height + 0.02).toFixed(4));
     };
 
     const place = () => {
       for (let i = 0; i < n; i++) {
         const tile = tiles.current[i];
         if (!tile) continue;
-        // s: Lage auf der Spirale 0…1 (unten → oben), läuft endlos um
+        // s: Lage auf der Spirale 0…1 (oben → unten), läuft endlos um
         let s = (i / n + t) % 1;
         if (s < 0) s += 1;
         const angle = s * turns * 360;
-        const y = (0.5 - s) * H;
+        const y = (s - 0.5) * H;
         // Tiefe: vorne klar, hinten zurückgenommen
         const front = (Math.cos((angle * Math.PI) / 180) + 1) / 2;
         // an beiden Enden weich ein- und ausblenden (dort springen die Bilder um)
         const edge = Math.min(1, s / 0.06, (1 - s) / 0.06);
-        tile.style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) translateZ(${R.toFixed(1)}px)`;
+        tile.style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) translateZ(${R.toFixed(1)}px) skewY(${skew.toFixed(3)}deg)`;
         tile.style.opacity = ((0.14 + 0.86 * front * front) * edge).toFixed(3);
       }
     };
