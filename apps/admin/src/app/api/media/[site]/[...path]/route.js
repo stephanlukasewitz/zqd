@@ -11,7 +11,7 @@ export async function GET(req, { params }) {
   const site = getSite(id);
   const rel = "/media/" + path.map(decodeURIComponent).join("/");
   if (!site || path.some((p) => p === ".." || p.includes("/"))) return new Response("Nicht gefunden", { status: 404 });
-  const file = await getRepo().read(mediaPath(site, rel));
+  const file = await getRepo(site).read(mediaPath(site, rel));
   if (!file) return new Response("Nicht gefunden", { status: 404 });
   const w = Math.min(1200, Math.max(80, parseInt(new URL(req.url).searchParams.get("w"), 10) || 480));
   const out = await sharp(file.data).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();

@@ -14,7 +14,8 @@ const KINDS = {
 
 export async function POST(req, { params }) {
   if (!(await getSession())) return Response.json({ error: "Nicht angemeldet." }, { status: 401 });
-  if (!getSite((await params).site)) return Response.json({ error: "Unbekannt" }, { status: 404 });
+  const site = getSite((await params).site);
+  if (!site) return Response.json({ error: "Unbekannt" }, { status: 404 });
   const kind = KINDS[new URL(req.url).searchParams.get("kind")] || KINDS.photo;
   const input = Buffer.from(await req.arrayBuffer());
   if (input.length > 8 * 1024 * 1024) return Response.json({ error: "Datei zu groß (max. 8 MB)." }, { status: 413 });
@@ -22,7 +23,7 @@ export async function POST(req, { params }) {
     let img = sharp(input, { failOn: "error" }).rotate().resize({ width: kind.max, height: kind.max, fit: "inside", withoutEnlargement: true });
     img = kind.format === "png" ? img.png({ compressionLevel: 9 }) : img.flatten({ background: "#fff" }).jpeg({ quality: 84, mozjpeg: true });
     const { data, info } = await img.toBuffer({ resolveWithObject: true });
-    const blob = await getRepo().createBlob(data);
+    const blob = await getRepo(site).createBlob(data);
     return Response.json({ blob, width: info.width, height: info.height });
   } catch (e) {
     console.error(e);

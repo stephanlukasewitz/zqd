@@ -126,8 +126,10 @@ async function writeOverrides(refs) {
   }
 }
 
-export function createGitHubRepo() {
-  const { base, draft } = cfg();
+// draftBranch: Entwurfs-Branch der jeweiligen Website (siehe lib/sites.js)
+export function createGitHubRepo(draftBranch) {
+  const { base, draft: fallback } = cfg();
+  const draft = draftBranch || fallback;
   let headPromise = null;
   let overrides = null;
 

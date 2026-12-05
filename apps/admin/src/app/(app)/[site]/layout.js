@@ -16,7 +16,7 @@ export default async function SiteLayout({ children, params }) {
           {site.name}
           <span className="dot">.</span>
         </Link>
-        <Nav site={site.id} />
+        <Nav site={site.id} sections={site.sections} />
         <form action={logout} className="foot">
           <button className="btn ghost sm">Abmelden</button>
         </form>

@@ -19,7 +19,7 @@ export default function Home() {
             <Link key={s.id} href={`/${s.id}`} className="card" style={{ textDecoration: "none" }}>
               <h2>{s.name}</h2>
               <p className="muted small" style={{ margin: "6px 0 0" }}>
-                Projekte, Startseite, Team, Texte
+                {s.sections.includes("startseite") ? "Projekte, Startseite, Team, Texte" : "Projekte, Team, Texte, Kontakt"}
               </p>
             </Link>
           ) : (

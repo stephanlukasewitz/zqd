@@ -7,7 +7,7 @@ import { thumbUrl } from "@/components/media";
 import SaveBar, { notifySaved } from "@/components/SaveBar";
 import { Img, Spinner, confirmDialog, toast } from "@/components/ui";
 
-export default function ProjectList({ site, initial }) {
+export default function ProjectList({ site, initial, hint }) {
   const [rows, setRows] = useState(initial);
   const [q, setQ] = useState("");
   const [err, setErr] = useState(null);
@@ -39,7 +39,7 @@ export default function ProjectList({ site, initial }) {
     });
   const remove = async (row) => {
     if (row.home.length)
-      return toast(`„${row.title}“ wird auf der Startseite verwendet (${row.home.join(", ")}). Ersetze es dort bitte zuerst.`, "err");
+      return toast(`„${row.title}“ wird fest auf der Website verwendet (${row.home.join(", ")}). Ersetze es dort bitte zuerst.`, "err");
     const ok = await confirmDialog({
       title: `„${row.title}“ löschen?`,
       text: "Das Projekt und seine Bilder werden im Entwurf entfernt. Live verschwindet es erst nach dem Veröffentlichen.",
@@ -71,7 +71,7 @@ export default function ProjectList({ site, initial }) {
         </div>
       </div>
       <p className="muted small" style={{ marginTop: -14, marginBottom: 18 }}>
-        Die Reihenfolge entspricht der Projektübersicht auf der Website.
+        Die Reihenfolge entspricht der Projektübersicht auf der Website.{hint ? ` ${hint}` : ""}
       </p>
       <div className="list">
         {shown.map((r) => {
@@ -82,7 +82,7 @@ export default function ProjectList({ site, initial }) {
               <div className="t">
                 <Link href={`/${site}/projekte/${r.slug}`}>{r.title}</Link>
                 {r.missing.length > 0 && <span className="tag">Übersetzung fehlt: {r.missing.map((l) => l.toUpperCase()).join(", ")}</span>}
-                {r.home.length > 0 && <span className="tag">Startseite</span>}
+                {r.home.length > 0 && <span className="tag">{r.homeTag || "Startseite"}</span>}
                 <div className="muted small">
                   {r.type} · {r.sub} · {r.count} {r.count === 1 ? "Bild" : "Bilder"}
                 </div>
@@ -101,7 +101,7 @@ export default function ProjectList({ site, initial }) {
                 <Link className="btn ghost sm" href={`/${site}/projekte/${r.slug}`}>
                   Bearbeiten
                 </Link>
-                <button className="icon" aria-label="Löschen" title={r.home.length ? "Wird auf der Startseite verwendet" : "Löschen"} onClick={() => remove(r)} disabled={!!deleting}>
+                <button className="icon" aria-label="Löschen" title={r.home.length ? `Wird verwendet: ${r.home.join(", ")}` : "Löschen"} onClick={() => remove(r)} disabled={!!deleting}>
                   {deleting === r.slug ? <Spinner size={12} /> : "✕"}
                 </button>
               </div>

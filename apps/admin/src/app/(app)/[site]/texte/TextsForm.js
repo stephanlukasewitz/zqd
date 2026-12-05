@@ -12,11 +12,13 @@ const GROUPS = {
   contact: "Kontakt",
   nav: "Navigation",
   ui: "Bedienelemente",
-  values: "Projektart, Leistungen, Länder",
+  values: "Projektart, Leistungen, Länder/Regionen",
   meta: "Suchmaschinen & Teilen",
   legal: "Impressum & Datenschutz",
   legalNav: "Rechtliches – Navigation",
+  form: "Kontaktformular",
   formErrors: "Formular – Fehlermeldungen",
+  footer: "Footer",
   notFound: "Seite nicht gefunden",
 };
 

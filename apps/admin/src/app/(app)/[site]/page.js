@@ -5,14 +5,17 @@ import { getProjects, readJSON } from "@/lib/content";
 export default async function Overview({ params }) {
   const site = await requireSite((await params).site);
   const [projects, team] = await Promise.all([getProjects(site), readJSON(site, "team.json", { people: [], partners: [] })]);
-  const untranslated = projects.filter((p) => !p.en?.text?.length || !p.tr?.text?.length).length;
-  const cards = [
+  const ag = site.kind === "architekturgarage";
+  const translated = (x) => (ag ? x?.title && x?.task?.length : x?.text?.length);
+  const untranslated = projects.filter((p) => !translated(p.en) || !translated(p.tr)).length;
+  const all = [
     ["/projekte", "Projekte", `${projects.length} Projekte${untranslated ? ` · ${untranslated} ohne vollständige Übersetzung` : ""}`],
     ["/startseite", "Startseite", "Startbild, Bildauswahl, Projektwolke"],
     ["/team", "Team & Partner", `${team.people.length} Personen · ${team.partners.length} Partner`],
     ["/texte", "Texte", "Alle Texte der Seite in Deutsch, Englisch und Türkisch"],
     ["/kontakt", "Kontaktdaten", "Adresse, Telefon, E-Mail, Karte"],
   ];
+  const cards = all.filter(([p]) => site.sections.includes(p.slice(1)));
   return (
     <>
       <div className="head">

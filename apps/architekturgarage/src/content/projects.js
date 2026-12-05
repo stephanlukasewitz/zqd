@@ -15,7 +15,9 @@ const SERVICE_ORDER = ["Beratung", "Konzeption", "Architektur", "Generalplanung"
 
 function localizeProject(p, lang) {
   const d = dictFor(lang);
-  const t = { ...p.de, ...Object.fromEntries(Object.entries(p[lang] || {}).filter(([, v]) => v != null && v !== "")) };
+  // leere Übersetzungen (auch leere Listen) fallen auf Deutsch zurück
+  const filled = (v) => v != null && v !== "" && !(Array.isArray(v) && v.length === 0);
+  const t = { ...p.de, ...Object.fromEntries(Object.entries(p[lang] || {}).filter(([, v]) => filled(v))) };
   const images = (p.images || []).map((im, i) => ({
     src: im.src,
     width: im.width,

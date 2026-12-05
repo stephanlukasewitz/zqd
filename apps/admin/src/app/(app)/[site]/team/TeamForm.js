@@ -30,7 +30,9 @@ function Mover({ i, n, move, remove }) {
   );
 }
 
-export default function TeamForm({ site, initial }) {
+export default function TeamForm({ site, kind, initial }) {
+  // Architekturgarage: ohne Aufgabenbereich/Berufserfahrung, Personen lassen sich ausblenden
+  const ag = kind === "architekturgarage";
   const [t, setT] = useState(initial);
   const [open, setOpen] = useState(null);
   const [lang, setLang] = useState("de");
@@ -91,7 +93,7 @@ export default function TeamForm({ site, initial }) {
           <button
             className="btn ghost sm"
             onClick={() => {
-              setT((x) => ({ ...x, people: [...x.people, { id: "", name: "", role: tri(), degree: tri(), focus: tri(), experience: tri(), email: "", image: null }] }));
+              setT((x) => ({ ...x, people: [...x.people, ag ? { id: "", name: "", role: tri(), degree: tri(), email: "", image: null, visible: true } : { id: "", name: "", role: tri(), degree: tri(), focus: tri(), experience: tri(), email: "", image: null }] }));
               setOpen(`p${t.people.length}`);
             }}
           >
@@ -105,7 +107,10 @@ export default function TeamForm({ site, initial }) {
                 {p.image ? <Img src={thumbUrl(site, p.image, 200)} /> : <span className="thumb" />}
                 <button type="button" className="t" onClick={() => setOpen(open === `p${i}` ? null : `p${i}`)} style={{ all: "unset", cursor: "pointer" }}>
                   {p.name || <span className="muted">Neue Person</span>}
-                  <div className="muted small">{p.role?.[lang] || p.role?.de}</div>
+                  <div className="muted small">
+                    {p.role?.[lang] || p.role?.de}
+                    {ag && p.visible === false && <span className="tag">Ausgeblendet</span>}
+                  </div>
                 </button>
                 <Mover i={i} n={t.people.length} move={move("people")} remove={() => remove("people", i, p.name)} />
               </div>
@@ -125,8 +130,17 @@ export default function TeamForm({ site, initial }) {
                     </div>
                     <Tri label="Funktion" lang={lang} value={p.role} onChange={(v) => upd("people", i, { role: v })} />
                     <Tri label="Abschluss / Qualifikation" lang={lang} value={p.degree} onChange={(v) => upd("people", i, { degree: v })} />
-                    <Tri label="Aufgabenbereich" lang={lang} value={p.focus} onChange={(v) => upd("people", i, { focus: v })} />
-                    <Tri label="Berufserfahrung" lang={lang} value={p.experience} onChange={(v) => upd("people", i, { experience: v })} />
+                    {ag ? (
+                      <label className="check">
+                        <input type="checkbox" checked={p.visible !== false} onChange={(e) => upd("people", i, { visible: e.target.checked })} />
+                        Auf der Website zeigen
+                      </label>
+                    ) : (
+                      <>
+                        <Tri label="Aufgabenbereich" lang={lang} value={p.focus} onChange={(v) => upd("people", i, { focus: v })} />
+                        <Tri label="Berufserfahrung" lang={lang} value={p.experience} onChange={(v) => upd("people", i, { experience: v })} />
+                      </>
+                    )}
                   </div>
                 </div>
               )}

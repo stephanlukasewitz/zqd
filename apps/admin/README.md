@@ -3,9 +3,20 @@
 Eigene Anmeldung (E-Mail + Passwort), unabhängig vom GitHub-Konto. Das Dashboard schreibt über einen
 GitHub-Schlüssel, der nur auf dieses Repository zugreifen darf.
 
+Verwaltete Websites (siehe `src/lib/sites.js`): **Zooquariumdesign** und **Architekturgarage**. Jede Website hat ihren
+eigenen Entwurf – Veröffentlichen oder Verwerfen betrifft immer nur die Seite, in der man gerade ist.
+
+| Website | Entwurfs-Branch | Bereiche |
+| --- | --- | --- |
+| Zooquariumdesign | `entwurf` | Projekte, Startseite, Team & Partner, Texte, Kontaktdaten |
+| Architekturgarage | `entwurf-architekturgarage` | Projekte, Team & Partner, Texte, Kontaktdaten |
+
+Architekturgarage: Die Startseite zeigt automatisch die ersten Projekte der Projektliste (ohne Pläne als Titelbild);
+Bild 7 von „Amazonia, Tropical Islands“ ist das große Bild auf der Startseite und der Footer-Hintergrund.
+
 ## Ablauf
 
-1. Änderungen speichern → sie landen als Commit auf dem Branch `entwurf`. Die Live-Seite bleibt unverändert.
+1. Änderungen speichern → sie landen als Commit auf dem Entwurfs-Branch der Website. Die Live-Seite bleibt unverändert.
 2. Vercel baut daraus automatisch eine Vorschau (ca. 2 Minuten). Oben im Dashboard erscheint „Vorschau ansehen“.
 3. „Veröffentlichen“ übernimmt den Entwurf in `main` → Vercel aktualisiert die Live-Seite. Der Branch `entwurf` wird gelöscht.
 4. „Verwerfen“ löscht den Entwurf (alle Änderungen seit der letzten Veröffentlichung).
@@ -38,6 +49,8 @@ Vercel → Add New → Project → Repository `zqd` importieren
 | `GITHUB_REPO` | `stephanlukasewitz/zqd` |
 | `LIVE_URL_ZOOQUARIUMDESIGN` | optional, Adresse der Live-Seite (Standard: https://vercel.zqd-xyz.app) |
 | `VERCEL_PROJECT_ZOOQUARIUMDESIGN` | optional, Name des Vercel-Projekts der Website (Standard: `zqd`) |
+| `LIVE_URL_ARCHITEKTURGARAGE` | optional, Adresse der Live-Seite (Standard: https://architekturgarage.vercel.app) |
+| `VERCEL_PROJECT_ARCHITEKTURGARAGE` | optional, Name des Vercel-Projekts der Architekturgarage (Standard: `architekturgarage`) |
 
 Statt `ADMIN_PASSWORD` kann auch nur ein Hash hinterlegt werden: `pnpm --filter admin passwort` → `ADMIN_PASSWORD_HASH`.
 

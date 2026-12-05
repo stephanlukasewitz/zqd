@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { requireSite } from "@/lib/sites";
-import { readJSON, getTexts, TYPES, SERVICES, getProjects, contentPath, homeUsage } from "@/lib/content";
+import { readJSON, getTexts, TYPES, SERVICES, AG_TYPES, AG_SERVICES, AG_KINDS, AG_FIXED, getProjects, contentPath, homeUsage, usageOf } from "@/lib/content";
 import { getRepo } from "@/lib/repo";
 import ProjectForm from "./ProjectForm";
+import AgProjectForm from "./AgProjectForm";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -17,10 +18,30 @@ export default async function ProjectPage({ params }) {
     isNew ? null : readJSON(site, `projects/${slug}.json`),
     getTexts(site),
     getProjects(site),
-    isNew ? false : getRepo().existsLive(contentPath(site, `projects/${slug}.json`)),
+    isNew ? false : getRepo(site).existsLive(contentPath(site, `projects/${slug}.json`)),
     readJSON(site, "home.json", {}),
   ]);
   if (!isNew && !project) notFound();
+
+  if (site.kind === "architekturgarage") {
+    const empty = { title: "", city: "", category: "", facts: [], task: [], approach: [] };
+    const regions = Object.keys(texts.de?.values?.regions || {}).sort((a, b) => a.localeCompare(b, "de"));
+    return (
+      <AgProjectForm
+        site={site.id}
+        isNew={isNew}
+        initial={project || { slug: "", types: [], services: [], region: "Hamburg", year: null, de: empty, en: empty, tr: empty, images: [] }}
+        types={AG_TYPES}
+        services={AG_SERVICES}
+        kinds={AG_KINDS}
+        regions={regions}
+        liveUrl={live ? site.liveUrl : null}
+        usage={isNew ? [] : usageOf(site, null, slug)}
+        fixedImage={slug === AG_FIXED.project ? AG_FIXED.image : null}
+        slugs={all.map((p) => p.slug)}
+      />
+    );
+  }
   // Länder: vorhandene Werte + Übersetzungen
   const countries = [...new Set(all.map((p) => p.country).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
   const countryLabels = Object.fromEntries(

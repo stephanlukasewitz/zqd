@@ -2,7 +2,7 @@
 import { getSite } from "@/lib/sites";
 import { getRepo } from "@/lib/repo";
 import { assertSession } from "@/lib/session";
-import { LANGS, TYPES, SERVICES, contentPath, getProjects, homeUsage, json, mediaPath, readJSON, write } from "@/lib/content";
+import { LANGS, TYPES, SERVICES, AG_TYPES, AG_SERVICES, contentPath, getProjects, json, mediaPath, readJSON, usageOf, write } from "@/lib/content";
 
 // Alle Aktionen: angemeldet sein, Website prüfen, Fehler als Text zurückgeben
 function action(fn) {
@@ -40,16 +40,17 @@ const resolveMedia = (site, changes) =>
 const pad = (n) => String(n).padStart(2, "0");
 
 export const publishDraft = action(async (site) => {
-  await getRepo().publish(`Inhalte veröffentlicht (${site.name})`);
+  await getRepo(site).publish(`Inhalte veröffentlicht (${site.name})`);
 });
 
 export const discardDraft = action(async (site) => {
-  await getRepo().discard(site);
+  await getRepo(site).discard(site);
 });
 
 // ---------- Projekte
 export const saveProject = action(async (site, input) => {
-  const repo = getRepo();
+  if (site.kind === "architekturgarage") return saveAgProject(site, input);
+  const repo = getRepo(site);
   const isNew = !!input.isNew;
   const slug = str(input.slug, 80);
   if (!SLUG.test(slug)) throw new Error("Die Adresse darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.");
@@ -127,10 +128,85 @@ export const saveProject = action(async (site, input) => {
   return { ok: true, slug };
 });
 
+// Architekturgarage: anderer Aufbau der Projektdatei (siehe apps/architekturgarage/src/content/projects.js)
+async function saveAgProject(site, input) {
+  const repo = getRepo(site);
+  const isNew = !!input.isNew;
+  const slug = str(input.slug, 80);
+  if (!SLUG.test(slug)) throw new Error("Die Adresse darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.");
+  if (slug === "neu") throw new Error("Die Adresse „neu“ ist reserviert. Wähle bitte eine andere.");
+  const index = await readJSON(site, "projects/index.json", []);
+  const old = isNew ? null : await readJSON(site, `projects/${slug}.json`);
+  if (isNew && index.includes(slug)) throw new Error("Es gibt bereits ein Projekt mit dieser Adresse.");
+  if (!isNew && !old) throw new Error("Projekt nicht gefunden.");
+
+  const d = input.data || {};
+  const types = AG_TYPES.filter((t) => (d.types || []).includes(t));
+  const services = AG_SERVICES.filter((t) => (d.services || []).includes(t));
+  const region = str(d.region, 80);
+  if (!region) throw new Error("Gib bitte eine Region an.");
+  const year = d.year === "" || d.year == null ? null : Number.isFinite(+d.year) ? Math.round(+d.year) : str(d.year, 20);
+  const facts = (v) =>
+    (Array.isArray(v) ? v : [])
+      .filter((x) => Array.isArray(x) && str(x[1]))
+      .map(([k, val]) => [str(k, 120), str(val, 500)])
+      .slice(0, 20);
+  const lang = (l) => {
+    const x = d[l] || {};
+    return {
+      title: str(x.title, 200),
+      city: str(x.city, 120),
+      category: str(x.category, 200),
+      facts: facts(x.facts),
+      task: strList(x.task),
+      approach: strList(x.approach),
+    };
+  };
+  const de = lang("de");
+  if (!de.title) throw new Error("Gib bitte einen deutschen Titel an.");
+  if (!de.task.length) throw new Error("Beschreib bitte kurz die Aufgabe (auf Deutsch).");
+
+  // Bilder: vorhandene behalten, neue nummerieren, entfernte löschen; Bildart und Unterschrift je Bild
+  const dir = `/media/projects/${slug}`;
+  const existing = await repo.list(mediaPath(site, dir));
+  let next = Math.max(0, ...existing.map((p) => parseInt(p.split("/").pop(), 10) || 0)) + 1;
+  const changes = [];
+  const images = (input.images || [])
+    .map((img) => {
+      const placed = placeImage(img, () => `${dir}/${pad(next++)}.jpg`, changes);
+      if (!placed) return null;
+      const kind = ["plan", "rendering"].includes(img.kind) ? img.kind : undefined;
+      const caption = Object.fromEntries(LANGS.map((l) => [l, str(img.caption?.[l], 300)]));
+      return { ...placed, ...(kind ? { kind } : {}), ...(caption.de ? { caption } : {}) };
+    })
+    .filter(Boolean);
+  if (!images.length) throw new Error("Füge bitte mindestens ein Bild hinzu.");
+  const keep = new Set(images.map((i) => i.src));
+  for (const img of old?.images || []) if (!keep.has(img.src)) changes.push({ path: mediaPath(site, img.src), delete: true });
+
+  const project = { slug, types, services, region, year, images, de, en: lang("en"), tr: lang("tr") };
+  changes.push(write(site, `projects/${slug}.json`, project));
+  if (isNew) changes.push(write(site, "projects/index.json", [slug, ...index]));
+
+  // Neue Region: Übersetzungen in die Texte eintragen (Filter auf der Projektseite)
+  const labels = input.regionLabels || {};
+  for (const l of LANGS) {
+    const t = await readJSON(site, `texts/${l}.json`, {});
+    t.values ??= {};
+    t.values.regions ??= {};
+    if (t.values.regions[region]) continue;
+    t.values.regions[region] = (l === "de" ? region : str(labels[l], 80)) || region;
+    changes.push(write(site, `texts/${l}.json`, t));
+  }
+
+  await repo.commit(resolveMedia(site, changes), `${isNew ? "Projekt angelegt" : "Projekt bearbeitet"}: ${de.title}`);
+  return { ok: true, slug };
+}
+
 export const deleteProject = action(async (site, slug) => {
   const home = await readJSON(site, "home.json");
-  const used = homeUsage(home, slug);
-  if (used.length) throw new Error(`Das Projekt wird auf der Startseite verwendet (${used.join(", ")}). Ersetze es dort bitte zuerst.`);
+  const used = usageOf(site, home, slug);
+  if (used.length) throw new Error(`Das Projekt wird fest auf der Website verwendet (${used.join(", ")}). Ersetze es dort bitte zuerst.`);
   const p = await readJSON(site, `projects/${slug}.json`);
   if (!p) throw new Error("Projekt nicht gefunden.");
   const index = await readJSON(site, "projects/index.json", []);
@@ -139,19 +215,19 @@ export const deleteProject = action(async (site, slug) => {
     { path: contentPath(site, `projects/${slug}.json`), delete: true },
     ...(p.images || []).map((i) => ({ path: mediaPath(site, i.src), delete: true })),
   ];
-  await getRepo().commit(changes, `Projekt gelöscht: ${p.de?.title || slug}`);
+  await getRepo(site).commit(changes, `Projekt gelöscht: ${p.de?.title || slug}`);
 });
 
 export const reorderProjects = action(async (site, order) => {
   const index = await readJSON(site, "projects/index.json", []);
   const clean = order.filter((s) => index.includes(s));
   if (clean.length !== index.length || new Set(clean).size !== clean.length) throw new Error("Reihenfolge unvollständig.");
-  await getRepo().commit([write(site, "projects/index.json", clean)], "Reihenfolge der Projekte geändert");
+  await getRepo(site).commit([write(site, "projects/index.json", clean)], "Reihenfolge der Projekte geändert");
 });
 
 // ---------- Startseite
 export const saveHome = action(async (site, input) => {
-  const repo = getRepo();
+  const repo = getRepo(site);
   const old = await readJSON(site, "home.json");
   const slugs = new Set((await getProjects(site)).map((p) => p.slug));
   const ref = (r) => {
@@ -180,15 +256,23 @@ export const saveHome = action(async (site, input) => {
 
 // ---------- Team & Partner
 export const saveTeam = action(async (site, input) => {
-  const repo = getRepo();
+  const repo = getRepo(site);
   const old = await readJSON(site, "team.json", { people: [], partners: [] });
   const changes = [];
   const tri = (v) => Object.fromEntries(LANGS.map((l) => [l, str(v?.[l], 300)]));
   const uid = () => Math.random().toString(36).slice(2, 8);
+  const ag = site.kind === "architekturgarage";
   const people = (input.people || []).map((p) => {
     const id = SLUG.test(p.id || "") ? p.id : `person-${uid()}`;
     const image = placeImage(p.image, () => `/media/team/${id}-${uid()}.jpg`, changes);
     if (!str(p.name)) throw new Error("Jede Person braucht einen Namen.");
+    // Architekturgarage: ohne Aufgabenbereich/Berufserfahrung, dafür „auf der Website zeigen“;
+    // ausgeblendete Personen dürfen (noch) ohne Foto sein
+    if (ag) {
+      const visible = p.visible !== false;
+      if (visible && !image) throw new Error(`Füge bitte ein Foto für ${p.name} hinzu oder blende die Person aus.`);
+      return { id, name: str(p.name, 120), role: tri(p.role), degree: tri(p.degree), email: str(p.email, 120), image, visible };
+    }
     if (!image) throw new Error(`Füge bitte ein Foto für ${p.name} hinzu.`);
     return { id, name: str(p.name, 120), role: tri(p.role), degree: tri(p.degree), focus: tri(p.focus), experience: tri(p.experience), email: str(p.email, 120), image };
   });
@@ -200,7 +284,7 @@ export const saveTeam = action(async (site, input) => {
     const field = tri(p.field);
     return { id, name: str(p.name, 120), field: field.de ? field : null, url: str(p.url, 300), logo };
   });
-  const keep = new Set([...people.map((p) => p.image.src), ...partners.map((p) => p.logo.src)]);
+  const keep = new Set([...people.map((p) => p.image?.src), ...partners.map((p) => p.logo.src)]);
   for (const src of [...old.people.map((p) => p.image?.src), ...old.partners.map((p) => p.logo?.src)])
     if (src && !keep.has(src)) changes.push({ path: mediaPath(site, src), delete: true });
   changes.push(write(site, "team.json", { ...old, people, partners }));
@@ -216,16 +300,26 @@ export const saveTexts = action(async (site, texts) => {
     if (json(cur) !== json(texts[l])) changes.push(write(site, `texts/${l}.json`, texts[l]));
   }
   if (!changes.length) return { ok: true, unchanged: true };
-  await getRepo().commit(changes, "Texte bearbeitet");
+  await getRepo(site).commit(changes, "Texte bearbeitet");
 });
 
 // ---------- Kontaktdaten
 export const saveSiteInfo = action(async (site, input) => {
   const old = await readJSON(site, "site.json", {});
+  if (site.kind === "architekturgarage") {
+    // Land und Markenhinweis gibt es hier je Sprache
+    const next = { ...old };
+    for (const k of ["legalName", "email", "phone", "street", "zip", "city", "mapsQuery"]) if (k in input) next[k] = str(input[k], 500);
+    for (const k of ["country", "brandNote"]) if (input[k]) next[k] = Object.fromEntries(LANGS.map((l) => [l, str(input[k][l], 200)]));
+    const lat = parseFloat(input.lat), lng = parseFloat(input.lng);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) next.geo = { lat, lng };
+    await getRepo(site).commit([write(site, "site.json", next)], "Kontaktdaten bearbeitet");
+    return;
+  }
   const keys = ["legalName", "description", "email", "phone", "street", "zip", "city", "country", "mapsQuery"];
   const next = { ...old };
   for (const k of keys) if (k in input) next[k] = str(input[k], 500);
   const lat = parseFloat(input.lat), lng = parseFloat(input.lng);
   if (Number.isFinite(lat) && Number.isFinite(lng)) next.geo = { lat, lng };
-  await getRepo().commit([write(site, "site.json", next)], "Kontaktdaten bearbeitet");
+  await getRepo(site).commit([write(site, "site.json", next)], "Kontaktdaten bearbeitet");
 });

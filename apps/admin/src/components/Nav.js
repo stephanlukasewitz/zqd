@@ -3,22 +3,22 @@ import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { Spinner } from "./ui";
 
-const ITEMS = [
-  ["", "Übersicht"],
-  ["/projekte", "Projekte"],
-  ["/startseite", "Startseite"],
-  ["/team", "Team & Partner"],
-  ["/texte", "Texte"],
-  ["/kontakt", "Kontaktdaten"],
-];
+const LABELS = {
+  projekte: "Projekte",
+  startseite: "Startseite",
+  team: "Team & Partner",
+  texte: "Texte",
+  kontakt: "Kontaktdaten",
+};
 
 function Pending() {
   const { pending } = useLinkStatus();
   return pending ? <Spinner size={11} /> : null;
 }
 
-export default function Nav({ site }) {
+export default function Nav({ site, sections }) {
   const path = usePathname();
+  const ITEMS = [["", "Übersicht"], ...sections.map((k) => [`/${k}`, LABELS[k]])];
   return (
     <nav className="nav">
       {ITEMS.map(([p, label]) => {

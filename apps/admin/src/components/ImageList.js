@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { thumbUrl, uploadImage } from "./media";
 import { Img, Spinner, toast } from "./ui";
 
-// Bilder eines Projekts: Reihenfolge per Ziehen oder Pfeilen, erstes Bild = Titelbild
-export default function ImageList({ site, images, onChange, onUploading }) {
+// Bilder eines Projekts: Reihenfolge per Ziehen oder Pfeilen, erstes Bild = Titelbild.
+// renderMeta(img, i, update): optionale Felder je Bild (z. B. Bildunterschrift)
+export default function ImageList({ site, images, onChange, onUploading, renderMeta }) {
   const input = useRef(null);
   const [drag, setDrag] = useState(null);
   const [over, setOver] = useState(null);
@@ -15,6 +16,9 @@ export default function ImageList({ site, images, onChange, onUploading }) {
   }, [uploading, onUploading]);
   const [err, setErr] = useState(null);
   const [dropOver, setDropOver] = useState(false);
+  // Beim Tippen in Feldern eines Bildes nicht versehentlich ziehen
+  const [noDrag, setNoDrag] = useState(false);
+  const update = (i, patch) => onChange((cur) => cur.map((x, j) => (j === i ? { ...x, ...patch } : x)));
 
   const move = (from, to) => {
     if (to < 0 || to >= images.length || from === to) return;
@@ -50,12 +54,13 @@ export default function ImageList({ site, images, onChange, onUploading }) {
 
   return (
     <div>
-      <div className="images">
+      <div className={`images${renderMeta ? " withMeta" : ""}`}>
         {images.map((img, i) => (
           <div
             key={img.src || img.blob}
             className={`img${drag === i ? " dragging" : ""}${over === i && drag !== i ? " over" : ""}`}
-            draggable
+            draggable={!noDrag}
+            onPointerDownCapture={(e) => setNoDrag(!!e.target.closest(".meta"))}
             onDragStart={(e) => {
               setDrag(i);
               e.dataTransfer.effectAllowed = "move";
@@ -92,6 +97,7 @@ export default function ImageList({ site, images, onChange, onUploading }) {
                 ✕
               </button>
             </div>
+            {renderMeta && <div className="meta">{renderMeta(img, i, (patch) => update(i, patch))}</div>}
           </div>
         ))}
         {pending.map((j) => (

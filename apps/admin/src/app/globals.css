@@ -121,6 +121,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); }
 .img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
 .img .bar { display: flex; gap: 4px; padding: 6px; justify-content: space-between; align-items: center; background: #fff; }
 .img .badge { position: absolute; top: 6px; left: 6px; font-size: 11px; background: var(--ink); color: #fff; padding: 2px 7px; border-radius: 99px; }
+.images.withMeta { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.img .meta { display: grid; gap: 6px; padding: 0 6px 8px; background: #fff; }
+.img .meta input, .img .meta select { font-size: 12px; padding: 6px 8px; }
 .img.dragging { opacity: 0.4; }
 .img.over { outline: 2px solid var(--ink); }
 .drop { white-space: pre-line; border: 1px dashed #c8c8c8; border-radius: 8px; display: grid; place-items: center; min-height: 140px; color: var(--muted); font-size: 14px; cursor: pointer; text-align: center; padding: 12px; }
