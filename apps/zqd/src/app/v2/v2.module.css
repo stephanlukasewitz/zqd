@@ -1,0 +1,183 @@
+/* Variante 2 „Zwei Welten“ */
+.page {
+  --split: 50%;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: #0f0f0f;
+  color: #fff;
+  touch-action: none;
+  overflow: hidden;
+}
+
+/* ---------- eine Hälfte = ein Büro */
+.panel {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+  animation: open 1.5s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.panel[data-side="left"] { width: var(--split); }
+.panel[data-side="right"] { width: calc(100% - var(--split)); animation-delay: 0.08s; }
+@keyframes open {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.panel[data-side="right"] { animation-name: openDown; }
+@keyframes openDown {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Bilder: füllen die Hälfte, bleiben beim Verschieben der Trennlinie an der Außenkante verankert */
+.slide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 63vw;
+  overflow: hidden;
+}
+.panel[data-side="left"] .slide { left: 0; }
+.panel[data-side="right"] .slide { right: 0; }
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* dunkler Verlauf unten und oben – Schrift bleibt lesbar */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0) 46%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0) 26%);
+  transition: opacity 0.6s ease;
+}
+
+.text {
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(64px, 11vh, 110px);
+  display: grid;
+  gap: 14px;
+  animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+}
+.panel[data-side="left"] .text { left: var(--margin); }
+.panel[data-side="right"] .text { right: var(--margin); text-align: right; justify-items: end; }
+/* Logos der beiden Büros (helle Wortmarken) */
+.name {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: clamp(26px, 3.2vw, 52px);
+  line-height: 1;
+}
+.name img {
+  display: block;
+  width: clamp(230px, 27vw, 440px);
+  height: auto;
+}
+/* schwarze Wortmarke auf dunklem Bild: umkehren (weiße Schrift, weißer Kasten) */
+.name img[data-invert] { filter: invert(1); }
+.arrow {
+  display: inline-block;
+  font-size: 0.55em;
+  opacity: 0.6;
+  transform: translateY(-0.3em);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+}
+.panel:hover .arrow,
+.panel:focus-visible .arrow { opacity: 1; transform: translate(0.16em, -0.46em); }
+.sub { font-size: 15px; opacity: 0.82; }
+.panel:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+
+/* Bildtitel oben außen */
+.caption {
+  position: absolute;
+  z-index: 4;
+  top: clamp(26px, 4.6vh, 46px);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  opacity: 0.86;
+  overflow: hidden;
+}
+.panel[data-side="left"] .caption { left: var(--margin); }
+.panel[data-side="right"] .caption { right: var(--margin); }
+.captionIn { display: block; animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+.captionIn > span { opacity: 0.6; margin-right: 8px; font-variant-numeric: tabular-nums; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* ---------- Logo auf der Trennlinie */
+.logo {
+  position: absolute;
+  z-index: 6;
+  top: clamp(20px, 3.8vh, 40px);
+  left: var(--split);
+  margin: 0;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 7px;
+  animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+.logo img { display: block; width: auto; height: clamp(50px, 7.6vh, 76px); }
+/* feine Linie zwischen den Welten */
+.page::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 1px;
+  background: rgb(255 255 255 / 0.55);
+  pointer-events: none;
+}
+
+/* ---------- Fußzeile */
+.foot {
+  position: absolute;
+  z-index: 6;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: clamp(16px, 2.6vh, 26px);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 0.78);
+  pointer-events: none;
+  animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+}
+.foot nav { display: flex; gap: 18px; pointer-events: auto; }
+.foot a { color: inherit; transition: color 0.2s; }
+.foot a:hover { color: #fff; }
+
+/* ---------- schmal: die beiden Welten übereinander */
+@media (max-width: 760px) {
+  .page { flex-direction: column; }
+  .panel[data-side="left"], .panel[data-side="right"] { width: 100%; height: 50%; }
+  .slide { width: 100%; }
+  .text { bottom: 22px; gap: 9px; }
+  .panel[data-side="right"] .text { bottom: 58px; left: var(--margin); right: auto; text-align: left; justify-items: start; }
+  .name { font-size: 26px; }
+  .name img { width: min(62vw, 260px); }
+  .sub { font-size: 14px; }
+  .caption { top: 18px; font-size: 11.5px; max-width: 60vw; }
+  .panel[data-side="right"] .caption { left: var(--margin); right: auto; top: 46px; }
+  .logo { top: 50%; left: auto; right: var(--margin); transform: translateY(-50%); padding: 6px; }
+  .logo img { height: 56px; }
+  .page::after { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 1px; }
+  .foot { font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .text, .captionIn, .logo, .foot { animation: none; }
+}

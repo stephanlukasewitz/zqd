@@ -1,0 +1,90 @@
+{
+  "zoo": [
+    {
+      "src": "/v2/zoo-01.webp",
+      "w": 1700,
+      "h": 1133,
+      "title": "Eismeer",
+      "place": "Tierpark Hagenbeck, Hamburg"
+    },
+    {
+      "src": "/v2/zoo-02.webp",
+      "w": 1700,
+      "h": 1133,
+      "title": "Polarium",
+      "place": "Zoologischer Garten Rostock, Rostock"
+    },
+    {
+      "src": "/v2/zoo-03.webp",
+      "w": 1700,
+      "h": 1275,
+      "title": "Orang-Utan-Dome",
+      "place": "Tierpark Hagenbeck, Hamburg"
+    },
+    {
+      "src": "/v2/zoo-04.webp",
+      "w": 1700,
+      "h": 956,
+      "title": "Artenschutz-Aquarium",
+      "place": "Tiergarten Schönbrunn, Wien"
+    },
+    {
+      "src": "/v2/zoo-05.webp",
+      "w": 1700,
+      "h": 925,
+      "title": "Haus der Giganten",
+      "place": "Parco Natura Viva, Verona"
+    },
+    {
+      "src": "/v2/zoo-06.webp",
+      "w": 1700,
+      "h": 1133,
+      "title": "Elefantenfreilaufhalle",
+      "place": "Tierpark Hagenbeck, Hamburg"
+    }
+  ],
+  "ag": [
+    {
+      "src": "/v2/ag-01.webp",
+      "w": 1700,
+      "h": 956,
+      "title": "Mehrfamilienhaus Seevetal",
+      "place": "Seevetal"
+    },
+    {
+      "src": "/v2/ag-02.webp",
+      "w": 1700,
+      "h": 1275,
+      "title": "Bewegungsbad Rheumaklinik",
+      "place": "Bad Wildungen"
+    },
+    {
+      "src": "/v2/ag-03.webp",
+      "w": 1700,
+      "h": 1134,
+      "title": "Amazonia, Tropical Islands",
+      "place": "Krausnick"
+    },
+    {
+      "src": "/v2/ag-04.webp",
+      "w": 1345,
+      "h": 764,
+      "title": "Arborea Marina Resort",
+      "place": "Neustadt in Holstein"
+    },
+    {
+      "src": "/v2/ag-05.webp",
+      "w": 1363,
+      "h": 762,
+      "title": "Erweiterung Pflegebereich Elbschloss-Residenz",
+      "place": "Hamburg"
+    },
+    {
+      "src": "/v2/ag-06.webp",
+      "w": 1363,
+      "h": 840,
+      "title": "Wellnessanlage Elbschloss-Residenz",
+      "place": "Hamburg"
+    }
+  ]
+}

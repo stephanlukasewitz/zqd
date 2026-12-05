@@ -18,13 +18,17 @@ export default function Home() {
       <main className="brands" aria-label="Unsere Büros">
         <a className="brand zoo" href={LINKS.zooquariumdesign}>
           <span className="name">
-            Zooquariumdesign <span className="arrow" aria-hidden="true">↗</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brands/zooquariumdesign.svg" alt="Zooquariumdesign" width="1408" height="114" />
+            <span className="arrow" aria-hidden="true">↗</span>
           </span>
           <span className="sub">Architektur für Zoos und Aquarien</span>
         </a>
         <a className="brand ag" href={LINKS.architekturgarage}>
           <span className="name">
-            Architekturgarage <span className="arrow" aria-hidden="true">↗</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brands/architekturgarage.svg" alt="Architekturgarage" width="1886" height="177" />
+            <span className="arrow" aria-hidden="true">↗</span>
           </span>
           <span className="sub">Architektur und Generalplanung</span>
         </a>
