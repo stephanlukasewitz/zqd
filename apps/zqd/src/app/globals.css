@@ -99,9 +99,6 @@ html[data-logos] .name .word { display: none; }
 html[data-logos] .name .mark { display: block; }
 html[data-logos] .name { line-height: 1; }
 html[data-logos] .brand { gap: 12px; }
-
-/* Bilderkugel: ohne Verlauf oben/unten (die Kugel endet von selbst) */
-.stage.globe { -webkit-mask-image: none; mask-image: none; }
 .arrow {
   display: inline-block;
   font-size: 0.62em;

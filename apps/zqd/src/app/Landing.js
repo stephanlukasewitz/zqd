@@ -1,7 +1,7 @@
 import { CONTACT, LINKS } from "./site";
 
 // Rahmen der Startseite: ein Bildschirm mit Logo, den beiden Büros links und rechts und der
-// Fußzeile. Dazwischen liegt die jeweilige Bühne (Bilderspirale, Bilderkugel …).
+// Fußzeile. Dazwischen liegt die Bühne (Bilderspirale).
 // Die Büros stehen als Schriftzug da; mit „?logos“ in der Adresse erscheinen stattdessen ihre Logos
 // (siehe layout.js und globals.css).
 export default function Landing({ children }) {
