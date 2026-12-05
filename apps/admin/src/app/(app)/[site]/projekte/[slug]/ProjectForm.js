@@ -8,6 +8,7 @@ import ImageList from "@/components/ImageList";
 import SaveBar, { notifySaved } from "@/components/SaveBar";
 import { forSave } from "@/components/media";
 import { Spinner, confirmDialog, toast } from "@/components/ui";
+import ArrowUpRight from "@/components/ArrowUpRight";
 
 // Absätze: durch Leerzeile getrennt. Kennzahlen: eine pro Zeile.
 const toParas = (arr) => (arr || []).join("\n\n");
@@ -151,7 +152,7 @@ export default function ProjectForm({ site, isNew, initial, types, services, cou
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             {liveUrl ? (
               <a className="btn ghost sm" href={`${liveUrl}/projekte/${initial.slug}`} target="_blank" rel="noreferrer">
-                Live ansehen ↗
+                Live ansehen <ArrowUpRight size="0.8em" />
               </a>
             ) : (
               <span className="tag" style={{ margin: 0 }}>Noch nicht veröffentlicht</span>

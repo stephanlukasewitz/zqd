@@ -7,6 +7,7 @@ import Reveal from "@/components/fx/Reveal";
 import { pageMeta } from "@/i18n/meta";
 import { getDict, getLang } from "@/i18n/server";
 import styles from "./page.module.css";
+import ArrowUpRight from "@/components/ArrowUpRight";
 
 export async function generateMetadata() {
   const d = await getDict();
@@ -90,7 +91,7 @@ export default async function KontaktPage() {
               rel="noopener noreferrer"
               className={styles.route}
             >
-              {t.route} <span aria-hidden="true">{"↗\uFE0E"}</span>
+              {t.route} <ArrowUpRight size="0.75em" />
               <span className="sr-only">{t.routeNote}</span>
             </a>
           </div>

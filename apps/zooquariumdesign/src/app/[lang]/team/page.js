@@ -6,6 +6,7 @@ import { fmt } from "@/i18n/config";
 import { pageMeta } from "@/i18n/meta";
 import { getDict, getLang } from "@/i18n/server";
 import styles from "./page.module.css";
+import ArrowUpRight from "@/components/ArrowUpRight";
 
 export async function generateMetadata() {
   const d = await getDict();
@@ -113,7 +114,7 @@ export default async function TeamPage() {
                 </span>
                 <span className={styles.pName}>
                   {p.name}
-                  {p.url && <span aria-hidden="true">{" ↗\uFE0E"}</span>}
+                  {p.url && <> <ArrowUpRight size="0.75em" /></>}
                 </span>
                 {p.field && <span className={styles.pField}>{p.field}</span>}
               </>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./v2.module.css";
+import ArrowUpRight from "../ArrowUpRight";
 
 // „Zwei Welten“: links Zooquariumdesign, rechts Architekturgarage – jede Hälfte vollflächig mit
 // Projektbildern. Die Hälfte unter der Maus wächst (die Trennlinie folgt weich), das Logo sitzt
@@ -63,7 +64,7 @@ function Panel({ side, href, name, logo, sub, list, index, dir }) {
           <span className={styles.word}>{name}</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={styles.mark} src={logo.src} alt={name} width={logo.w} height={logo.h} data-invert={logo.invert || undefined} />
-          <span className={styles.arrow} aria-hidden="true">↗</span>
+          <ArrowUpRight className={styles.arrow} size="0.9em" />
         </span>
         <span className={styles.sub}>{sub}</span>
       </span>

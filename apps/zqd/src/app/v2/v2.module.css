@@ -93,11 +93,11 @@
   display: inline-block;
   font-size: 0.55em;
   opacity: 0.6;
-  transform: translateY(-0.3em);
+  transform: translateY(-0.2em);
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
 }
 .panel:hover .arrow,
-.panel:focus-visible .arrow { opacity: 1; transform: translate(0.16em, -0.46em); }
+.panel:focus-visible .arrow { opacity: 1; transform: translate(0.18em, -0.38em); }
 .sub { font-size: 15px; opacity: 0.82; }
 .panel:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 

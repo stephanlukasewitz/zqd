@@ -134,11 +134,11 @@ html[data-logos] .brand { gap: 12px; }
   display: inline-block;
   font-size: 0.62em;
   color: var(--soft);
-  transform: translateY(-0.22em);
+  transform: translateY(-0.12em);
   transition: transform 0.5s var(--expo), color 0.3s;
 }
 .sub { color: var(--mute); transition: color 0.3s; }
-.brand:hover .arrow, .brand:focus-visible .arrow { color: var(--ink); transform: translate(0.14em, -0.36em); }
+.brand:hover .arrow, .brand:focus-visible .arrow { color: var(--ink); transform: translate(0.16em, -0.28em); }
 .brand:hover .sub, .brand:focus-visible .sub { color: var(--ink); }
 .brand:focus-visible { outline: 1px solid var(--ink); outline-offset: 10px; }
 

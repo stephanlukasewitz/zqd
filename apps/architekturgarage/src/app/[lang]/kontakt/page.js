@@ -5,6 +5,7 @@ import { pick, site } from "@/content/site";
 import { pageMeta } from "@/i18n/meta";
 import { getDict, getLang } from "@/i18n/server";
 import styles from "./page.module.css";
+import ArrowUpRight from "@/components/ArrowUpRight";
 
 export async function generateMetadata() {
   const d = await getDict();
@@ -92,7 +93,7 @@ export default async function Kontakt() {
             </p>
             <p>
               <a href={route} className="tlink" target="_blank" rel="noopener noreferrer">
-                {c.route} <span className="arrow">↗</span>
+                {c.route} <ArrowUpRight className="arrow" size="0.7em" />
               </a>
             </p>
           </div>

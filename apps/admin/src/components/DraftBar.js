@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { publishDraft, discardDraft } from "@/app/(app)/[site]/actions";
 import { Spinner, confirmDialog, toast } from "./ui";
+import ArrowUpRight from "./ArrowUpRight";
 
 const DONE = ["success", "error", "failure", "inactive", "unknown"];
 
@@ -152,7 +153,7 @@ export default function DraftBar({ site }) {
       <span className="spacer" />
       {ready && (
         <a className="btn ghost sm" href={p.url} target="_blank" rel="noreferrer">
-          Vorschau ansehen ↗
+          Vorschau ansehen <ArrowUpRight size="0.8em" />
         </a>
       )}
       <button className="btn ghost sm" disabled={!!busy} onClick={discard}>
