@@ -43,10 +43,12 @@ export default function ProjectCloud({ items, title, allLabel }) {
     let raf = 0;
     let visible = false;
     // Maße nur beim Laden und bei Größenänderungen lesen – im Frame wird nur geschrieben
-    const m = { top: 0, span: 1, vh: 0, heights: [] };
+    const m = { top: 0, span: 1, vh: 0, heights: [], calm: 1 };
     const measure = () => {
       const r = el.getBoundingClientRect();
       m.vh = window.innerHeight;
+      // Handy: Bilder etwas langsamer (sie sind dort fast doppelt so groß)
+      m.calm = window.innerWidth <= 760 ? 0.85 : 1;
       m.top = r.top + window.scrollY;
       m.span = Math.max(1, r.height - m.vh);
       m.heights = tiles.current.map((t) => (t ? t.offsetHeight : 0));
@@ -70,7 +72,7 @@ export default function ProjectCloud({ items, title, allLabel }) {
         const h = heights[i];
         // verteilt bis an beide Enden: schon beim Hereinscrollen und bis zum Schluss Bilder im Bild
         const at = -0.06 + (i / Math.max(1, n - 1)) * 1.06;
-        const speed = vh * (1.8 + slot.d * 1.4);
+        const speed = vh * (1.8 + slot.d * 1.4) * m.calm;
         const ty = reduce ? vh / 2 - h / 2 : vh / 2 - h / 2 + (at - p) * speed + shift;
         // außerhalb des Bildschirms gar nicht zeichnen lassen
         const sy = ty - shift; // Position auf dem Bildschirm

@@ -134,8 +134,9 @@
 }
 
 @media (max-width: 760px) {
+  /* länger als am Desktop: die Bilder sind hier größer und sollen trotzdem ruhig durchziehen */
   .cloud {
-    height: 260vh;
+    height: 440vh;
   }
 
   /* Auf schmalen Bildschirmen größer, sonst wären ferne Bilder winzig */
