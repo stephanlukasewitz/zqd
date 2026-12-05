@@ -60,8 +60,9 @@ function Panel({ side, href, name, logo, sub, list, index, dir }) {
       <span className={styles.shade} aria-hidden="true" />
       <span className={styles.text}>
         <span className={styles.name}>
+          <span className={styles.word}>{name}</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo.src} alt={name} width={logo.w} height={logo.h} data-invert={logo.invert || undefined} />
+          <img className={styles.mark} src={logo.src} alt={name} width={logo.w} height={logo.h} data-invert={logo.invert || undefined} />
           <span className={styles.arrow} aria-hidden="true">↗</span>
         </span>
         <span className={styles.sub}>{sub}</span>

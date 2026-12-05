@@ -65,26 +65,30 @@
   z-index: 4;
   bottom: clamp(64px, 11vh, 110px);
   display: grid;
-  gap: 14px;
+  gap: 10px;
   animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
 }
 .panel[data-side="left"] .text { left: var(--margin); }
 .panel[data-side="right"] .text { right: var(--margin); text-align: right; justify-items: end; }
-/* Logos der beiden Büros (helle Wortmarken) */
+/* Namen der beiden Büros: als Schriftzug; mit „?logos“ in der Adresse als helles Logo */
 .name {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: clamp(26px, 3.2vw, 52px);
+  font-size: clamp(26px, 3.5vw, 60px);
+  letter-spacing: -0.04em;
   line-height: 1;
+  white-space: nowrap;
 }
-.name img {
-  display: block;
+.mark {
+  display: none;
   width: clamp(230px, 27vw, 440px);
   height: auto;
 }
 /* schwarze Wortmarke auf dunklem Bild: umkehren (weiße Schrift, weißer Kasten) */
-.name img[data-invert] { filter: invert(1); }
+.mark[data-invert] { filter: invert(1); }
+:global(html[data-logos]) .word { display: none; }
+:global(html[data-logos]) .mark { display: block; }
 .arrow {
   display: inline-block;
   font-size: 0.55em;
@@ -167,8 +171,8 @@
   .slide { width: 100%; }
   .text { bottom: 22px; gap: 9px; }
   .panel[data-side="right"] .text { bottom: 58px; left: var(--margin); right: auto; text-align: left; justify-items: start; }
-  .name { font-size: 26px; }
-  .name img { width: min(62vw, 260px); }
+  .name { font-size: 30px; }
+  .mark { width: min(62vw, 260px); }
   .sub { font-size: 14px; }
   .caption { top: 18px; font-size: 11.5px; max-width: 60vw; }
   .panel[data-side="right"] .caption { left: var(--margin); right: auto; top: 46px; }
