@@ -49,7 +49,9 @@ h1, p { margin: 0; font-weight: 400; }
 .preview { position: fixed; inset: 0; z-index: 20; cursor: zoom-out; }
 .preview[hidden] { display: none; }
 /* Logo, Büros und Fußzeile treten zurück, solange ein Bild groß zu sehen ist */
-.top, .brands, .foot { transition: opacity 0.5s ease; }
+.top, .brands, .foot { transition: opacity 0.6s ease; }
+/* beim Öffnen schnell weg, beim Zurückkehren weich wieder da */
+html[data-preview] .top, html[data-preview] .brands, html[data-preview] .foot { transition-duration: 0.3s; }
 html[data-preview] .top, html[data-preview] .brands, html[data-preview] .foot { opacity: 0; pointer-events: none; }
 html[data-preview] .brand { pointer-events: none; }
 .previewCap, .previewClose {
@@ -57,9 +59,9 @@ html[data-preview] .brand { pointer-events: none; }
   font-size: 13px;
   color: var(--mute);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
-html[data-preview] .previewCap, html[data-preview] .previewClose { opacity: 1; transition: opacity 0.5s ease 0.45s; }
+.preview[data-open] .previewCap, .preview[data-open] .previewClose { opacity: 1; transition: opacity 0.5s ease 0.45s; }
 .previewCap { left: var(--margin); right: var(--margin); bottom: clamp(18px, 3.4vh, 34px); text-align: center; }
 .previewClose {
   top: clamp(18px, 3.4vh, 34px);

@@ -367,7 +367,9 @@ export default function Helix({ items }) {
       fit(opened);
       cap.textContent = `${item.title} · ${BRANDS[item.brand]}`;
       pv.hidden = false;
+      // data-preview: Logo, Büros und Fußzeile treten zurück; data-open: Bildtitel und „Schließen“
       root.setAttribute("data-preview", "");
+      pv.setAttribute("data-open", "");
       document.body.style.cursor = "";
       // große Fassung nachladen; bis dahin zeigt die Vorschau das schon geladene Foto
       const big = new Image();
@@ -384,7 +386,9 @@ export default function Helix({ items }) {
     };
     const closePreview = () => {
       if (!opened || morphTo === 0) return;
-      root.removeAttribute("data-preview");
+      // Bildtitel und „Schließen“ sofort weg; Logo, Büros und Fußzeile erst, wenn das Bild fast
+      // wieder im Band angekommen ist (siehe frame) – so legt sich keine Schrift über das große Bild
+      pv.removeAttribute("data-open");
       animate(0);
     };
     const onClick = (e) => {
@@ -415,6 +419,7 @@ export default function Helix({ items }) {
         // Vorschau: die Spirale steht, nur die Verwandlung läuft
         const k = Math.min(1, (now - morphStart) / MORPH);
         morph = morphFrom + (morphTo - morphFrom) * ease(k);
+        if (morphTo === 0 && morph < 0.22) root.removeAttribute("data-preview");
         if (k >= 1) {
           morph = morphTo;
           settle();
