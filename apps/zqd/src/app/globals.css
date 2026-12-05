@@ -31,58 +31,21 @@ h1, p { margin: 0; font-weight: 400; }
   touch-action: none;
 }
 
-/* ---------- Bilderspirale */
+/* ---------- Bilderspirale (WebGL-Fläche hinter dem Inhalt) */
 .stage {
   position: absolute;
   inset: 0;
-  perspective: 1500px;
-  perspective-origin: 50% 46%;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
   /* oben und unten läuft die Spirale weich ins Weiß – Logo und Fußzeile bleiben frei */
   -webkit-mask-image: linear-gradient(to bottom, transparent 13%, #000 30%, #000 72%, transparent 91%);
   mask-image: linear-gradient(to bottom, transparent 13%, #000 30%, #000 72%, transparent 91%);
   opacity: 0;
-  transition: opacity 1.6s ease 0.1s;
+  transition: opacity 1.2s ease 0.1s;
 }
 .stage[data-ready] { opacity: 1; }
-.helix {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  /* Achse leicht geneigt */
-  transform: rotateZ(-7deg) rotateX(6deg);
-}
-.tile {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--tile, 120px);
-  height: var(--tile-h, 150px);
-  overflow: hidden;
-  will-change: transform, opacity;
-  opacity: 0;
-}
-.tile img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Schrägschnitt der Karte ausgleichen – das Motiv bleibt gerade */
-  transform: skewY(var(--unskew, 0deg)) scale(var(--cover, 1));
-  transition: opacity 0.6s ease, filter 0.6s ease;
-}
-/* Über einem Büro: nur dessen Bilder bleiben, die anderen treten zurück */
-.page:has(.brand.zoo:hover) .tile[data-brand="ag"] img,
-.page:has(.brand.zoo:focus-visible) .tile[data-brand="ag"] img,
-.page:has(.brand.ag:hover) .tile[data-brand="zoo"] img,
-.page:has(.brand.ag:focus-visible) .tile[data-brand="zoo"] img {
-  opacity: 0.1;
-  filter: grayscale(1);
-}
 
 /* ---------- Logo */
 .top {
@@ -159,12 +122,9 @@ h1, p { margin: 0; font-weight: 400; }
 /* ---------- schmal: Büros untereinander über der Fußzeile */
 @media (max-width: 760px) {
   .stage {
-    perspective: 900px;
-    perspective-origin: 50% 40%;
     -webkit-mask-image: linear-gradient(to bottom, transparent 13%, #000 24%, #000 50%, transparent 63%);
     mask-image: linear-gradient(to bottom, transparent 13%, #000 24%, #000 50%, transparent 63%);
   }
-  .helix { top: 38%; }
   .brands {
     flex-direction: column;
     justify-content: flex-end;

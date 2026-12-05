@@ -1,11 +1,8 @@
 import Helix from "./Helix";
-import images from "./helix.json";
+import items from "./helix.json";
 import { CONTACT, LINKS } from "./site";
 
 // Eine Seite, ein Bildschirm: Logo, die beiden Büros links und rechts, dazwischen die Bilderspirale.
-// Jedes Bild kommt zweimal vor (eine halbe Spirale versetzt) – so ist das Band dicht besetzt.
-const items = [...images, ...images];
-
 export default function Home() {
   return (
     <div className="page">
@@ -19,13 +16,13 @@ export default function Home() {
       </header>
 
       <main className="brands" aria-label="Unsere Büros">
-        <a className="brand zoo" href={LINKS.zooquariumdesign}>
+        <a className="brand zoo" href={LINKS.zooquariumdesign} data-brand-link="zoo">
           <span className="name">
             Zooquariumdesign <span className="arrow" aria-hidden="true">↗</span>
           </span>
           <span className="sub">Architektur für Zoos und Aquarien</span>
         </a>
-        <a className="brand ag" href={LINKS.architekturgarage}>
+        <a className="brand ag" href={LINKS.architekturgarage} data-brand-link="ag">
           <span className="name">
             Architekturgarage <span className="arrow" aria-hidden="true">↗</span>
           </span>
