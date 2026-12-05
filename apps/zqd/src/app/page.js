@@ -16,13 +16,13 @@ export default function Home() {
       </header>
 
       <main className="brands" aria-label="Unsere Büros">
-        <a className="brand zoo" href={LINKS.zooquariumdesign} data-brand-link="zoo">
+        <a className="brand zoo" href={LINKS.zooquariumdesign}>
           <span className="name">
             Zooquariumdesign <span className="arrow" aria-hidden="true">↗</span>
           </span>
           <span className="sub">Architektur für Zoos und Aquarien</span>
         </a>
-        <a className="brand ag" href={LINKS.architekturgarage} data-brand-link="ag">
+        <a className="brand ag" href={LINKS.architekturgarage}>
           <span className="name">
             Architekturgarage <span className="arrow" aria-hidden="true">↗</span>
           </span>

@@ -5,12 +5,11 @@ import { useEffect, useRef } from "react";
 // Bilderspirale (WebGL): Die Projektbilder beider Büros sind auf ein glatt gebogenes Band
 // gewickelt, das sich als Helix um eine leicht geneigte Achse windet und langsam nach unten läuft.
 // Die Seite selbst scrollt nicht – Mausrad, Wischen und Pfeiltasten beschleunigen die Spirale
-// (auch rückwärts), danach kommt sie wieder zur Ruhe. Über einem Büronamen treten die Bilder des
-// anderen Büros zurück (focus).
+// (auch rückwärts), danach kommt sie wieder zur Ruhe.
 const BASE = 0.11; // Grundtempo: Bilder pro Sekunde
 const SEG = 10; // Unterteilungen je Bild entlang der Krümmung (rundes Band)
-const TILT_Z = (-7 * Math.PI) / 180;
-const TILT_X = (6 * Math.PI) / 180;
+const TILT_Z = (-2.5 * Math.PI) / 180;
+const TILT_X = (5 * Math.PI) / 180;
 
 const VERT = `
 attribute vec2 a; // x: 0…1 entlang des Bildes, y: -0.5…0.5 über die Bandhöhe
@@ -47,15 +46,12 @@ const FRAG = `
 precision mediump float;
 uniform sampler2D uTex;
 uniform float uShow; // Einblenden nach dem Laden
-uniform float uDim;  // 0 = normal, 1 = zurückgenommen (anderes Büro im Fokus)
 varying vec2 vUv;
 varying float vDepth;
 void main() {
   vec3 c = texture2D(uTex, vUv).rgb;
-  float g = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(c, vec3(g), uDim);
   // Tiefe: vorne klar, hinten ins Weiß zurückgenommen
-  float keep = (0.13 + 0.87 * vDepth * vDepth) * uShow * (1.0 - 0.9 * uDim);
+  float keep = (0.13 + 0.87 * vDepth * vDepth) * uShow;
   gl_FragColor = vec4(mix(vec3(1.0), c, keep), 1.0);
 }`;
 
@@ -107,7 +103,7 @@ export default function Helix({ items }) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
     gl.useProgram(prog);
     const U = Object.fromEntries(
-      ["uProj", "uModel", "uJ", "uStep", "uRise", "uR", "uBand", "uGap", "uAspect", "uTex", "uShow", "uDim"].map((k) => [
+      ["uProj", "uModel", "uJ", "uStep", "uRise", "uR", "uBand", "uGap", "uAspect", "uTex", "uShow"].map((k) => [
         k,
         gl.getUniformLocation(prog, k),
       ]),
@@ -163,14 +159,13 @@ export default function Helix({ items }) {
     // ---- Lauf
     let t = 0; // Lage in Bildern
     let v = reduce ? 0 : 9; // zusätzlicher Schwung (Start: die Spirale dreht sich ein)
-    let focus = null; // "zoo" | "ag" | null
     let last = performance.now();
     let raf = 0;
     let running = true;
     let alive = true;
 
     // ---- Fotos als Texturen (werden einzeln eingeblendet, sobald sie geladen sind)
-    const tex = items.map((im) => ({ tex: null, show: 0, dim: 0, aspect: im.w / im.h, brand: im.brand }));
+    const tex = items.map((im) => ({ tex: null, show: 0, aspect: im.w / im.h }));
 
     const draw = () => {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -182,16 +177,12 @@ export default function Helix({ items }) {
         gl.uniform1f(U.uJ, j + t);
         gl.uniform1f(U.uAspect, im.aspect);
         gl.uniform1f(U.uShow, im.show);
-        gl.uniform1f(U.uDim, im.dim);
         gl.drawArrays(gl.TRIANGLES, 0, SEG * 6);
       }
     };
     // ohne Bewegung (reduzierte Bewegung): Zustand direkt setzen und einmal zeichnen
     const still = () => {
-      for (const im of tex) {
-        if (im.tex) im.show = 1;
-        im.dim = focus && im.brand !== focus ? 1 : 0;
-      }
+      for (const im of tex) if (im.tex) im.show = 1;
       draw();
     };
 
@@ -220,12 +211,8 @@ export default function Helix({ items }) {
       t += (BASE + v) * dt;
       v *= Math.exp(-dt * 1.6); // Schwung klingt ab
       if (Math.abs(v) < 0.003) v = 0;
-      // weiche Übergänge: Einblenden nach dem Laden, Zurücknehmen des anderen Büros
-      for (const im of tex) {
-        if (im.tex && im.show < 1) im.show = Math.min(1, im.show + dt / 1.2);
-        const want = focus && im.brand !== focus ? 1 : 0;
-        im.dim += (want - im.dim) * Math.min(1, dt * 6);
-      }
+      // Fotos nach dem Laden weich einblenden
+      for (const im of tex) if (im.tex && im.show < 1) im.show = Math.min(1, im.show + dt / 1.2);
       draw();
       if (running && !reduce) raf = requestAnimationFrame(frame);
     };
@@ -273,28 +260,6 @@ export default function Helix({ items }) {
       if (reduce) still();
       else draw();
     };
-    // Büro im Fokus (Maus oder Tastatur auf einem der beiden Links)
-    const offs = [...document.querySelectorAll("[data-brand-link]")].map((a) => {
-      const on = () => {
-        focus = a.dataset.brandLink;
-        if (reduce) still();
-      };
-      const off = () => {
-        focus = null;
-        if (reduce) still();
-      };
-      a.addEventListener("pointerenter", on);
-      a.addEventListener("pointerleave", off);
-      a.addEventListener("focus", on);
-      a.addEventListener("blur", off);
-      return () => {
-        a.removeEventListener("pointerenter", on);
-        a.removeEventListener("pointerleave", off);
-        a.removeEventListener("focus", on);
-        a.removeEventListener("blur", off);
-      };
-    });
-
     measure();
     if (reduce) still();
     cv.setAttribute("data-ready", "");
@@ -310,7 +275,6 @@ export default function Helix({ items }) {
       alive = false;
       running = false;
       cancelAnimationFrame(raf);
-      offs.forEach((f) => f());
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
