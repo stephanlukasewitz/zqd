@@ -70,7 +70,7 @@
 }
 .panel[data-side="left"] .text { left: var(--margin); }
 .panel[data-side="right"] .text { right: var(--margin); text-align: right; justify-items: end; }
-/* Namen der beiden Büros: als Schriftzug; mit „?logos“ in der Adresse als helles Logo */
+/* Namen der beiden Büros: als helles Logo; mit „?logos=0“ in der Adresse als Schriftzug */
 .name {
   display: flex;
   align-items: flex-start;
@@ -80,15 +80,16 @@
   line-height: 1;
   white-space: nowrap;
 }
+.word { display: none; }
 .mark {
-  display: none;
+  display: block;
   width: clamp(230px, 27vw, 440px);
   height: auto;
 }
 /* schwarze Wortmarke auf dunklem Bild: umkehren (weiße Schrift, weißer Kasten) */
 .mark[data-invert] { filter: invert(1); }
-:global(html[data-logos]) .word { display: none; }
-:global(html[data-logos]) .mark { display: block; }
+:global(html[data-text]) .word { display: inline; }
+:global(html[data-text]) .mark { display: none; }
 .arrow {
   display: inline-block;
   font-size: 0.55em;
@@ -98,7 +99,6 @@
 }
 .panel:hover .arrow,
 .panel:focus-visible .arrow { opacity: 1; transform: translate(0.18em, -0.38em); }
-.sub { font-size: 15px; opacity: 0.82; }
 .panel:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 
 /* Bildtitel oben außen */
@@ -183,7 +183,6 @@
   .panel[data-side="right"] .text { bottom: 58px; left: var(--margin); right: auto; text-align: left; justify-items: start; }
   .name { font-size: 30px; }
   .mark { width: min(62vw, 260px); }
-  .sub { font-size: 14px; }
   .caption { top: 18px; font-size: 11.5px; max-width: 60vw; }
   .panel[data-side="right"] .caption { left: var(--margin); right: auto; top: 46px; }
   .logo { --size: 54px; left: 50%; padding: 8px; }

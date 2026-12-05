@@ -3,7 +3,7 @@ import ArrowUpRight from "./ArrowUpRight";
 
 // Rahmen der Startseite: ein Bildschirm mit Logo, den beiden Büros links und rechts und der
 // Fußzeile. Dazwischen liegt die Bühne (Bilderspirale).
-// Die Büros stehen als Schriftzug da; mit „?logos“ in der Adresse erscheinen stattdessen ihre Logos
+// Die Büros erscheinen mit ihren Logos; mit „?logos=0“ in der Adresse stattdessen als Schriftzug
 // (siehe layout.js und globals.css).
 export default function Landing({ children }) {
   return (
@@ -25,7 +25,6 @@ export default function Landing({ children }) {
             <img className="mark" src="/brands/zooquariumdesign.svg" alt="Zooquariumdesign" width="1408" height="114" />
             <ArrowUpRight className="arrow" size="0.9em" />
           </span>
-          <span className="sub">Architektur für Zoos und Aquarien</span>
         </a>
         <a className="brand ag" href={LINKS.architekturgarage}>
           <span className="name">
@@ -34,7 +33,6 @@ export default function Landing({ children }) {
             <img className="mark" src="/brands/architekturgarage.svg" alt="Architekturgarage" width="1886" height="177" />
             <ArrowUpRight className="arrow" size="0.9em" />
           </span>
-          <span className="sub">Architektur und Generalplanung</span>
         </a>
       </main>
 

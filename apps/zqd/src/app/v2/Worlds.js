@@ -12,7 +12,7 @@ const HOLD = 6500; // ms bis zum automatischen Wechsel
 const DUR = 1300; // ms Bildwechsel
 const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 
-function Panel({ side, href, name, logo, sub, list, index, dir }) {
+function Panel({ side, href, name, logo, list, index, dir }) {
   const refs = useRef([]);
   const prev = useRef(index);
 
@@ -66,7 +66,6 @@ function Panel({ side, href, name, logo, sub, list, index, dir }) {
           <img className={styles.mark} src={logo.src} alt={name} width={logo.w} height={logo.h} data-invert={logo.invert || undefined} />
           <ArrowUpRight className={styles.arrow} size="0.9em" />
         </span>
-        <span className={styles.sub}>{sub}</span>
       </span>
       <span className={styles.caption} aria-hidden="true">
         <span key={cur.src} className={styles.captionIn}>
@@ -171,7 +170,6 @@ export default function Worlds({ slides, links, contact }) {
         href={links.zooquariumdesign}
         name="Zooquariumdesign"
         logo={{ src: "/brands/zooquariumdesign-light.svg", w: 1408, h: 114 }}
-        sub="Architektur für Zoos und Aquarien"
         list={slides.zoo}
         index={mod(step.i, slides.zoo.length)}
         dir={step.dir}
@@ -181,7 +179,6 @@ export default function Worlds({ slides, links, contact }) {
         href={links.architekturgarage}
         name="Architekturgarage"
         logo={{ src: "/brands/architekturgarage.svg", w: 1886, h: 177, invert: true }}
-        sub="Architektur und Generalplanung"
         list={slides.ag}
         index={mod(step.i, slides.ag.length)}
         dir={step.dir}

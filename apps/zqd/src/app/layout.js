@@ -11,13 +11,13 @@ export const metadata = {
   robots: process.env.SITE_LIVE === "1" ? undefined : { index: false, follow: true },
 };
 
-const LOGOS_SCRIPT = `try{var q=new URLSearchParams(location.search).get("logos");if(q!==null&&q!=="0"&&q!=="false")document.documentElement.setAttribute("data-logos","")}catch(e){}`;
+const LOGOS_SCRIPT = `try{var q=new URLSearchParams(location.search).get("logos");if(q==="0"||q==="false")document.documentElement.setAttribute("data-text","")}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="de" className={archivo.variable}>
       <body>
-        {/* „?logos“ in der Adresse: Logos der Büros statt der Schriftzüge (vor dem ersten Zeichnen gesetzt) */}
+        {/* „?logos=0“ in der Adresse: Schriftzüge statt der Logos der Büros (vor dem ersten Zeichnen gesetzt) */}
         <script dangerouslySetInnerHTML={{ __html: LOGOS_SCRIPT }} />
         {children}
       </body>
