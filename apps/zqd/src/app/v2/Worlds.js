@@ -188,7 +188,7 @@ export default function Worlds({ slides, links, contact }) {
 
       <h1 className={styles.logo}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/zqd-mark.svg" alt="ZQD GmbH" width="352" height="360" />
+        <img src="/zqd-mark-light.svg" alt="ZQD GmbH" width="352" height="360" />
       </h1>
 
       <footer className={styles.foot}>

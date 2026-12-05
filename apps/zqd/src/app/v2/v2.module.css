@@ -119,21 +119,25 @@
   from { opacity: 0; transform: translateY(14px); }
 }
 
-/* ---------- Logo auf der Trennlinie */
+/* ---------- Logo: Milchglas-Kachel in der Bildmitte, als Gelenk zwischen den beiden Welten */
 .logo {
+  --size: clamp(64px, 9vh, 92px);
   position: absolute;
   z-index: 6;
-  top: clamp(20px, 3.8vh, 40px);
+  top: 50%;
   left: var(--split);
   margin: 0;
-  transform: translateX(-50%);
-  background: #fff;
-  padding: 7px;
+  translate: -50% -50%;
+  padding: 10px;
+  background: rgb(12 12 12 / 0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
   animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
 }
-.logo img { display: block; width: auto; height: clamp(50px, 7.6vh, 76px); }
-/* feine Linie zwischen den Welten */
+.logo img { display: block; width: auto; height: var(--size); }
+/* feine Linie zwischen den Welten – läuft von oben und unten auf das Logo zu */
 .page::after {
+  --gap: calc(clamp(64px, 9vh, 92px) / 2 + 10px + 18px);
   content: "";
   position: absolute;
   z-index: 5;
@@ -141,7 +145,13 @@
   bottom: 0;
   left: var(--split);
   width: 1px;
-  background: rgb(255 255 255 / 0.55);
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.55) calc(50% - var(--gap)),
+    transparent calc(50% - var(--gap)),
+    transparent calc(50% + var(--gap)),
+    rgb(255 255 255 / 0.55) calc(50% + var(--gap))
+  );
   pointer-events: none;
 }
 
@@ -169,16 +179,30 @@
   .page { flex-direction: column; }
   .panel[data-side="left"], .panel[data-side="right"] { width: 100%; height: 50%; }
   .slide { width: 100%; }
-  .text { bottom: 22px; gap: 9px; }
+  .text { bottom: 60px; gap: 9px; }
   .panel[data-side="right"] .text { bottom: 58px; left: var(--margin); right: auto; text-align: left; justify-items: start; }
   .name { font-size: 30px; }
   .mark { width: min(62vw, 260px); }
   .sub { font-size: 14px; }
   .caption { top: 18px; font-size: 11.5px; max-width: 60vw; }
   .panel[data-side="right"] .caption { left: var(--margin); right: auto; top: 46px; }
-  .logo { top: 50%; left: auto; right: var(--margin); transform: translateY(-50%); padding: 6px; }
-  .logo img { height: 56px; }
-  .page::after { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 1px; }
+  .logo { --size: 54px; left: 50%; padding: 8px; }
+  .page::after {
+    --gap: 54px;
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.55) calc(50% - var(--gap)),
+      transparent calc(50% - var(--gap)),
+      transparent calc(50% + var(--gap)),
+      rgb(255 255 255 / 0.55) calc(50% + var(--gap))
+    );
+  }
   .foot { font-size: 11.5px; }
 }
 
