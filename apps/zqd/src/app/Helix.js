@@ -6,6 +6,9 @@ import { useEffect, useRef } from "react";
 // gewickelt, das sich als Helix um eine leicht geneigte Achse windet und langsam nach unten läuft.
 // Die Seite selbst scrollt nicht – Mausrad, Wischen und Pfeiltasten beschleunigen die Spirale
 // (auch rückwärts), danach kommt sie wieder zur Ruhe.
+// Ein Klick auf ein Bild holt es groß nach vorn: Es wächst aus seiner Lage im Band heraus (die
+// Spirale hält solange an) und kehrt beim Schließen dorthin zurück. Bewegt wird dabei nur ein
+// einzelnes Element (transform + clip-path), die große Fassung lädt erst beim Öffnen.
 const BASE = 0.11; // Grundtempo: Bilder pro Sekunde
 const SEG = 10; // Unterteilungen je Bild entlang der Krümmung (rundes Band)
 const TILT_Z = (-2.5 * Math.PI) / 180;
@@ -78,8 +81,14 @@ function model(dist, offsetY) {
   ]);
 }
 
+const BRANDS = { zoo: "Zooquariumdesign", ag: "Architekturgarage" };
+const MORPH = 720; // ms
+const MORPH_EASE = "cubic-bezier(0.62, 0, 0.16, 1)";
+const EDGE = 6; // Stützpunkte je Kante für die Umrissform eines Bildes
+
 export default function Helix({ items }) {
   const canvas = useRef(null);
+  const preview = useRef(null);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -128,7 +137,7 @@ export default function Helix({ items }) {
     gl.activeTexture(gl.TEXTURE0);
 
     // ---- Maße
-    const g = { R: 1, step: 1, rise: 1, band: 1, reach: 1 };
+    const g = { R: 1, step: 1, rise: 1, band: 1, reach: 1, gap: 0, w: 1, h: 1, proj: null, model: null, top: 0, bottom: 1 };
     const measure = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = cv.clientWidth;
@@ -147,8 +156,16 @@ export default function Helix({ items }) {
       // Kamera: Abstand 1500 px (schmal 900 px); schmal sitzt die Spirale im oberen Teil
       const dist = narrow ? 900 : 1500;
       const fov = 2 * Math.atan(h / 2 / dist);
-      gl.uniformMatrix4fv(U.uProj, false, perspective(fov, w / h, dist - g.R * 3, dist + g.R * 3));
-      gl.uniformMatrix4fv(U.uModel, false, model(dist, narrow ? h * 0.12 : h * 0.02));
+      g.w = w;
+      g.h = h;
+      g.gap = 1 / width;
+      g.proj = perspective(fov, w / h, dist - g.R * 3, dist + g.R * 3);
+      g.model = model(dist, narrow ? h * 0.12 : h * 0.02);
+      // anklickbarer Bereich: dort, wo die Spirale nicht schon ins Weiß ausläuft
+      g.top = h * (narrow ? 0.17 : 0.2);
+      g.bottom = h * (narrow ? 0.58 : 0.84);
+      gl.uniformMatrix4fv(U.uProj, false, g.proj);
+      gl.uniformMatrix4fv(U.uModel, false, g.model);
       gl.uniform1f(U.uStep, g.step);
       gl.uniform1f(U.uRise, g.rise);
       gl.uniform1f(U.uR, g.R);
@@ -163,6 +180,7 @@ export default function Helix({ items }) {
     let raf = 0;
     let running = true;
     let alive = true;
+    let hidden = null; // Bild (Platz j), das gerade als Vorschau geöffnet ist – im Band ausgespart
 
     // ---- Fotos als Texturen (werden einzeln eingeblendet, sobald sie geladen sind)
     const tex = items.map((im) => ({ tex: null, show: 0, aspect: im.w / im.h }));
@@ -172,7 +190,7 @@ export default function Helix({ items }) {
       const first = Math.floor(-t) - g.reach;
       for (let j = first; j <= first + g.reach * 2 + 1; j++) {
         const im = tex[((j % n) + n) % n];
-        if (!im.tex) continue;
+        if (!im.tex || j === hidden) continue;
         gl.bindTexture(gl.TEXTURE_2D, im.tex);
         gl.uniform1f(U.uJ, j + t);
         gl.uniform1f(U.uAspect, im.aspect);
@@ -204,6 +222,162 @@ export default function Helix({ items }) {
       img.src = im.src;
     });
 
+    // ---- Lage eines Bildes auf dem Bildschirm (dieselbe Rechnung wie im Vertex-Shader)
+    const project = (j, u, ay) => {
+      const pos = j + t + g.gap + (1 - 2 * g.gap) * u;
+      const ang = pos * g.step;
+      const x = Math.sin(ang) * g.R;
+      const y = -(pos * g.rise + ay * g.band);
+      const z = Math.cos(ang) * g.R;
+      const m = g.model;
+      const wx = m[0] * x + m[4] * y + m[8] * z + m[12];
+      const wy = m[1] * x + m[5] * y + m[9] * z + m[13];
+      const wz = m[2] * x + m[6] * y + m[10] * z + m[14];
+      const pr = g.proj;
+      const cw = -wz;
+      return [((pr[0] * wx) / cw / 2 + 0.5) * g.w, (0.5 - (pr[5] * wy) / cw / 2) * g.h];
+    };
+    // Umriss eines Bildes: obere Kante von links nach rechts, untere zurück
+    const outline = (j) => {
+      const pts = [];
+      for (let k = 0; k <= EDGE; k++) pts.push(project(j, k / EDGE, -0.5));
+      for (let k = EDGE; k >= 0; k--) pts.push(project(j, k / EDGE, 0.5));
+      return pts;
+    };
+    const inside = (pts, x, y) => {
+      let hit = false;
+      for (let a = 0, b = pts.length - 1; a < pts.length; b = a++) {
+        const [xa, ya] = pts[a];
+        const [xb, yb] = pts[b];
+        if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) hit = !hit;
+      }
+      return hit;
+    };
+    // Welches Bild liegt unter dem Zeiger? (nur die Vorderseite der Spirale)
+    const pick = (x, y) => {
+      if (y < g.top || y > g.bottom) return null;
+      let best = null;
+      let depth = 0.2;
+      const first = Math.floor(-t) - g.reach;
+      for (let j = first; j <= first + g.reach * 2 + 1; j++) {
+        const front = Math.cos((j + t + 0.5) * g.step);
+        if (front <= depth || !tex[((j % n) + n) % n].tex) continue;
+        if (inside(outline(j), x, y)) {
+          best = j;
+          depth = front;
+        }
+      }
+      return best;
+    };
+
+    // ---- Vorschau: Bild wächst aus dem Band heraus und kehrt beim Schließen zurück
+    const pv = preview.current;
+    const fig = pv.querySelector("[data-fig]");
+    const small = pv.querySelector("[data-small]");
+    const large = pv.querySelector("[data-large]");
+    const cap = pv.querySelector("[data-cap]");
+    let opened = null; // { j, W, H, X, Y }
+    let busy = false;
+
+    // Start-/Zielzustand der Vorschau: Verschiebung, Maßstab und Umriss des Bildes im Band,
+    // umgerechnet in die Fläche der großen Darstellung
+    const tileState = (o) => {
+      const pts = outline(o.j);
+      const xs = pts.map((p) => p[0]);
+      const ys = pts.map((p) => p[1]);
+      const bx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const by = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const bw = Math.max(...xs) - Math.min(...xs);
+      const bh = Math.max(...ys) - Math.min(...ys);
+      const s = Math.max(bw / o.W, bh / o.H); // Foto füllt das Feld (wie im Band beschnitten)
+      const poly = pts.map(([x, y]) => `${((x - bx) / s + o.W / 2).toFixed(1)}px ${((y - by) / s + o.H / 2).toFixed(1)}px`);
+      return {
+        transform: `translate(${(bx - (o.X + o.W / 2)).toFixed(1)}px, ${(by - (o.Y + o.H / 2)).toFixed(1)}px) scale(${s.toFixed(4)})`,
+        clipPath: `polygon(${poly.join(", ")})`,
+      };
+    };
+    const fullState = (o) => {
+      const pts = [];
+      for (let k = 0; k <= EDGE; k++) pts.push(`${((k / EDGE) * o.W).toFixed(1)}px 0px`);
+      for (let k = EDGE; k >= 0; k--) pts.push(`${((k / EDGE) * o.W).toFixed(1)}px ${o.H.toFixed(1)}px`);
+      return { transform: "translate(0px, 0px) scale(1)", clipPath: `polygon(${pts.join(", ")})` };
+    };
+
+    const openPreview = (j) => {
+      if (busy || opened) return;
+      const item = items[((j % n) + n) % n];
+      const a = item.lw / item.lh;
+      const W = Math.min(g.w * 0.88, 1500, g.h * 0.74 * a);
+      const H = W / a;
+      opened = { j, W, H, X: (g.w - W) / 2, Y: (g.h - H) / 2 - g.h * 0.012 };
+      busy = true;
+      // Spirale anhalten, das Bild im Band aussparen
+      running = false;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      hidden = j;
+      Object.assign(fig.style, { left: `${opened.X}px`, top: `${opened.Y}px`, width: `${W}px`, height: `${H}px` });
+      small.src = item.src;
+      large.style.opacity = 0;
+      large.onload = () => (large.style.opacity = 1);
+      large.src = item.large;
+      cap.textContent = `${item.title} · ${BRANDS[item.brand]}`;
+      pv.hidden = false;
+      document.body.style.cursor = "";
+      const from = tileState(opened);
+      Object.assign(fig.style, from);
+      // erst im nächsten Bild das Original im Band ausblenden – kein Aufblitzen
+      requestAnimationFrame(() => {
+        draw();
+        pv.setAttribute("data-open", "");
+        const anim = fig.animate([from, fullState(opened)], { duration: reduce ? 1 : MORPH, easing: MORPH_EASE, fill: "forwards" });
+        anim.finished.then(() => {
+          Object.assign(fig.style, fullState(opened));
+          anim.cancel();
+          busy = false;
+        });
+      });
+    };
+    const closePreview = () => {
+      if (busy || !opened) return;
+      busy = true;
+      pv.removeAttribute("data-open");
+      const to = tileState(opened);
+      const anim = fig.animate([fullState(opened), to], { duration: reduce ? 1 : MORPH, easing: MORPH_EASE, fill: "forwards" });
+      anim.finished.then(() => {
+        // Bild wieder im Band zeigen, dann die Vorschau wegnehmen
+        hidden = null;
+        draw();
+        requestAnimationFrame(() => {
+          pv.hidden = true;
+          anim.cancel();
+          large.onload = null;
+          large.removeAttribute("src");
+          opened = null;
+          busy = false;
+          running = !document.hidden;
+          start();
+        });
+      });
+    };
+    const onClick = (e) => {
+      if (opened || busy || e.target.closest("a, button")) return;
+      const j = pick(e.clientX, e.clientY);
+      if (j != null) openPreview(j);
+    };
+    // Zeiger über einem Bild: Hand
+    let hoverRaf = 0;
+    const onHover = (e) => {
+      if (e.pointerType !== "mouse" || hoverRaf) return;
+      const { clientX, clientY, target } = e;
+      hoverRaf = requestAnimationFrame(() => {
+        hoverRaf = 0;
+        const over = !opened && !busy && !target.closest?.("a, button") && pick(clientX, clientY) != null;
+        document.body.style.cursor = over ? "pointer" : "";
+      });
+    };
+    pv.addEventListener("click", closePreview);
+
     const frame = (now) => {
       raf = 0;
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -225,6 +399,7 @@ export default function Helix({ items }) {
 
     // Schwung geben: positiv = schneller nach unten
     const push = (d) => {
+      if (opened) return; // Vorschau offen: die Spirale steht
       v = Math.max(-26, Math.min(26, v + d));
       if (reduce) {
         t += d * 0.2;
@@ -248,15 +423,26 @@ export default function Helix({ items }) {
     };
     const onTouchEnd = () => (touchY = null);
     const onKey = (e) => {
+      if (opened) {
+        if (e.key === "Escape") closePreview();
+        return;
+      }
       if (["ArrowDown", "PageDown", " "].includes(e.key)) push(5);
       else if (["ArrowUp", "PageUp"].includes(e.key)) push(-5);
     };
     const onVisible = () => {
-      running = !document.hidden;
+      running = !document.hidden && !opened;
       if (running) start();
     };
     const onResize = () => {
       measure();
+      // Vorschau offen: neu einpassen
+      if (opened && !busy) {
+        const a = opened.W / opened.H;
+        const W = Math.min(g.w * 0.88, 1500, g.h * 0.74 * a);
+        Object.assign(opened, { W, H: W / a, X: (g.w - W) / 2, Y: (g.h - W / a) / 2 - g.h * 0.012 });
+        Object.assign(fig.style, { left: `${opened.X}px`, top: `${opened.Y}px`, width: `${opened.W}px`, height: `${opened.H}px` }, fullState(opened));
+      }
       if (reduce) still();
       else draw();
     };
@@ -270,8 +456,15 @@ export default function Helix({ items }) {
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
+    window.addEventListener("click", onClick);
+    window.addEventListener("pointermove", onHover, { passive: true });
     document.addEventListener("visibilitychange", onVisible);
     return () => {
+      cancelAnimationFrame(hoverRaf);
+      document.body.style.cursor = "";
+      pv.removeEventListener("click", closePreview);
+      window.removeEventListener("click", onClick);
+      window.removeEventListener("pointermove", onHover);
       alive = false;
       running = false;
       cancelAnimationFrame(raf);
@@ -285,5 +478,23 @@ export default function Helix({ items }) {
     };
   }, [items]);
 
-  return <canvas ref={canvas} className="stage" aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={canvas} className="stage" aria-hidden="true" />
+      {/* Vorschau eines Bildes (wird per Skript befüllt und bewegt) */}
+      <div ref={preview} className="preview" role="dialog" aria-modal="true" aria-label="Bildvorschau" hidden>
+        <div className="previewBg" />
+        <figure className="previewFig" data-fig="">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img data-small="" alt="" draggable={false} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img data-large="" alt="" draggable={false} />
+        </figure>
+        <p className="previewCap" data-cap="" />
+        <button type="button" className="previewClose" data-close="">
+          Schließen <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </>
+  );
 }
