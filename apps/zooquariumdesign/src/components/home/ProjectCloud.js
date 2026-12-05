@@ -54,39 +54,88 @@ export default function ProjectCloud({ items, title, allLabel }) {
       m.heights = tiles.current.map((t) => (t ? t.offsetHeight : 0));
     };
 
-    const frame = () => {
-      raf = 0;
+    // Position eines Bildes (im angedockten Bereich) abhängig vom Scrollstand y relativ zur Sektion.
+    // Bilder bewegen sich schon beim Hereinscrollen – und zwar so, als wäre die Sektion bereits
+    // angedockt: die Bewegung der Seite wird herausgerechnet (min(0, y)), so hat jedes Bild auf dem
+    // Bildschirm von Anfang an ein gleichmäßiges Tempo.
+    const n = () => tiles.current.length;
+    const tileY = (i, y) => {
       const { vh, heights } = m;
-      // Bilder: bewegen sich schon beim Hereinscrollen – und zwar so, als wäre die
-      // Sektion bereits angedockt. Die Bewegung der Seite wird herausgerechnet
-      // (shift), so hat jedes Bild auf dem Bildschirm von Anfang an ein gleichmäßiges Tempo.
-      const y = window.scrollY - m.top;
+      const slot = SLOTS[i % SLOTS.length];
+      const h = heights[i];
+      if (reduce) return vh / 2 - h / 2;
       const p = Math.min(1, Math.max(-vh / m.span, y / m.span));
-      const shift = Math.min(0, y);
-      // Titel: folgt dem angedockten Teil
-      const pin = Math.min(1, Math.max(0, (window.scrollY - m.top) / m.span));
-      const n = tiles.current.length;
+      // verteilt bis an beide Enden: schon beim Hereinscrollen und bis zum Schluss Bilder im Bild
+      const at = -0.06 + (i / Math.max(1, n() - 1)) * 1.06;
+      const speed = vh * (1.8 + slot.d * 1.4) * m.calm;
+      return vh / 2 - h / 2 + (at - p) * speed + Math.min(0, y);
+    };
+    const textOpacity = (y) => {
+      if (reduce) return 1;
+      const pin = Math.min(1, Math.max(0, y / m.span));
+      return Math.min(1, Math.min(pin + 0.12, 1 - pin) * 8);
+    };
+
+    // Bevorzugt: Animationen direkt an die Scrollposition gekoppelt (ScrollTimeline). Der Browser
+    // bewegt die Bilder dann selbst im Takt des Scrollens – auch beim Wischen auf dem Handy ohne
+    // Verzögerung. Ältere Browser rechnen pro Frame per JavaScript (frame()).
+    let anims = [];
+    let scrollLinked = !reduce && typeof window.ScrollTimeline === "function";
+    const build = () => {
+      try {
+        buildTimeline();
+      } catch {
+        // Browser kann es nur teilweise → zurück zur Berechnung per JavaScript
+        anims.forEach((a) => a.cancel());
+        anims = [];
+        scrollLinked = false;
+      }
+    };
+    const buildTimeline = () => {
+      anims.forEach((a) => a.cancel());
+      anims = [];
+      const { vh } = m;
+      const start = Math.max(0, m.top - vh);
+      const end = m.top + m.span;
+      const total = Math.max(1, end - start);
+      // Stützstellen: Hereinscrollen (Seite bewegt sich mit), Andocken, Ende
+      const ys = [start - m.top, 0, m.span];
+      const offsets = ys.map((y) => Math.min(1, Math.max(0, (y + m.top - start) / total)));
+      const timeline = new window.ScrollTimeline({ source: document.documentElement, axis: "block" });
+      const opts = { timeline, rangeStart: `${start}px`, rangeEnd: `${end}px`, fill: "both", easing: "linear" };
       tiles.current.forEach((t, i) => {
         if (!t) return;
-        const slot = SLOTS[i % SLOTS.length];
-        const h = heights[i];
-        // verteilt bis an beide Enden: schon beim Hereinscrollen und bis zum Schluss Bilder im Bild
-        const at = -0.06 + (i / Math.max(1, n - 1)) * 1.06;
-        const speed = vh * (1.8 + slot.d * 1.4) * m.calm;
-        const ty = reduce ? vh / 2 - h / 2 : vh / 2 - h / 2 + (at - p) * speed + shift;
+        t.style.visibility = "";
+        t.style.transform = "";
+        const kf = ys.map((y, k) => ({ offset: offsets[k], transform: `translate3d(0, ${tileY(i, y).toFixed(1)}px, 0)` }));
+        anims.push(t.animate(kf, opts));
+      });
+      if (text.current) {
+        const ty = [start - m.top, 0, m.span * 0.005, m.span * 0.875, m.span];
+        const kf = ty.map((y) => ({ offset: Math.min(1, Math.max(0, (y + m.top - start) / total)), opacity: textOpacity(y) }));
+        anims.push(text.current.animate(kf, opts));
+      }
+    };
+
+    const frame = () => {
+      raf = 0;
+      if (scrollLinked) return;
+      const { vh, heights } = m;
+      const y = window.scrollY - m.top;
+      const shift = Math.min(0, y);
+      tiles.current.forEach((t, i) => {
+        if (!t) return;
+        const ty = tileY(i, y);
         // außerhalb des Bildschirms gar nicht zeichnen lassen
         const sy = ty - shift; // Position auf dem Bildschirm
-        const out = sy > vh + 40 || sy < -h - 40;
+        const out = sy > vh + 40 || sy < -heights[i] - 40;
         if (out !== t._out) {
           t.style.visibility = out ? "hidden" : "";
           t._out = out;
         }
         if (!out) t.style.transform = `translate3d(0, ${Math.round(ty * 10) / 10}px, 0)`;
       });
-      if (text.current) {
-        const o = Math.min(1, Math.min(pin + 0.12, 1 - pin) * 8);
-        text.current.style.opacity = reduce ? 1 : o.toFixed(3);
-      }
+      if (text.current) text.current.style.opacity = textOpacity(y).toFixed(3);
     };
     const request = () => {
       if (visible && !raf) raf = requestAnimationFrame(frame);
@@ -99,15 +148,20 @@ export default function ProjectCloud({ items, title, allLabel }) {
     io.observe(el);
     const onResize = () => {
       measure();
+      if (scrollLinked) build();
       request();
     };
     const ro = new ResizeObserver(onResize);
     ro.observe(el);
+    // Inhalte darüber können nachträglich ihre Höhe ändern (Bilder, Schriften) → Lage neu messen
+    ro.observe(document.body);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", onResize);
     measure();
+    if (scrollLinked) build();
     frame();
     return () => {
+      anims.forEach((a) => a.cancel());
       io.disconnect();
       ro.disconnect();
       cancelAnimationFrame(raf);
