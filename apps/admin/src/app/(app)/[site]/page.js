@@ -11,9 +11,10 @@ export default async function Overview({ params }) {
   const all = [
     ["/projekte", "Projekte", `${projects.length} Projekte${untranslated ? ` · ${untranslated} ohne vollständige Übersetzung` : ""}`],
     ["/startseite", "Startseite", "Startbild, Bildauswahl, Projektwolke"],
+    ["/bilder", "Bilder der Spirale", "Projektbilder der Bilderspirale auf der Startseite"],
     ["/team", "Team & Partner", `${team.people.length} Personen · ${team.partners.length} Partner`],
     ["/texte", "Texte", "Alle Texte der Seite in Deutsch, Englisch und Türkisch"],
-    ["/kontakt", "Kontaktdaten", "Adresse, Telefon, E-Mail, Karte"],
+    ["/kontakt", "Kontaktdaten", site.kind === "zqd" ? "Adresse in der Fußzeile, Links zu den beiden Büros" : "Adresse, Telefon, E-Mail, Karte"],
   ];
   const cards = all.filter(([p]) => site.sections.includes(p.slice(1)));
   return (

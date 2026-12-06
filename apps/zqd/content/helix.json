@@ -1,0 +1,170 @@
+[
+  {
+    "src": "/media/helix/zoo-01.webp",
+    "width": 1800,
+    "height": 1200,
+    "brand": "zoo",
+    "title": "Eismeer"
+  },
+  {
+    "src": "/media/helix/ag-01.webp",
+    "width": 1800,
+    "height": 1013,
+    "brand": "zoo",
+    "title": "Mehrfamilienhaus Seevetal"
+  },
+  {
+    "src": "/media/helix/zoo-02.webp",
+    "width": 1800,
+    "height": 1200,
+    "brand": "zoo",
+    "title": "Polarium"
+  },
+  {
+    "src": "/media/helix/ag-02.webp",
+    "width": 1800,
+    "height": 1350,
+    "brand": "ag",
+    "title": "Bewegungsbad Rheumaklinik"
+  },
+  {
+    "src": "/media/helix/zoo-03.webp",
+    "width": 1800,
+    "height": 1350,
+    "brand": "zoo",
+    "title": "Orang-Utan-Dome"
+  },
+  {
+    "src": "/media/helix/ag-03.webp",
+    "width": 1800,
+    "height": 1201,
+    "brand": "ag",
+    "title": "Amazonia, Tropical Islands"
+  },
+  {
+    "src": "/media/helix/zoo-04.webp",
+    "width": 1800,
+    "height": 1013,
+    "brand": "zoo",
+    "title": "Artenschutz-Aquarium"
+  },
+  {
+    "src": "/media/helix/ag-04.webp",
+    "width": 1345,
+    "height": 764,
+    "brand": "ag",
+    "title": "Arborea Marina Resort"
+  },
+  {
+    "src": "/media/helix/zoo-05.webp",
+    "width": 1800,
+    "height": 979,
+    "brand": "zoo",
+    "title": "Haus der Giganten"
+  },
+  {
+    "src": "/media/helix/ag-05.webp",
+    "width": 1363,
+    "height": 762,
+    "brand": "ag",
+    "title": "Erweiterung Pflegebereich Elbschloss-Residenz"
+  },
+  {
+    "src": "/media/helix/zoo-06.webp",
+    "width": 1800,
+    "height": 1200,
+    "brand": "zoo",
+    "title": "Elefantenfreilaufhalle"
+  },
+  {
+    "src": "/media/helix/ag-06.webp",
+    "width": 1363,
+    "height": 840,
+    "brand": "ag",
+    "title": "Wellnessanlage Elbschloss-Residenz"
+  },
+  {
+    "src": "/media/helix/zoo-07.webp",
+    "width": 1800,
+    "height": 1099,
+    "brand": "zoo",
+    "title": "Dickhäuterhaus"
+  },
+  {
+    "src": "/media/helix/ag-07.webp",
+    "width": 1800,
+    "height": 1013,
+    "brand": "ag",
+    "title": "Mehrfamilienhaus Seevetal"
+  },
+  {
+    "src": "/media/helix/zoo-08.webp",
+    "width": 1800,
+    "height": 1200,
+    "brand": "zoo",
+    "title": "Känguruhaus und Außengehege"
+  },
+  {
+    "src": "/media/helix/ag-08.webp",
+    "width": 1350,
+    "height": 1800,
+    "brand": "ag",
+    "title": "Bewegungsbad Rheumaklinik"
+  },
+  {
+    "src": "/media/helix/zoo-09.webp",
+    "width": 1800,
+    "height": 1013,
+    "brand": "zoo",
+    "title": "Robbenanlage"
+  },
+  {
+    "src": "/media/helix/ag-09.webp",
+    "width": 1800,
+    "height": 1201,
+    "brand": "ag",
+    "title": "Amazonia, Tropical Islands"
+  },
+  {
+    "src": "/media/helix/zoo-10.webp",
+    "width": 1800,
+    "height": 1011,
+    "brand": "zoo",
+    "title": "Elefantenwelt"
+  },
+  {
+    "src": "/media/helix/ag-10.webp",
+    "width": 661,
+    "height": 500,
+    "brand": "ag",
+    "title": "Arborea Marina Resort"
+  },
+  {
+    "src": "/media/helix/zoo-11.webp",
+    "width": 1800,
+    "height": 1011,
+    "brand": "zoo",
+    "title": "Asien-Anlage"
+  },
+  {
+    "src": "/media/helix/ag-11.webp",
+    "width": 728,
+    "height": 550,
+    "brand": "ag",
+    "title": "Erweiterung Pflegebereich Elbschloss-Residenz"
+  },
+  {
+    "src": "/media/helix/zoo-12.webp",
+    "width": 1800,
+    "height": 1200,
+    "brand": "zoo",
+    "title": "Elefanten-Badeteich"
+  },
+  {
+    "src": "/media/helix/ag-12.webp",
+    "width": 607,
+    "height": 487,
+    "brand": "ag",
+    "title": "Wellnessanlage Elbschloss-Residenz"
+  }
+]

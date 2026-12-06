@@ -1,12 +1,15 @@
-// Ziele der beiden Marken (bei Bedarf über Umgebungsvariablen anpassen)
+import site from "../../content/site.json";
+
+// Kontaktdaten und Ziele der beiden Marken – content/site.json (im Admin unter „Kontaktdaten“).
+// Die Ziele lassen sich übergangsweise per Umgebungsvariable überschreiben.
 export const LINKS = {
-  zooquariumdesign: process.env.NEXT_PUBLIC_ZOOQUARIUMDESIGN_URL || "https://zooquariumdesign.com",
-  architekturgarage: process.env.NEXT_PUBLIC_ARCHITEKTURGARAGE_URL || "https://www.architekturgarage.com",
+  zooquariumdesign: process.env.NEXT_PUBLIC_ZOOQUARIUMDESIGN_URL || site.links.zooquariumdesign,
+  architekturgarage: process.env.NEXT_PUBLIC_ARCHITEKTURGARAGE_URL || site.links.architekturgarage,
 };
 export const CONTACT = {
-  legal: "ZQD GmbH",
-  street: "Große Elbstraße 131",
-  city: "22767 Hamburg",
-  phone: "+49 40 81 95 13 86",
-  email: "info@zqd-gmbh.com",
+  legal: site.legalName,
+  street: site.street,
+  city: `${site.zip} ${site.city}`,
+  phone: site.phone,
+  email: site.email,
 };

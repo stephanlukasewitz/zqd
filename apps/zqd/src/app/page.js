@@ -1,6 +1,6 @@
 import Helix from "./Helix";
 import Landing from "./Landing";
-import items from "./helix.json";
+import items from "../../content/helix.json";
 
 // Variante 1: Bilderspirale
 export default function Home() {

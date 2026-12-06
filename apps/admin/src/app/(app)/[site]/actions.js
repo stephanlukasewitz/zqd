@@ -306,6 +306,18 @@ export const saveTexts = action(async (site, texts) => {
 // ---------- Kontaktdaten
 export const saveSiteInfo = action(async (site, input) => {
   const old = await readJSON(site, "site.json", {});
+  if (site.kind === "zqd") {
+    const url = (v, name) => {
+      const u = str(v, 300);
+      if (!/^https?:\/\/[^\s]+$/i.test(u)) throw new Error(`Gib bitte eine vollständige Adresse für ${name} an (mit https://).`);
+      return u;
+    };
+    const next = { ...old };
+    for (const k of ["legalName", "street", "zip", "city", "phone", "email"]) if (k in input) next[k] = str(input[k], 200);
+    next.links = { zooquariumdesign: url(input.linkZoo, "Zooquariumdesign"), architekturgarage: url(input.linkAg, "Architekturgarage") };
+    await getRepo(site).commit([write(site, "site.json", next)], "Kontaktdaten bearbeitet");
+    return;
+  }
   if (site.kind === "architekturgarage") {
     // Land und Markenhinweis gibt es hier je Sprache
     const next = { ...old };
@@ -322,4 +334,25 @@ export const saveSiteInfo = action(async (site, input) => {
   const lat = parseFloat(input.lat), lng = parseFloat(input.lng);
   if (Number.isFinite(lat) && Number.isFinite(lng)) next.geo = { lat, lng };
   await getRepo(site).commit([write(site, "site.json", next)], "Kontaktdaten bearbeitet");
+});
+
+// ---------- ZQD GmbH: Bilder der Spirale (content/helix.json)
+export const saveHelix = action(async (site, input) => {
+  if (site.kind !== "zqd") throw new Error("Nur für ZQD GmbH.");
+  const repo = getRepo(site);
+  const old = await readJSON(site, "helix.json", []);
+  const changes = [];
+  const dir = "/media/helix";
+  const existing = await repo.list(mediaPath(site, dir));
+  let next = Math.max(0, ...existing.map((p) => parseInt(p.match(/helix-(\d+)/)?.[1], 10) || 0)) + 1;
+  const images = (input || []).map((img) => {
+    const placed = placeImage(img, () => `${dir}/helix-${pad(next++)}.jpg`, changes);
+    if (!placed) return null;
+    return { src: placed.src, width: placed.width, height: placed.height, brand: img.brand === "ag" ? "ag" : "zoo", title: str(img.title, 160) };
+  }).filter(Boolean);
+  if (images.length < 12) throw new Error("Die Spirale braucht mindestens 12 Bilder, damit das Band geschlossen bleibt.");
+  const keep = new Set(images.map((i) => i.src));
+  for (const img of old) if (img.src && !keep.has(img.src)) changes.push({ path: mediaPath(site, img.src), delete: true });
+  changes.push(write(site, "helix.json", images));
+  await repo.commit(resolveMedia(site, changes), "Bilder der Spirale bearbeitet");
 });

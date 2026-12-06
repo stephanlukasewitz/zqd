@@ -105,6 +105,9 @@ function model(dist, offsetY) {
 }
 
 const BRANDS = { zoo: "Zooquariumdesign", ag: "Architekturgarage" };
+// Bilder in passender Größe über die Bildoptimierung von Next.js (content/helix.json enthält die
+// große Fassung): klein für die Spirale, groß für die Vorschau
+const sized = (src, w) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
 const MORPH = 780; // ms
 const EDGE = 6; // Stützpunkte je Kante für die Umrissform eines Bildes (Treffer-Erkennung)
 const ease = (k) => (k < 0.5 ? 8 * k * k * k * k : 1 - Math.pow(-2 * k + 2, 4) / 2);
@@ -217,7 +220,7 @@ export default function Helix({ items }) {
     let bigIn = 0; // weiches Einblenden der großen Fassung nach dem Laden (0…1)
 
     // ---- Fotos als Texturen (werden einzeln eingeblendet, sobald sie geladen sind)
-    const tex = items.map((im) => ({ tex: null, show: 0, aspect: im.w / im.h }));
+    const tex = items.map((im) => ({ tex: null, show: 0, aspect: im.width / im.height }));
 
     const drawTile = (j, im, show) => {
       gl.uniform1f(U.uJ, j + t);
@@ -278,7 +281,7 @@ export default function Helix({ items }) {
         tex[i].tex = upload(img);
         if (reduce) still();
       };
-      img.src = im.src;
+      img.src = sized(im.src, 640);
     });
 
     // ---- Lage eines Bildes auf dem Bildschirm (dieselbe Rechnung wie im Vertex-Shader)
@@ -363,9 +366,9 @@ export default function Helix({ items }) {
     const openPreview = (j) => {
       if (opened) return;
       const item = items[((j % n) + n) % n];
-      opened = { j, aspect: item.lw / item.lh };
+      opened = { j, aspect: item.width / item.height };
       fit(opened);
-      cap.textContent = `${item.title} · ${BRANDS[item.brand]}`;
+      cap.textContent = [item.title, BRANDS[item.brand]].filter(Boolean).join(" · ");
       pv.hidden = false;
       // data-preview: Logo, Büros und Fußzeile treten zurück; data-open: Bildtitel und „Schließen“
       root.setAttribute("data-preview", "");
@@ -381,7 +384,7 @@ export default function Helix({ items }) {
         gl.bindTexture(gl.TEXTURE_2D, null);
         start(true);
       };
-      big.src = item.large;
+      big.src = sized(item.src, 1920);
       animate(1);
     };
     const closePreview = () => {

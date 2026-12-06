@@ -5,7 +5,7 @@ import { Img, Spinner, toast } from "./ui";
 
 // Bilder eines Projekts: Reihenfolge per Ziehen oder Pfeilen, erstes Bild = Titelbild.
 // renderMeta(img, i, update): optionale Felder je Bild (z. B. Bildunterschrift)
-export default function ImageList({ site, images, onChange, onUploading, renderMeta }) {
+export default function ImageList({ site, images, onChange, onUploading, renderMeta, firstLabel = "Titelbild" }) {
   const input = useRef(null);
   const [drag, setDrag] = useState(null);
   const [over, setOver] = useState(null);
@@ -82,7 +82,7 @@ export default function ImageList({ site, images, onChange, onUploading, renderM
               setOver(null);
             }}
           >
-            {i === 0 && <span className="badge">Titelbild</span>}
+            {i === 0 && firstLabel && <span className="badge">{firstLabel}</span>}
             <Img src={thumbUrl(site, img, 400)} loading="lazy" draggable={false} />
             <div className="bar">
               <span style={{ display: "flex", gap: 4 }}>

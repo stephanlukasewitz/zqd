@@ -122,19 +122,18 @@ html[data-preview] .brand { pointer-events: none; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px clamp(20px, 4vw, 44px);
-  border-bottom: 1px solid rgb(15 15 15 / 0.08);
+  padding: clamp(26px, 4vw, 44px) clamp(20px, 4vw, 44px) 0;
 }
-.legalTabs { display: flex; gap: clamp(16px, 3vw, 28px); }
-.legalTabs a {
-  font-size: clamp(18px, 2vw, 22px);
-  letter-spacing: -0.02em;
-  color: var(--soft);
-  transition: color 0.2s;
+.legalTitle {
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink);
 }
-.legalTabs a:hover, .legalTabs a[aria-current] { color: var(--ink); }
 .legalClose {
   position: relative;
+  flex: none;
   width: 40px;
   height: 40px;
   margin-right: -10px;
@@ -162,9 +161,12 @@ html[data-preview] .brand { pointer-events: none; }
 
 .legalBody {
   overflow-y: auto;
+  /* Text läuft oben weich unter die Überschrift */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: clamp(22px, 4vw, 40px) clamp(20px, 4vw, 44px) clamp(40px, 6vw, 64px);
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 4vw, 44px) clamp(40px, 6vw, 64px);
   font-size: 15px;
   line-height: 1.6;
   color: #2a2a2a;

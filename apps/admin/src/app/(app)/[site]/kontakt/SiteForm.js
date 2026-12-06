@@ -23,7 +23,82 @@ const LANGS = [
 ];
 const tri = (v) => (v && typeof v === "object" ? { de: v.de || "", en: v.en || "", tr: v.tr || "" } : { de: v || "", en: "", tr: "" });
 
+// ZQD GmbH: Adresse in der Fußzeile und die Ziele der beiden Büros
+const ZQD_FIELDS = [
+  ["legalName", "Firmenname"],
+  ["email", "E-Mail"],
+  ["phone", "Telefon"],
+  ["street", "Straße"],
+  ["zip", "PLZ"],
+  ["city", "Ort"],
+];
+
 export default function SiteForm({ site, kind, initial }) {
+  if (kind === "zqd") return <ZqdForm site={site} initial={initial} />;
+  return <DefaultForm site={site} kind={kind} initial={initial} />;
+}
+
+function ZqdForm({ site, initial }) {
+  const start0 = useMemo(
+    () => ({
+      ...Object.fromEntries(ZQD_FIELDS.map(([k]) => [k, initial[k] || ""])),
+      linkZoo: initial.links?.zooquariumdesign || "",
+      linkAg: initial.links?.architekturgarage || "",
+    }),
+    [initial],
+  );
+  const [f, setF] = useState(start0);
+  const [err, setErr] = useState(null);
+  const [saving, start] = useTransition();
+  const router = useRouter();
+  const [prev, setPrev] = useState(start0);
+  if (prev !== start0) {
+    setPrev(start0);
+    setF(start0);
+  }
+  const dirty = JSON.stringify(f) !== JSON.stringify(start0);
+  const save = () =>
+    start(async () => {
+      setErr(null);
+      const r = await saveSiteInfo(site, f);
+      if (r.error) return setErr(r.error);
+      notifySaved();
+      toast("Kontaktdaten im Entwurf gespeichert.");
+      router.refresh();
+    });
+  const input = (k, label, type) => (
+    <div className="field" key={k}>
+      <label htmlFor={k}>{label}</label>
+      <input id={k} type={type} value={f[k]} onChange={(e) => setF((x) => ({ ...x, [k]: e.target.value }))} />
+    </div>
+  );
+  return (
+    <>
+      <div className="head">
+        <h1>Kontaktdaten<span className="dot">.</span></h1>
+      </div>
+      <div className="card">
+        <p className="muted small" style={{ margin: "0 0 14px" }}>
+          Erscheint in der Fußzeile der Startseite.
+        </p>
+        <div className="row">{ZQD_FIELDS.slice(0, 3).map(([k, l]) => input(k, l))}</div>
+        <div className="row">{ZQD_FIELDS.slice(3).map(([k, l]) => input(k, l))}</div>
+      </div>
+      <div className="card" style={{ marginTop: 16 }}>
+        <p className="muted small" style={{ margin: "0 0 14px" }}>
+          Wohin die beiden Büros auf der Startseite verlinken.
+        </p>
+        <div className="row">
+          {input("linkZoo", "Zooquariumdesign – Adresse", "url")}
+          {input("linkAg", "Architekturgarage – Adresse", "url")}
+        </div>
+      </div>
+      <SaveBar dirty={dirty} saving={saving} error={err} onSave={save} onReset={() => setF(start0)} />
+    </>
+  );
+}
+
+function DefaultForm({ site, kind, initial }) {
   // Architekturgarage: Land und „Eine Marke der ZQD GmbH“ je Sprache, keine Kurzbeschreibung
   const ag = kind === "architekturgarage";
   const start0 = useMemo(

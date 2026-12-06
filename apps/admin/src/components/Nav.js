@@ -5,6 +5,7 @@ import { Spinner } from "./ui";
 
 const LABELS = {
   projekte: "Projekte",
+  bilder: "Bilder der Spirale",
   startseite: "Startseite",
   team: "Team & Partner",
   texte: "Texte",

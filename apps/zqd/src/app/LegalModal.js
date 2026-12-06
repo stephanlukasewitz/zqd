@@ -2,14 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Impressum und Datenschutz als Modal (statt eigener Seiten). Geöffnet über Links mit
+// Impressum und Datenschutz als je eigenes Modal (statt eigener Seiten). Geöffnet über Links mit
 // data-legal="impressum|datenschutz" (Fußzeile) oder direkt über #impressum / #datenschutz in der
 // Adresse. Solange es offen ist, steht html[data-modal] – die Bühnen (Helix, Zwei Welten)
 // reagieren dann nicht auf Mausrad, Wischen und Tasten.
-const TABS = [
-  ["impressum", "Impressum"],
-  ["datenschutz", "Datenschutz"],
-];
+const TITLES = { impressum: "Impressum", datenschutz: "Datenschutzerklärung" };
 const OUT = 260; // ms Ausblenden
 
 export default function LegalModal({ docs }) {
@@ -85,22 +82,15 @@ export default function LegalModal({ docs }) {
     <dialog ref={dialog} className="legal" aria-labelledby="legal-title">
       <div className="legalPanel">
         <header className="legalHead">
-          <h2 id="legal-title" className="visually-hidden">
-            {TABS.find(([k]) => k === doc)[1]}
+          <h2 id="legal-title" key={doc} className="legalTitle">
+            {TITLES[doc]}
           </h2>
-          <nav className="legalTabs" aria-label="Rechtliches">
-            {TABS.map(([k, label]) => (
-              <a key={k} href={`#${k}`} data-legal={k} aria-current={doc === k ? "page" : undefined}>
-                {label}
-              </a>
-            ))}
-          </nav>
           <button type="button" className="legalClose" data-close="" aria-label="Schließen">
             <span aria-hidden="true" />
           </button>
         </header>
         <div ref={body} className="legalBody">
-          {TABS.map(([k]) => (
+          {Object.keys(TITLES).map((k) => (
             <article key={k} hidden={doc !== k}>
               {docs[k]}
             </article>

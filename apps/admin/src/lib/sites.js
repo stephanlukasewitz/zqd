@@ -28,7 +28,17 @@ export const SITES = [
     sections: ["projekte", "team", "texte", "kontakt"],
     ready: true,
   },
-  { id: "zqd", name: "ZQD GmbH", ready: false },
+  {
+    id: "zqd",
+    kind: "zqd",
+    name: "ZQD GmbH",
+    dir: "apps/zqd",
+    draft: process.env.GITHUB_DRAFT_ZQD || "entwurf-zqd",
+    vercelProject: process.env.VERCEL_PROJECT_ZQD || "zqd",
+    liveUrl: process.env.LIVE_URL_ZQD || "https://zqd-ib5q.vercel.app",
+    sections: ["bilder", "kontakt"],
+    ready: true,
+  },
 ];
 
 export function getSite(id) {
