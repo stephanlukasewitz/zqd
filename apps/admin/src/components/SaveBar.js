@@ -5,7 +5,7 @@ import { Spinner, confirmDialog } from "./ui";
 
 // Erscheint, sobald etwas geändert wurde. Speichern auch mit ⌘S / Strg+S.
 // Warnt beim Verlassen der Seite (Neuladen, Schließen, Links im Dashboard) mit ungespeicherten Änderungen.
-export default function SaveBar({ dirty, saving, onSave, onReset, error, note, busyLabel }) {
+export default function SaveBar({ dirty, saving, onSave, onReset, error, note, busyLabel, saveLabel = "Im Entwurf speichern" }) {
   const router = useRouter();
   const save = useRef(onSave);
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function SaveBar({ dirty, saving, onSave, onReset, error, note, b
           </>
         ) : (
           <>
-            Im Entwurf speichern<kbd>⌘S</kbd>
+            {saveLabel}<kbd>⌘S</kbd>
           </>
         )}
       </button>

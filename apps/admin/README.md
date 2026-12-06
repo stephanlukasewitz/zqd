@@ -14,6 +14,10 @@ eigenen Entwurf – Veröffentlichen oder Verwerfen betrifft immer nur die Seite
 Architekturgarage: Die Startseite zeigt automatisch die ersten Projekte der Projektliste (ohne Pläne als Titelbild);
 Bild 7 von „Amazonia, Tropical Islands“ ist das große Bild auf der Startseite und der Footer-Hintergrund.
 
+**Impressum und Datenschutzerklärung** sind für alle Websites gleich und liegen einmal in `packages/legal/legal.json`
+(einfaches Markdown). Im Dashboard unter „Für alle Websites“ bearbeitbar; Speichern schreibt **direkt in `main`**
+(ohne Entwurf und Vorschau), danach baut Vercel alle drei Websites neu.
+
 ## Ablauf
 
 1. Änderungen speichern → sie landen als Commit auf dem Entwurfs-Branch der Website. Die Live-Seite bleibt unverändert.

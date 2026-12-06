@@ -41,8 +41,13 @@ export default function Landing({ children }) {
           {CONTACT.legal} · {CONTACT.street}, {CONTACT.city}
         </span>
         <nav aria-label="Rechtliches">
-          <a href={`${LINKS.zooquariumdesign}/impressum`}>Impressum</a>
-          <a href={`${LINKS.zooquariumdesign}/datenschutz`}>Datenschutz</a>
+          {/* öffnet Impressum bzw. Datenschutz als Modal (LegalModal im Layout) */}
+          <a href="#impressum" data-legal="impressum">
+            Impressum
+          </a>
+          <a href="#datenschutz" data-legal="datenschutz">
+            Datenschutz
+          </a>
         </nav>
       </footer>
     </div>

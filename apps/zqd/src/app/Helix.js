@@ -397,7 +397,7 @@ export default function Helix({ items }) {
     let compact = compactQuery.matches;
 
     const onClick = (e) => {
-      if (compact) return;
+      if (compact || document.documentElement.hasAttribute("data-modal")) return;
       if (opened || e.target.closest("a, button")) return;
       const j = pick(e.clientX, e.clientY);
       if (j != null) openPreview(j);
@@ -458,7 +458,9 @@ export default function Helix({ items }) {
         still();
       }
     };
+    const modal = () => document.documentElement.hasAttribute("data-modal"); // Impressum/Datenschutz offen
     const onWheel = (e) => {
+      if (modal()) return;
       e.preventDefault();
       const unit = e.deltaMode === 1 ? 32 : 1;
       push((e.deltaY + e.deltaX) * unit * 0.0085);
@@ -466,7 +468,7 @@ export default function Helix({ items }) {
     let touchY = null;
     const onTouchStart = (e) => (touchY = e.touches[0].clientY);
     const onTouchMove = (e) => {
-      if (touchY == null) return;
+      if (touchY == null || modal()) return;
       const y = e.touches[0].clientY;
       // Wischen nach unten zieht das Band nach unten
       push((y - touchY) * 0.045);
@@ -475,6 +477,7 @@ export default function Helix({ items }) {
     };
     const onTouchEnd = () => (touchY = null);
     const onKey = (e) => {
+      if (modal()) return;
       if (opened) {
         if (e.key === "Escape") closePreview();
         return;

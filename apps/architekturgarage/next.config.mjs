@@ -26,6 +26,8 @@ const prefixes = locales.map((l) => `${l}(?:/|$)`).join("|");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // gemeinsame Rechtstexte (packages/legal)
+  transpilePackages: ["@zqd/legal"],
   cacheComponents: true,
   reactCompiler: true,
   experimental: {

@@ -92,11 +92,13 @@ export default function Worlds({ slides, links, contact }) {
       setStep((s) => ({ i: s.i + dir, dir }));
       schedule();
     };
+    const modal = () => document.documentElement.hasAttribute("data-modal"); // Impressum/Datenschutz offen
     const schedule = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => !document.hidden && go(1), HOLD);
+      timer = setTimeout(() => (document.hidden || modal() ? schedule() : go(1)), HOLD);
     };
     const onWheel = (e) => {
+      if (modal()) return;
       e.preventDefault();
       const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       if (Math.abs(d) > 6) go(d > 0 ? 1 : -1);
@@ -104,6 +106,7 @@ export default function Worlds({ slides, links, contact }) {
     let start = null;
     const onTouchStart = (e) => (start = e.touches[0].clientY);
     const onTouchMove = (e) => {
+      if (modal()) return;
       if (e.cancelable) e.preventDefault();
       if (start == null) return;
       const d = start - e.touches[0].clientY;
@@ -113,6 +116,7 @@ export default function Worlds({ slides, links, contact }) {
       }
     };
     const onKey = (e) => {
+      if (modal()) return;
       if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) go(1);
       else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) go(-1);
     };
@@ -194,8 +198,12 @@ export default function Worlds({ slides, links, contact }) {
           {contact.legal} · {contact.street}, {contact.city}
         </span>
         <nav aria-label="Rechtliches">
-          <a href={`${links.zooquariumdesign}/impressum`}>Impressum</a>
-          <a href={`${links.zooquariumdesign}/datenschutz`}>Datenschutz</a>
+          <a href="#impressum" data-legal="impressum">
+            Impressum
+          </a>
+          <a href="#datenschutz" data-legal="datenschutz">
+            Datenschutz
+          </a>
         </nav>
       </footer>
     </div>

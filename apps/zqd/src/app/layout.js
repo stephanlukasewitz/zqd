@@ -1,4 +1,6 @@
 import localFont from "next/font/local";
+import { LEGAL, LegalText } from "@zqd/legal";
+import LegalModal from "./LegalModal";
 import "./globals.css";
 
 const archivo = localFont({ src: "../assets/archivo-400.ttf", variable: "--font", display: "swap" });
@@ -20,6 +22,8 @@ export default function RootLayout({ children }) {
         {/* „?logos=0“ in der Adresse: Schriftzüge statt der Logos der Büros (vor dem ersten Zeichnen gesetzt) */}
         <script dangerouslySetInnerHTML={{ __html: LOGOS_SCRIPT }} />
         {children}
+        {/* Impressum und Datenschutz (gemeinsamer Text aller Websites, packages/legal) */}
+        <LegalModal docs={{ impressum: <LegalText md={LEGAL.impressum} />, datenschutz: <LegalText md={LEGAL.datenschutz} /> }} />
       </body>
     </html>
   );

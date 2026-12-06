@@ -166,6 +166,39 @@ export function createGitHubRepo(draftBranch) {
       return b ? { data: await blob(b), version: b } : null;
     },
 
+    // Datei direkt aus main lesen (für Inhalte, die ohne Entwurf live gehen, z. B. Rechtstexte)
+    async readLive(path) {
+      const { files } = await treeOf(await ref(base));
+      const b = files.get(path);
+      return b ? { data: await blob(b), version: b } : null;
+    },
+
+    // Änderungen direkt in main schreiben – ohne Entwurf und Vorschau. Vercel baut daraus sofort
+    // die Live-Seiten neu. Nur für Inhalte, die bewusst sofort gelten sollen (Rechtstexte).
+    async commitLive(changes, message) {
+      if (!changes.length) return null;
+      const baseSha = await ref(base);
+      const { treeSha, files } = await treeOf(baseSha);
+      const tree = [];
+      for (const ch of changes) {
+        const buf = Buffer.isBuffer(ch.content) ? ch.content : Buffer.from(ch.content, "utf8");
+        const sha = await this.createBlob(buf);
+        if (files.get(ch.path) !== sha) tree.push({ path: ch.path, mode: "100644", type: "blob", sha });
+      }
+      if (!tree.length) return null;
+      const newTree = await gh(`/git/trees`, { method: "POST", body: { base_tree: treeSha, tree } });
+      const commit = await gh(`/git/commits`, { method: "POST", body: { message, tree: newTree.sha, parents: [baseSha] } });
+      try {
+        // kein force: hat sich main inzwischen bewegt, schlägt das fehl statt etwas zu überschreiben
+        await gh(`/git/refs/heads/${encodeURIComponent(base)}`, { method: "PATCH", body: { sha: commit.sha } });
+      } catch (e) {
+        if (e.status === 422) throw new Error("Die Live-Seite wurde gerade anderweitig geändert. Bitte noch einmal speichern.");
+        throw e;
+      }
+      await remember({ [base]: commit.sha });
+      return commit.sha;
+    },
+
     // Gibt es die Datei schon auf der Live-Seite (main)?
     async existsLive(path) {
       const { files } = await treeOf(await ref(base));

@@ -168,6 +168,9 @@ importers:
 
   apps/admin:
     dependencies:
+      '@zqd/legal':
+        specifier: workspace:*
+        version: link:../../packages/legal
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -190,6 +193,9 @@ importers:
 
   apps/architekturgarage:
     dependencies:
+      '@zqd/legal':
+        specifier: workspace:*
+        version: link:../../packages/legal
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -221,6 +227,9 @@ importers:
 
   apps/zooquariumdesign:
     dependencies:
+      '@zqd/legal':
+        specifier: workspace:*
+        version: link:../../packages/legal
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -252,6 +261,9 @@ importers:
 
   apps/zqd:
     dependencies:
+      '@zqd/legal':
+        specifier: workspace:*
+        version: link:../../packages/legal
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -268,6 +280,12 @@ importers:
       eslint-config-next:
         specifier: 16.4.6
         version: 16.4.6(@typescript-eslint/parser@8.72.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+
+  packages/legal:
+    dependencies:
+      react:
+        specifier: '*'
+        version: 19.3.0
 
 packages:
 

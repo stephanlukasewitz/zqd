@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // gemeinsame Rechtstexte (packages/legal)
+  transpilePackages: ["@zqd/legal"],
   // Projektdaten und Texte werden als Ganzes gespeichert
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
   poweredByHeader: false,

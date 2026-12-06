@@ -31,6 +31,13 @@ export function createLocalRepo() {
         return null;
       }
     },
+    // lokal gibt es keinen Entwurf: „live“ ist das Arbeitsverzeichnis
+    async readLive(p) {
+      return this.read(p);
+    },
+    async commitLive(changes) {
+      return this.commit(changes);
+    },
     async existsLive() {
       return true;
     },

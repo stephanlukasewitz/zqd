@@ -32,6 +32,24 @@ export default function Home() {
           ),
         )}
       </div>
+
+      {/* gemeinsame Rechtstexte: gelten für alle Websites, Speichern geht sofort live */}
+      <div className="head" style={{ marginTop: 48 }}>
+        <h2>Für alle Websites</h2>
+      </div>
+      <div className="row">
+        {[
+          ["impressum", "Impressum"],
+          ["datenschutz", "Datenschutzerklärung"],
+        ].map(([k, t]) => (
+          <Link key={k} href={`/rechtliches/${k}`} className="card" style={{ textDecoration: "none" }}>
+            <h2>{t}</h2>
+            <p className="muted small" style={{ margin: "6px 0 0" }}>
+              Gilt für Zooquariumdesign, Architekturgarage und ZQD GmbH · geht sofort live
+            </p>
+          </Link>
+        ))}
+      </div>
     </main>
   );
 }

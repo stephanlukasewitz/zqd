@@ -30,6 +30,8 @@ const canonical = Object.entries(SEGMENTS).flatMap(([lang, map]) =>
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // gemeinsame Rechtstexte (packages/legal)
+  transpilePackages: ["@zqd/legal"],
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
