@@ -13,7 +13,7 @@ export const SITES = [
     draft: process.env.GITHUB_DRAFT || "entwurf",
     // Name des Vercel-Projekts (für den Link zur Vorschau)
     vercelProject: process.env.VERCEL_PROJECT_ZOOQUARIUMDESIGN || "zqd",
-    liveUrl: process.env.LIVE_URL_ZOOQUARIUMDESIGN || "https://vercel.zqd-xyz.app",
+    liveUrl: process.env.LIVE_URL_ZOOQUARIUMDESIGN || "https://zqd-taupe.vercel.app",
     sections: ["projekte", "startseite", "team", "texte", "kontakt"],
     ready: true,
   },
@@ -34,7 +34,7 @@ export const SITES = [
     name: "ZQD GmbH",
     dir: "apps/zqd",
     draft: process.env.GITHUB_DRAFT_ZQD || "entwurf-zqd",
-    vercelProject: process.env.VERCEL_PROJECT_ZQD || "zqd",
+    vercelProject: process.env.VERCEL_PROJECT_ZQD || "zqd-gmbh",
     liveUrl: process.env.LIVE_URL_ZQD || "https://zqd-ib5q.vercel.app",
     sections: ["bilder", "kontakt"],
     ready: true,

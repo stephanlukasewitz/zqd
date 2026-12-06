@@ -6,7 +6,11 @@ import "./globals.css";
 const archivo = localFont({ src: "../assets/archivo-400.ttf", variable: "--font", display: "swap" });
 
 export const metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "https://zqd-gmbh.com"),
+  // öffentliche Adresse: SITE_URL, sonst die Produktions-Domain des Vercel-Projekts
+  metadataBase: new URL(
+    process.env.SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://zqd-gmbh.com"),
+  ),
   title: "ZQD GmbH – Zooquariumdesign · Architekturgarage",
   description: "Die ZQD GmbH vereint Zooquariumdesign – Architektur für zoologische Einrichtungen – und die Architekturgarage.",
   // Erst indexieren, wenn die Seite unter der eigenen Domain live ist

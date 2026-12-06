@@ -52,12 +52,12 @@ Vercel → Add New → Project → Repository `zqd` importieren
 | `SESSION_SECRET` | beliebige lange Zufallszeichenfolge (mind. 32 Zeichen) |
 | `GITHUB_TOKEN` | der Schlüssel aus Schritt 1 |
 | `GITHUB_REPO` | `stephanlukasewitz/zqd` |
-| `LIVE_URL_ZOOQUARIUMDESIGN` | optional, Adresse der Live-Seite (Standard: https://vercel.zqd-xyz.app) |
+| `LIVE_URL_ZOOQUARIUMDESIGN` | optional, Adresse der Live-Seite (Standard: https://zqd-taupe.vercel.app) |
 | `VERCEL_PROJECT_ZOOQUARIUMDESIGN` | optional, Name des Vercel-Projekts der Website (Standard: `zqd`) |
 | `LIVE_URL_ARCHITEKTURGARAGE` | optional, Adresse der Live-Seite (Standard: https://architekturgarage.vercel.app) |
 | `VERCEL_PROJECT_ARCHITEKTURGARAGE` | optional, Name des Vercel-Projekts der Architekturgarage (Standard: `architekturgarage`) |
 | `LIVE_URL_ZQD` | optional, Adresse der Live-Seite der ZQD GmbH (Standard: https://zqd-ib5q.vercel.app) |
-| `VERCEL_PROJECT_ZQD` | optional, Name des Vercel-Projekts der ZQD GmbH (Standard: `zqd`) |
+| `VERCEL_PROJECT_ZQD` | optional, Name des Vercel-Projekts der ZQD GmbH (Standard: `zqd-gmbh`) |
 
 Statt `ADMIN_PASSWORD` kann auch nur ein Hash hinterlegt werden: `pnpm --filter admin passwort` → `ADMIN_PASSWORD_HASH`.
 
