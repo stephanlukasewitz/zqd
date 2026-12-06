@@ -6,6 +6,9 @@ import { readContent } from "./load";
 const raw = readContent("site.json");
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
+// Erst mit SITE_LIVE=1 dürfen Suchmaschinen die Website aufnehmen.
+export const isLive = process.env.SITE_LIVE === "1";
+
 export const site = {
   ...raw,
   url: process.env.SITE_URL || (vercel ? `https://${vercel}` : raw.url),

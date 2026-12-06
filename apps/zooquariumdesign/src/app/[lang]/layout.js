@@ -9,7 +9,7 @@ import { LangProvider } from "@/i18n/LangProvider";
 import { isLocale, localize, locales, ogLocales } from "@/i18n/config";
 import { dictFor } from "@/i18n/dict";
 import { getLang } from "@/i18n/server";
-import { site } from "@/content/site";
+import { isLive, site } from "@/content/site";
 import { home } from "@/content/home";
 import "../globals.css";
 
@@ -33,6 +33,8 @@ export async function generateMetadata() {
     title: { default: d.meta.title, template: "%s – ZQD" },
     description: d.meta.description,
     openGraph: { type: "website", locale: ogLocales[lang], siteName: "ZQD Zooquariumdesign" },
+    // vorerst für Suchmaschinen gesperrt – SITE_LIVE=1 gibt frei
+    robots: isLive ? undefined : { index: false, follow: false },
   };
 }
 
